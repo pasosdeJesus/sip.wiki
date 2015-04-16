@@ -1,1 +1,1 @@
-[Aplicación de Prueba]
+[Aplicación de prueba]
