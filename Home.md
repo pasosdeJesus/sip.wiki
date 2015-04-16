@@ -1,1 +1,1 @@
-Welcome to the sip wiki!
+[Aplicación de Prueba]
