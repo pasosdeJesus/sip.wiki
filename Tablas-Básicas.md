@@ -28,13 +28,13 @@ En el formulario de edición/creación como controles de edición se usaran:
 
 Sin embargo puede personalizarse el control para edición para un campo
 digamos con nombre ```tfuente``` creando en la aplicación la vista parcial 
-```app/views/sip/admin/basicas/_tfuente.html.erb```
+```app/views/sip/admin/basicas/_tfuente.html.erb```.
 
-### Generación de datos de tablas básicas
+# Generación de datos de tablas básicas
 
 Una vez estén bien los datos de tablas básicas en base de datos de la
 la aplicación de  prueba spec/dummy:
-```sh
+```
 cd spec/dummy
 RAILS_ENV=test rake sip:vuelcabasicas
 cp db/datos-basicas.sql ../../db/datos-basicas.sql
