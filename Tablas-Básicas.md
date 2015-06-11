@@ -1,8 +1,8 @@
 
 Una tabla básica tiene por lo menos: 
-- id (por defecto un entero autoincremental, pero puede ser otro tipo)
-- nombre (por defecto máximo de 500 caracteres y obligatorio),
-- observaciones (por defecto máximo de 5000 caracteres)
+- ```id``` (por defecto un entero autoincremental, pero puede ser otro tipo)
+- ```nombre``` (por defecto máximo de 500 caracteres y obligatorio),
+- ```observaciones``` (por defecto máximo de 5000 caracteres)
 
 Las acciones ```index``` y ```show``` presentan los nombres de campos usando
 el método de clase ```human_attribute_name(campo)```
