@@ -1,1 +1,37 @@
+# SQL
+
 * Tablas combinadas (Join tables), el nombre debe tener lo principal de las tablas que une, ordenadas alfabéticamente.
+* Los nombres de tablas en la base --a diferencia de la convención rails-- se
+dejan en singular.
+
+# Ruby
+
+* 2 espacios de indentación.
+* Para configurarlo en vim, agregue al final de ```~/.vim/ftplugin/ruby.vim```:
+``` vim
+set shiftwidth=2
+set softtabstop=2
+set expandtab
+set autoindent
+```
+
+http://betterspecs.org/
+http://www.caliban.org/ruby/rubyguide.shtml
+https://hakiri.io/blog/ruby-security-tools-and-resources
+
+
+# Javascript/Coffeescript
+
+Si tiene instalado coffeescript, podrá verificar sintaxis de archivos del
+directorio app/assets/javascript/ con:
+```sh
+  make
+```
+
+En adJ para instalar coffeescript basta:
+```sh
+  sudo npm install -g coffee-script
+```
+
+
+# HTML/CSS
