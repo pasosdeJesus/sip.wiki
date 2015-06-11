@@ -27,8 +27,7 @@ En el formulario de edición/creación como controles de edición se usaran:
 * Campos de texto para los demás casos.
 
 Sin embargo puede personalizarse el control para edición para un campo
-digamos con nombre ```tfuente``` creando en la aplicación la vista parcial 
-app/views/sip/admin/basicas/_tfuente.html.erb
+digamos con nombre ```tfuente``` creando en la aplicación la vista parcial ```app/views/sip/admin/basicas/_tfuente.html.erb```
 
 # Generación de datos de tablas básicas
 
