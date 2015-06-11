@@ -8,11 +8,11 @@ Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se def
 
 Si motores descendientes de sip debe modificarlos, se espera que usen la misma técnica, recordando que concerns/models/mimodelo puede incluir el módulo de sip ubicado en lib/sip/concerns/models/mimodelo.   Si una aplicación requiere modificar uno de estos modelos puede hacerlo con la misma técnica o en app/models/sip incluir lib/sip/concerns/models/mimodelo y modificarlo.
 
-### Herencia y mixins con ```ability``` y ```usuarios```
+### Herencia con ```ability``` y ```usuarios```
 
-Al igual que en otros modelos se definen en ```lib/sip/concerns/models``` y en ```app/models/sip``` sólo se incluyen.  
-En motores descendientes se espera la misma técnica, es decir que se definan  ```lib/mimotor/concerns/models/{usuario,ability}.rb``` (posiblemente incluyendo los de sip) y ```app/models/mimotor/{usuario,abilty}.rb``` solo incluyendo los de mimotor, pero que no se definan
-```app/models/{usuario,ability}.rb.  
+Por si se quiere usar el método de mixins, al igual que en otros modelos se definen ```lib/sip/concerns/models/{ability,usuario}.rb``` y en ```app/models/sip/{ability,usuario}.rb``` sólo se incluyen.  
+
+En motores descendientes podría usarse la misma técnica, pero es más breve definir ```app/models/mimotor/{ability,usuario}.rb``` como clases descendientes de Sip::Ability y Sip::Usuario respectivamente y personalizar.
 
 Se espera que las aplicaciones creen ```app/models/ability.rb``` y  ```app/models/usuario.rb``` que hereden respectivamente de Sip::Ability y Sip::Usuario (o sus equivalentes en otros motores descendientes de sip, como Mimotor::Ability y Mimotor::Usuario).
   
