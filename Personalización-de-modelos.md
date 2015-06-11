@@ -1,5 +1,4 @@
-Casi todos están en el espacio de nombres sip excepto usuario y ability
-(usados por Devise y CanCanCan sin espacio de nombres).
+Casi todos están en el espacio de nombres sip excepto ```usuario``` y ```ability``` (usados por Devise y CanCanCan sin espacio de nombres).
 
 Por esto se usan 2 técnicas para personalizar modelos:
 
