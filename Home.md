@@ -1,5 +1,4 @@
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
-- [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
 - [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
 - [Tablas Básicas] (https://github.com/pasosdeJesus/sip/wiki/Tablas-BPersonalizaci%C3%B3n-de-modelos)
