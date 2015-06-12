@@ -8,10 +8,10 @@ Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la m
 
 ### Herencia con ```ability``` y ```usuarios```
 
-Por si se quiere usar el método de mixins, al igual que en otros modelos se definen ```lib/sip/concerns/models/{ability,usuario}.rb``` y en ```app/models/sip/{ability,usuario}.rb``` sólo se incluyen.  
+Por si se quiere usar el método de mixins, al igual que en otros modelos se definen ```lib/sip/concerns/models/{ability,usuario}.rb``` y en ```app/models/sip/{ability,usuario}.rb``` sólo se incluyen.   Las vistas de usuario se definen en ```app/views/sip/usuarios,``` incluyendo una vista parcial ```_usuario.html.erb```
 
-En motores descendientes podría usarse la misma técnica, pero es más breve definir ```app/models/mimotor/{ability,usuario}.rb``` como clases descendientes de Sip::Ability y Sip::Usuario respectivamente y personalizar.
+En motores descendientes podría usarse la misma técnica, pero es más breve definir ```app/models/mimotor/{ability,usuario}.rb``` como clases descendientes de Sip::Ability y Sip::Usuario respectivamente y personalizar.  Pueden personalizarse las vistas de usuarios redefiniendolas en ```app/views/sip/usuarios```, puede aprovechar la vista parcial, como se hace en https://github.com/pasosdeJesus/cor1440_gen/tree/master/app/views/sip/usuarios
 
-Se espera que las aplicaciones creen ```app/models/ability.rb``` y  ```app/models/usuario.rb``` que hereden respectivamente de Sip::Ability y Sip::Usuario (o sus equivalentes en otros motores descendientes de sip, como Mimotor::Ability y Mimotor::Usuario).
+Se espera que las aplicaciones creen ```app/models/ability.rb``` y  ```app/models/usuario.rb``` que hereden respectivamente de Sip::Ability y Sip::Usuario (o sus equivalentes en otros motores descendientes de sip, como por ejemplo https://github.com/pasosdeJesus/cor1440/blob/master/app/models/ability.rb y https://github.com/pasosdeJesus/cor1440/blob/master/app/models/usuario.rb ).
   
 
