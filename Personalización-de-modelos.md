@@ -1,6 +1,6 @@
 Casi todos están en el espacio de nombres ```Sip``` excepto ```usuario``` y ```ability``` (usados por Devise y CanCanCan sin espacio de nombres).  Por esto se usan 2 técnicas para personalizar modelos:
 
-## Mixins
+### Mixins
 
 Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se definen de verdad en ``lib/sip/concerns/models``` y en ```app/models/sip``` sólo  se incluyen.  
 
