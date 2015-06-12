@@ -6,6 +6,8 @@ Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se def
 
 Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Si una aplicación requiere modificar uno de estos modelos puede hacerlo con la misma técnica o en ```app/models/sip``` incluir ```lib/sip/concerns/models/mimodelo``` y modificarlo.
 
+Las tablas básicas no requieren que se definan vistas, sino sólo un controlador mínimo, ver [Tablas Básicas]
+
 ### Herencia con ```ability``` y ```usuarios```
 
 Por si se quiere usar el método de mixins, al igual que en otros modelos se definen ```lib/sip/concerns/models/{ability,usuario}.rb``` y en ```app/models/sip/{ability,usuario}.rb``` sólo se incluyen.   Las vistas de usuario se definen en ```app/views/sip/usuarios,``` incluyendo una vista parcial ```_usuario.html.erb```
