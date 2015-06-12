@@ -11,6 +11,7 @@ dejan en singular.
 En nuevos sistemas de información emplear motores tanto como sea posible.   Se recomienda que sean descendientes de sip, que da unidad en manejo de tablas básicas, usuarios y autenticación.
 
 Por ejemplo algunas de las aplicaciones en el repositorio de Pasos de Jesús en github descienden de sip así:
+<pre>
               sip
                |
   ------------------------------------------------------------
@@ -29,6 +30,7 @@ sal7711_onbase  cor1440_sjrlac cor1440 cor1440_cinep  sivel2 sivel2_sjr
                                                    |            |             |             |
                                             sivel2_sjrcol sivel2_sjrven sivel2_sjrpan sivel2_sjrecu
 
+</pre>
 
 ## Fuentes
 
