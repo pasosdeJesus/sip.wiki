@@ -6,6 +6,12 @@ dejan en singular.
 
 # Ruby
 
+## Diseño
+
+En nuevos sistemas de información emplear motores tanto como sea posible.   Se recomienda que sean descendientes de sip, que da unidad en manejo de tablas básicas, usuarios y autenticación.
+
+## Fuentes
+
 * 2 espacios de indentación.
 * Para configurarlo en vim, agregue al final de ```~/.vim/ftplugin/ruby.vim```:
 ``` vim
