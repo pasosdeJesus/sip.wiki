@@ -45,7 +45,7 @@ Para usarlo en aplicaciones basta en ```app/views/layouts/application.html.erb``
 La página principal, el listado de tablas básicas y el acceso a "Acerca de" se definen en el controlador ```app/controllers/sip/hogar_controller.rb``` y sus vistas ```app/views/sip/hogar```.  
 
 La vista de la página principal ```app/views/sip/hogar/index.html.erb``` sólo presenta la imagen que
-esté disponible en ```public/images/logo.jpg``` y el mensaje que se deje en la vista parcial ```_local.html.erb```, por eso se recomienda incluir en repositorio git de aplicaciones ```app/views/sip/hogar/_local.html.erb.plantilla``` que se espera copiar y modificar en instalaciones locales como  ```app/views/sip/hogar/_local.html.erb```
+esté disponible en ```public/images/logo.jpg``` y el mensaje que se deje en la vista parcial ```app/views/sip/hogar/_local.html.erb```, por eso se recomienda incluir en repositorio git de aplicaciones ```app/views/sip/hogar/_local.html.erb.plantilla``` que se espera copiar y modificar en instalaciones locales como  ```app/views/sip/hogar/_local.html.erb```
 
 Para modificar el controlador en otro motor Mimotor se recomienda en ```app/controllers/Mimotor/hogar_controller.rb``` que herede de Sip::HogarController, que modifique lo necesario y que sea referenciado desde el config/routes.rb .
 
