@@ -10,10 +10,10 @@ end
 ## Diseño general de la interfaz / layout
 
 Uno genérico se define en ```app/views/layout/sip/application.html.erb``` que es adaptable y para completar contenidos mediante ```content_for```.  Sus características son:
-- Tiene un título definible con contenido de nombre :titulo
-- Tiene una barra de menus en la parte superior, que puede definirse con contenido de nombre :menu
+- Tiene un título definible en :titulo
+- Tiene una barra de menus en la parte superior, que puede definirse en :menu
 - Un contenedor en el centro con el contenido principal con el contenido principal
-- Un pie de página definible con contenido de nombre :piedepagina
+- Un pie de página definible en :piedepagina
 
 Si un motor descendiente lo modificará se recomienda en ```app/views/layout/Mimotor/application.html.erb```
 
