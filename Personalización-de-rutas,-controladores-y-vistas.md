@@ -16,7 +16,7 @@ Se recomienda modificar la vista hogar en  ```app/views/sip/hogar``` que por lo 
 
 ## Diseño general de la interfaz / layout
 
-Uno genérico se define en ```app/views/layout/sip/application.html.erb``` que es adaptable y para completar contenios mediante content_for:
+Uno genérico se define en ```app/views/layout/sip/application.html.erb``` que es adaptable y para completar contenidos mediante ```content_for```.  Sus características son:
 - Tiene un título definible con contenido de nombre :titulo
 - Tiene una barra de menus en la parte superior, que puede definirse con contenido de nombre :menu
 - Un contenedor en el centro con el contenido principal con el contenido principal
