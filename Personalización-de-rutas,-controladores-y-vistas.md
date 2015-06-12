@@ -48,6 +48,8 @@ La página principal, el listado de tablas básicas y el acceso a "Acerca de" se
 La vista de la página principal ```app/views/sip/hogar/index.html.erb``` sólo presenta la imagen que
 esté disponible en ```public/images/logo.jpg``` y el mensaje que se deje en la vista parcial ```app/views/sip/hogar/_local.html.erb```, por eso se recomienda incluir en repositorio git de aplicaciones ```app/views/sip/hogar/_local.html.erb.plantilla``` que se espera copiar y modificar en instalaciones locales como  ```app/views/sip/hogar/_local.html.erb```
 
+Se recomienda definir ```app/views/sip/hogar/acercade.html.erb```
+
 Para modificar el controlador en otro motor Mimotor se recomienda en ```app/controllers/Mimotor/hogar_controller.rb``` que herede de Sip::HogarController, que modifique lo necesario y que sea referenciado desde ```config/routes.rb``` del motor.
 
 
