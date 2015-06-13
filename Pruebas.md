@@ -43,7 +43,3 @@ $ exit
 ```sh
   rspec
 ```
-
-## Resto de la documentación 
-
-https://github.com/pasosdeJesus/sip/wiki
