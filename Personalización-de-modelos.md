@@ -4,7 +4,15 @@ Casi todos están en el espacio de nombres ```Sip``` excepto ```usuario``` y ```
 
 Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se definen de verdad en ```lib/sip/concerns/models``` y en ```app/models/sip``` sólo  se incluyen.  
 
-Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Si una aplicación requiere modificar uno de estos modelos puede hacerlo con la misma técnica o en ```app/models/sip``` incluir ```lib/sip/concerns/models/mimodelo``` y modificarlo.
+Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Si una aplicación requiere modificar uno de estos modelos (digamos departamento) se recomienda en ```app/decorators/sip/departamento_decorator``` con:
+```
+Sivel2Gen::Caso.class_eval do                                                   │~
+                                                                                │~
+  def self.metodo_de_clase
+  ...
+  end
+end
+```
 
 Las tablas básicas no requieren que se definan vistas, sino sólo un controlador mínimo, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 
