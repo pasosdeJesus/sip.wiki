@@ -13,6 +13,7 @@ Sivel2Gen::Caso.class_eval do                                                   
   end
 end
 ```
+Puede ver un ejemplo completo en https://github.com/pasosdeJesus/sivel2_sjrcol/blob/master/app/decorators/sivel2_gen/caso_decorator.rb
 
 Las tablas básicas no requieren que se definan vistas, sino que su módelo incluya ```Sip::Basica``` y que su  controlador sea descendiente de ```Sip::Admin::BasicasController```, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 
