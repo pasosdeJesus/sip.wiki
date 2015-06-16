@@ -6,7 +6,7 @@ Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se def
 
 Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Si una aplicación requiere modificar uno de estos modelos (digamos departamento) se recomienda en ```app/decorators/sip/departamento_decorator``` con:
 ```
-Sivel2Gen::Caso.class_eval do                                                   │~
+Sip::Departamento.class_eval do                                                   │~
                                                                                 │~
   def self.metodo_de_clase
   ...
