@@ -14,7 +14,7 @@ Sivel2Gen::Caso.class_eval do                                                   
 end
 ```
 
-Las tablas básicas no requieren que se definan vistas, sino sólo un controlador mínimo, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
+Las tablas básicas no requieren que se definan vistas, sino que su módelo incluya ```Sip::Basica``` y que su  controlador sea descendiente de ```Sip::Admin::BasicasController```, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 
 ### Herencia con ```ability``` y ```usuarios```
 
