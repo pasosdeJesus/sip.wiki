@@ -2,7 +2,7 @@ Casi todos están en el espacio de nombres ```Sip``` excepto ```usuario``` y ```
 
 ### Mixins
 
-Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se definen de verdad en ``lib/sip/concerns/models``` y en ```app/models/sip``` sólo  se incluyen.  
+Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se definen de verdad en ```lib/sip/concerns/models``` y en ```app/models/sip``` sólo  se incluyen.  
 
 Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Si una aplicación requiere modificar uno de estos modelos puede hacerlo con la misma técnica o en ```app/models/sip``` incluir ```lib/sip/concerns/models/mimodelo``` y modificarlo.
 
