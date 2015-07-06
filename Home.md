@@ -1,6 +1,7 @@
 - [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
 - [Tablas Básicas] (https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 - [Personalización de rutas, controladores y vistas](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-rutas,-controladores-y-vistas)
+- [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Pruebas](https://github.com/pasosdeJesus/sip/wiki/Pruebas)
 - [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
