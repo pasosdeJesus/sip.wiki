@@ -33,6 +33,7 @@ sal7711_onbase  cor1440_sjrlac cor1440 cor1440_cinep  sivel2 sivel2_sjr
 
 ## Fuentes
 
+* Usar en fuentes codificación UTF-8 y comenzar cada archivo fuente con ```# encoding: UTF-8``` y a continuación línea en blanco.
 * 2 espacios de indentación.
 * Para configurarlo en vim, agregue al final de ```~/.vim/ftplugin/ruby.vim```:
 ``` vim
