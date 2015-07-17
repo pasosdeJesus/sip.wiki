@@ -1,7 +1,7 @@
 
 Una tabla básica tiene por lo menos: 
 - ```id``` (por defecto un entero autoincremental, pero puede ser otro tipo)
-- ```nombre``` (por defecto máximo de 500 caracteres y obligatorio),
+- ```nombre``` (por defecto máximo de 500 caracteres, obligatorio, unicidad y mayúsculas),
 - ```observaciones``` (por defecto máximo de 5000 caracteres)
 
 Las acciones ```index``` y ```show``` presentan los nombres de campos usando
