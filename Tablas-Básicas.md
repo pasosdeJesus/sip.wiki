@@ -6,8 +6,8 @@ Una tabla básica tiene por lo menos:
 
 Las acciones ```index``` y ```show``` presentan los nombres de campos usando
 el método de clase ```human_attribute_name(campo)```
-Los valores de cada campo los genera con el método presenta del modelo. 
-Este método por defecto presenta:
+Los valores de cada campo los genera con el método ```presenta``` del modelo. 
+Este método por defecto genera:
 * Booleanos como si y no
 * Campos que sean llaves foraneas con el método ```presenta_nombre``` de 
   la tabla relacionada
