@@ -16,12 +16,12 @@ Este método por defecto genera:
 * Otros campos como cadena
 
 En los modelos puede sobrecargar los métodos de objeto ```presenta_nombre```
-y presenta, así como definir traducciones o sobrecargar el método de clase
+y ```presenta```, así como definir traducciones o sobrecargar el método de clase
 ```human_attribute_name``` para personalizar más.
 
 En el formulario de edición/creación como controles de edición se usaran:
 * Campos de selección para llaves foraneas
-* Campos de selección múltiple para asociaciones has_many
+* Campos de selección múltiple para asociaciones ```has_many```
 * Campos de feha para campos con tipo ```:date```
 * Campos enteros para campos con tipo ```:integer```
 * Campos de texto para los demás casos.
