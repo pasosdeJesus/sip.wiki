@@ -17,10 +17,9 @@ El modelo en Rails debe incluir el módulo Sip::Basica
 # Datos por defecto
 
 Se recomienda ubicar datos básicos de las tablas propias del motor en ```db/datos-basicas.rb```
-Si deben hacerse cambios a datos de tablas básicas de motores que se carguen se recomienda hacerlo en
-```db/cambios-basicas.rb```
+Si deben hacerse cambios a datos de tablas básicas de motores que se carguen se recomienda hacerlo en ```db/cambios-basicas.rb```
 
-En una aplicación los datos básicos de los motores que la aplicación use se cargarán desde ```db/seed.rb```  con la función Sip::carga_semillas_sql.
+En una aplicación los datos básicos de los motores que la aplicación use se cargarán desde ```db/seed.rb``` con la función Sip::carga_semillas_sql.
 
 # Migraciones
 
