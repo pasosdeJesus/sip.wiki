@@ -53,4 +53,20 @@ Se recomienda definir ```app/views/sip/hogar/acercade.html.erb```
 Para modificar el controlador en otro motor Mimotor se recomienda en ```app/controllers/Mimotor/hogar_controller.rb``` que herede de Sip::HogarController, que modifique lo necesario y que sea referenciado desde ```config/routes.rb``` del motor.
 
 
+## Punto de montaje 
 
+Para que su aplicación quede en un punto de montaje diferente a /, por ejemplo /miorg/miap
+
+1. En config/routes ponga sus rutas entre:
+<pre>
+scope 'miorg/miap' do
+</pre>
+u
+<pre>
+end
+</pre>
+No incluya entre estos el montaje de las rutas de sip y otros motores
+2. Después de cerra el scop, incluya puntos de montaje de motores como sip asi:
+<pre>
+mount Sip::Engine, at: '/miorg/miap', as: 'sip'
+</pre>
