@@ -55,18 +55,19 @@ Para modificar el controlador en otro motor Mimotor se recomienda en ```app/cont
 
 ## Punto de montaje 
 
-Para que su aplicación quede en un punto de montaje diferente a /, por ejemplo /miorg/miap
+Para que su aplicación quede en un punto de montaje diferente a ```/```, por ejemplo ```/miorg/miap```
 
-1. En config/routes ponga sus rutas entre:
+1. En ```config/routes``` ponga sus rutas entre:
 <pre>
 scope 'miorg/miap' do
 </pre>
-u
+...
 <pre>
 end
 </pre>
 No incluya entre estos el montaje de las rutas de sip y otros motores
-2. Después de cerra el scop, incluya puntos de montaje de motores como sip asi:
+2. Después de cerra esa sección ```scope```, incluya puntos de montaje de motores como sip asi:
 <pre>
 mount Sip::Engine, at: '/miorg/miap', as: 'sip'
 </pre>
+3. Cree el directorio ```public/miorg/miap``` y mueva alli el contenido de ```public```
