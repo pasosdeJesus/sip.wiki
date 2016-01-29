@@ -71,3 +71,4 @@ No incluya entre estos el montaje de las rutas de sip y otros motores
 mount Sip::Engine, at: '/miorg/miap', as: 'sip'
 </pre>
 3. Cree el directorio ```public/miorg/miap``` y mueva alli el contenido de ```public```
+4. En la aplicación si requiere referirse a ruta y no puede utilizar ayudadores, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
