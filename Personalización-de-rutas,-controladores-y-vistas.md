@@ -57,7 +57,7 @@ Para modificar el controlador en otro motor Mimotor se recomienda en ```app/cont
 
 Para que su aplicación quede en un punto de montaje diferente a ```/```, por ejemplo ```/miorg/miap```
 
-1. En ```config/routes``` ponga sus rutas entre:
+1. En ```config/routes.rb``` ponga sus rutas entre:
 <pre>
 scope 'miorg/miap' do
 </pre>
@@ -66,9 +66,13 @@ scope 'miorg/miap' do
 end
 </pre>
 No incluya entre estos el montaje de las rutas de sip y otros motores
-2. Después de cerra esa sección ```scope```, incluya puntos de montaje de motores como sip asi:
+2. Después de cerrar esa sección ```scope```, incluya puntos de montaje de motores como sip asi:
 <pre>
 mount Sip::Engine, at: '/miorg/miap', as: 'sip'
 </pre>
 3. Cree el directorio ```public/miorg/miap``` y mueva alli el contenido de ```public```
-4. En la aplicación si requiere referirse a ruta y no puede utilizar ayudadores, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
+4. Indique el punto de montaje en config/application.rb:
+<pre>
+config.relative_url_root = "/miorg/miap"
+</pre>
+5. En la aplicación si requiere referirse a ruta y no puede utilizar ayudadores, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
