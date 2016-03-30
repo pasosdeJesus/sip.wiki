@@ -25,3 +25,4 @@ fecha_ddMyyyy :fechainicio
 
 Esto permitirá presentarlo/recibirlo localizado con ```fechainicio_ddMyyyy```
 
+Por el momento no se implementa de manera más general por las diferencias de formatos entre rails y datepicker.   El formato que usará datepicker se puede especificar en config/application.rb con ```config.x.formato_fecha```
