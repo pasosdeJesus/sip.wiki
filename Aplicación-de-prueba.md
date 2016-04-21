@@ -24,7 +24,9 @@ En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asign
 A continuación crea la base de datos
 ```
 cd spec/dummy
-rake db:drop db:setup
+rake db:drop
+rake db:setup
+rake sip:indices
 ```
 
 Finalmetne inicia la aplicación, por ejemplo asociandola al puerto 3000 (por omisión) de la IP del servidor donde operas (en este ejemplo 192.168.1.3) con:
