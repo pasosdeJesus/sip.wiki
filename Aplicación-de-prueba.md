@@ -1,7 +1,6 @@
-Cree un usuario para la base de datos (remplace nuevaclave por la clave que le pondrá)
+Crea un usuario para la base de datos (remplaza ```nuevaclave``` por la clave que le pondás)
 ```
 $ doas su - _postgresql
-$ dropuser -Upostgres -h /var/www/var/run/postgresql/ sipdes
 $ createuser -Upostgres -h /var/www/var/run/postgresql/ -s sipdes
 $ psql -Upostgres -h 
 psql (9.4.6)
@@ -10,23 +9,28 @@ postgres=# alter user sipdes with password 'nuevaclave';
 postgres=# \q
 $ ^D
 ```
-Para facilitar interacción con las bases de datos del usuario ```sipdes``` y que no requiera clave para operar, agregue el usuario y la clave que asignó en el archivo ~/.pgpass:
+Para facilitar interacción con las bases de datos del usuario ```sipdes``` (o el que prefieras) y que no solicite clave para operar, agrega el usuario y la clave que asignaste al archivo ```~/.pgpass```:
 ```
 echo "*:*:*:sipdes:nuevaclave" >> ~/.pgpass
 ```
-Copie la plantilla de configuración de la base de datos y modifiquela con la nueva clave que asignó:
+Copia la plantilla de configuración de la base de datos y modificala con la nueva clave que asignaste (y el usuario si lo cambiaste y si lo deseas puees cambiar nombres de base de datos, o ubicación del socket de PostgreSQL):
 ```
 $ cd spec/dummy
 $ cp config/database.yml.plantilla config/database.yml
 $ vi config/database.yml
 ```
-En el editor remplace la clave de ejemplo (```miclave```) por la que haya asignado al usuario.
+En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asignado al usuario ```sipdes```.
 
-A continuación cree la base de datos
+A continuación crea la base de datos
 ```
 cd spec/dummy
 rake db:drop db:setup
-rails s
 ```
-Y usela con un navegador en http://127.0.0.1:3000, puede ingresar con el usuario ```sip``` y la clave ```sip123```
+
+Finalmetne inicia la aplicación, por ejemplo asociandola al puerto 3000 (por omisión) de la IP del servidor donde operas (en este ejemplo 192.168.1.3) con:
+```
+rails s -b192.168.1.3
+```
+
+Usa la aplicación con un navegador en http://192.168.1.3:3000, puede ingresar con el usuario ```sip``` y la clave ```sip123```
 
