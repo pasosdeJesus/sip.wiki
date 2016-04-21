@@ -1,3 +1,3 @@
 Desarrollado por Pasos de Jesús.
 Dominio público de acuerdo a legislación colombiana.
-Agradecemos financiación para personalizaciones de dominio público a Banco de Datos del CINEP, CINEP, SJR LAC y SJR Colombia.
+Agradecemos financiación para personalizaciones de dominio público a diversas organizaciones, ver  https://github.com/pasosdeJesus/sivel2/blob/master/CREDITOS.md
