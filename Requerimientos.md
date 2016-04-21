@@ -1,0 +1,13 @@
+* Ruby version >= 2.3
+* Ruby on Rails 4.2.x
+* PostgreSQL >= 9.4 con extensión ```unaccent``` disponible
+* Recomendado sobre adJ 5.8 (que incluye todos los componentes mencionados)
+  usando ```bundler``` con ```doas```, ver
+  <http://dhobsd.pasosdejesus.org/bundler-doas.html>.
+* El usuario que utilice la aplicación debe tener permiso de usar al menos
+  1024M en RAM y para abrir al menos 2048 archivos.  En adJ asegurate de poner
+  un valor alto al máximo de archivos que el kernel pueden abrir
+  simultanemanete en la variable de configuración ```kern.maxfiles``` por
+  ejemplo 20000 en ```/etc/sysctl.conf``` y en la clase del usuario que
+  inicia la aplicación (en ```/etc/login.conf```) que al menos diga
+  ```:datasize-cur=1024M:``` y  ```:openfiles-cur=2048:```
