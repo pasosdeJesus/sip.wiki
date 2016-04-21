@@ -7,7 +7,7 @@ psql (9.4.6)
 Type "help" for help.
 postgres=# alter user sipdes with password 'nuevaclave';
 postgres=# \q
-$ ^D
+$ exit
 ```
 Para facilitar interacción con las bases de datos del usuario ```sipdes``` (o el que prefieras) y que no solicite clave para operar, agrega el usuario y la clave que asignaste al archivo ```~/.pgpass```:
 ```
