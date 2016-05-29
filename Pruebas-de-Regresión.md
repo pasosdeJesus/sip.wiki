@@ -6,6 +6,7 @@ Se han implementado algunas pruebas con RSpec a modelos y pruebas de regresión.
 ``` sh
   doas gem install rspec
   doas gem install spork
+  doas gem install codeclimate-test-reporter
 ```
 
 * Crea una base de datos para pruebas:
@@ -17,5 +18,5 @@ Se han implementado algunas pruebas con RSpec a modelos y pruebas de regresión.
 ```
 * Ejecuta las pruebas desde el directorio del motor con:
 ```sh
-  rspec
+  bundle exec rspec
 ```
