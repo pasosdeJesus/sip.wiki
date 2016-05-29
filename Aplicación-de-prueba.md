@@ -23,7 +23,6 @@ En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asign
 
 A continuación desde el mismo directorio ```spec/dummy``` crea la base de datos
 ```
-rake db:drop
 rake db:setup
 rake sip:indices
 ```
