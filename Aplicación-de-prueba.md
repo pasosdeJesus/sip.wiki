@@ -21,9 +21,8 @@ $ vi config/database.yml
 ```
 En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asignado al usuario ```sipdes```.
 
-A continuación crea la base de datos
+A continuación desde el mismo directorio ```spec/dummy``` crea la base de datos
 ```
-cd spec/dummy
 rake db:drop
 rake db:setup
 rake sip:indices
