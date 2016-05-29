@@ -2,10 +2,10 @@ Crea un usuario para la base de datos (remplaza ```nuevaclave``` por la clave qu
 ```
 $ doas su - _postgresql
 $ createuser -Upostgres -h /var/www/var/run/postgresql/ -s sipdes
-$ psql -Upostgres -h 
+$ psql -Upostgres -h /var/www/var/run/postgresql/
 psql (9.4.6)
 Type "help" for help.
-postgres=# alter user sipdes with password 'nuevaclave';
+postgres=# ALTER USER sipdes WITH PASSWORD 'nuevaclave';
 postgres=# \q
 $ exit
 ```
