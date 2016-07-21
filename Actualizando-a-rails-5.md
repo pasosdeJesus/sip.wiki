@@ -1,0 +1,52 @@
+# Algunas ayudas que han facilitad migrar motores y aplicaciones basadas en sip a Rails 5:
+
+Ha sido útil desde el diretorio de la aplicación (en el caso de motores spec/dummy):
+```
+rails app:update
+```
+
+Pero sin dejar que modifique ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
+```
+require File.expand_path('../boot', __FILE__)
+```
+por 
+```
+require_relative 'boot'
+```
+
+## Modelos:
+De ```config/application.rb``` se ha eliminado
+```
+config.active_record.raise_in_transactional_callbacks = true
+```
+
+## Controladores:
+```before_filter``` se puede cambiar directo por ```before_action```
+
+## Vistas:
+
+Turbolinks 5 nos ha parecido que si acelera carga de páginas, pero en aplicaciones que tienen enlaces a anclas de la misma página o a '#' hay problemas con turbolinks 5.0.0.  En algunos casos hemos tenido que dejar turbolinks 2.5.3.
+
+Para que los motores y aplicaciones estén listos para cualquiera de los dos, en javascripts/motor/application.js o javascript/application.js es bueno cambiar:
+```
+$(document).on('ready page:load', function() {
+```
+por
+```
+$(document).on('turbolinks:load ready page:load', function() {
+```
+
+## Pruebas:
+
+Para probar controladores en la sección de pruebas del Gemfile incluimos:
+```
+gem 'rails-controller-testing'
+```
+
+Y las pruebas a controladores ahora requieren que los métodos get, put y delete tengan parámetros ```params``` y ```session``` explícitos, así se convierte:
+
+
+## Desarrollo:
+Nos ha ido bien empleando puma en lugar de webrick
+
+Producción:
