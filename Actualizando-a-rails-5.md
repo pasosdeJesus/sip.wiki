@@ -66,7 +66,13 @@ Para probar controladores en la sección de pruebas del Gemfile incluimos:
 gem 'rails-controller-testing'
 ```
 
+Debe ejecutar desde el directorio de aplicación:
+```
+bin/rails db:environment:set RAILS_ENV=test
+```
+
 Y las pruebas a controladores ahora requieren que los métodos get, put y delete tengan parámetros ```params``` y ```session``` explícitos, así se convierte:
+
 
 
 ## Desarrollo
