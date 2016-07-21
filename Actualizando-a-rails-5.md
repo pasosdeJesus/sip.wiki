@@ -1,7 +1,9 @@
 Algunas ayudas que nos han facilitado migrar motores y aplicaciones basadas en sip a Rails 5:
 
 ##General
-Necesario leer y aplicar http://guides.rubyonrails.org/upgrading_ruby_on_rails.html
+Antes de modificar Gemfile con
+   ```gem "rails", '>~ 5.0.0'```
+recomendamos  leer y aplicar http://guides.rubyonrails.org/upgrading_ruby_on_rails.html
 
 Al ejecutar 
 ```
