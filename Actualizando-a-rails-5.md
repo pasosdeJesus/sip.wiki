@@ -1,15 +1,23 @@
 Algunas ayudas que nos han facilitado migrar motores y aplicaciones basadas en sip a Rails 5:
 
 ##General
-Antes de modificar Gemfile con
-   ```gem "rails", '>~ 5.0.0'```
-recomendamos  leer y aplicar http://guides.rubyonrails.org/upgrading_ruby_on_rails.html
+Antes de modificar ```Gemfile``` con
 
-Al ejecutar 
+   ```gem "rails", '>~ 5.0.0'```
+recomendamos  leer y aplicar <http://guides.rubyonrails.org/upgrading_ruby_on_rails.html>
+
+Hemos notado que no se requiere en el Gemfile:
+```
+gem "jquery-ui-bootstrap-rails", git: "https://github.com/kristianmandrup/jquery-ui-bootstrap-rails"
+```
+
+Al ejecutar desde el directorio de la aplicación
+
 ```
 rails app:update
 ```
-definitivamente no es buena idea que modifique ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
+
+definitivamente no es buena idea permitirle modificar ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
 ```
 require File.expand_path('../boot', __FILE__)
 ```
