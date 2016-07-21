@@ -25,7 +25,7 @@ config.active_record.raise_in_transactional_callbacks = true
 
 ## Vistas
 
-Turbolinks 5 nos ha parecido que si acelera carga de páginas, pero en aplicaciones que tienen enlaces a anclas de la misma página o a '#' hay problemas con turbolinks 5.0.0.  En algunos casos hemos tenido que dejar turbolinks 2.5.3.
+Turbolinks 5 nos ha parecido que si acelera carga de páginas, pero en aplicaciones que tienen enlaces a anclas de la misma página o a '#' hay problemas con turbolinks 5.0.0 (ver https://github.com/turbolinks/turbolinks/issues/75 ).  En algunos casos hemos tenido que dejar turbolinks 2.5.3.
 
 Para que los motores y aplicaciones estén listos para cualquiera de los dos, en javascripts/motor/application.js o javascript/application.js es bueno cambiar:
 ```
