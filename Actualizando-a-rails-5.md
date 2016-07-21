@@ -8,11 +8,6 @@ gem "rails", '~> 5.0.0'
 ```
 recomendamos  leer y aplicar <http://guides.rubyonrails.org/upgrading_ruby_on_rails.html>
 
-Hemos notado que no se requiere en el Gemfile:
-```
-gem "jquery-ui-bootstrap-rails", git: "https://github.com/kristianmandrup/jquery-ui-bootstrap-rails"
-```
-
 Al ejecutar desde el directorio de la aplicación
 
 ```
@@ -39,7 +34,21 @@ config.active_record.raise_in_transactional_callbacks = true
 
 ## Vistas
 
-Turbolinks 5 nos ha parecido que si acelera carga de páginas, pero en aplicaciones que tienen enlaces a anclas de la misma página o a '#' hay problemas con turbolinks 5.0.0 (ver https://github.com/turbolinks/turbolinks/issues/75 ).  En algunos casos hemos tenido que dejar turbolinks 2.5.3.
+Hemos notado que ya no se requiere en el ```Gemfile```:
+
+```
+gem "jquery-ui-bootstrap-rails", git: "https://github.com/kristianmandrup/jquery-ui-bootstrap-rails"
+```
+y por tanto tampoco en stylesheet/application.css:
+
+```
+ *= require ui-bootstrap/jquery-ui-bootstrap
+ *= require ui-bootstrap/ui-wijmo
+```
+ni su análogo en app/assets/javascript/applicacion.js
+
+
+Turbolinks 5 nos ha parecido que si acelera la carga de páginas, pero en aplicaciones que tienen enlaces a anclas de la misma página o a '#' hay problemas con turbolinks 5.0.0 (ver https://github.com/turbolinks/turbolinks/issues/75 ).  En algunos casos hemos tenido que dejar turbolinks 2.5.3.
 
 Para que los motores y aplicaciones estén listos para cualquiera de los dos, en javascripts/motor/application.js o javascript/application.js es bueno cambiar:
 ```
