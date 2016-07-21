@@ -1,11 +1,13 @@
 Algunas ayudas que nos han facilitado migrar motores y aplicaciones basadas en sip a Rails 5:
 
 ##General
-Como se documenta en http://guides.rubyonrails.org/upgrading_ruby_on_rails.html, es útil desde el directorio de la aplicación (en el caso de motores spec/dummy):
+Necesario leer y aplicar http://guides.rubyonrails.org/upgrading_ruby_on_rails.html
+
+Al ejecutar 
 ```
 rails app:update
 ```
-pero sin dejar que modifique ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
+definitivamente no es buena idea que modifique ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
 ```
 require File.expand_path('../boot', __FILE__)
 ```
