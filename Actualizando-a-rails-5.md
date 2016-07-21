@@ -47,6 +47,10 @@ Y las pruebas a controladores ahora requieren que los métodos get, put y delete
 
 
 ## Desarrollo
-Nos ha ido bien empleando puma en lugar de webrick
+Nos ha ido bien empleando puma en lugar de webrick.  Para esto ha bastado
+
+1. Incluir ```gem 'puma'``` en Gemfile
+2. En directorio de aplicación copiar config/puma.rb de otra aplicación rails 5.
+
 
 ##Producción
