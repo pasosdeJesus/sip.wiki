@@ -72,7 +72,13 @@ bin/rails db:environment:set RAILS_ENV=test
 ```
 
 Y las pruebas a controladores ahora requieren que los métodos get, put y delete tengan parámetros ```params``` y ```session``` explícitos, así se convierte:
-
+```
+  get :index, {}, valid_session 
+```
+por 
+```
+  get :index, params: {}, session: valid_session
+```
 
 
 ## Desarrollo
