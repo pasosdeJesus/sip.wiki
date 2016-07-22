@@ -14,7 +14,7 @@ Al ejecutar desde el directorio de la aplicación
 rails app:update
 ```
 
-definitivamente no es buena idea permitirle modificar ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   El único cambio a estos archivos por hacer manualmente es en config/application.rb remplazando:
+definitivamente no es buena idea permitirle modificar ```config/boot.rb```, ```config/application.rb```, ```config/routes.rb``` y ```config/environment.rb```.   Los único cambios a estos archivos por hacer manualmente son en ```config/application.rb``` y ```config/environment.rb``` remplazando:
 ```
 require File.expand_path('../boot', __FILE__)
 ```
