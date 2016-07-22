@@ -71,11 +71,11 @@ Debe ejecutar desde el directorio de aplicación:
 bin/rails db:environment:set RAILS_ENV=test
 ```
 
-Y las pruebas a controladores ahora requieren que los métodos get, put y delete tengan parámetros ```params``` y ```session``` explícitos, así se convierte:
+Y las pruebas a controladores ahora requieren que los métodos ```get```, ```put``` y ```delete``` tengan parámetros ```params``` y ```session``` explícitos, así se convierte:
 ```
   get :index, {}, valid_session 
 ```
-por 
+a
 ```
   get :index, params: {}, session: valid_session
 ```
