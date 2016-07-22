@@ -39,7 +39,7 @@ Hemos notado que ya no se requiere en el ```Gemfile```:
 ```
 gem "jquery-ui-bootstrap-rails", git: "https://github.com/kristianmandrup/jquery-ui-bootstrap-rails"
 ```
-y por tanto tampoco en stylesheet/application.css:
+y por tanto tampoco en ```stylesheet/application.css```:
 
 ```
  *= require ui-bootstrap/jquery-ui-bootstrap
