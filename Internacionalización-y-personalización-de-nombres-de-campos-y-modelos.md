@@ -14,7 +14,7 @@ es:
 
 Los campos de un módelo también pueden personalizarse en ```app/modelos/mimodelo.rb``` con algo como:
 ```
-def self.human_attribute_name(atr)
+def self.human_attribute_name(atr, poromision)
   if (atr.to_s == "{:proyecto_ids=>[]}")
     "Proyectos"        
   else 
