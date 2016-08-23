@@ -9,10 +9,10 @@ Las nuevas tablas básicas y bastantes de los cambios requeridos se recomienda i
 
 A nivel de tabla en la base de datos tiene por lo menos: 
 - ```id``` (por defecto un entero autoincremental, pero puede ser otro tipo)
-- ```nombre``` (por defecto máximo de 500 caracteres, obligatorio, se exige unicidad y mayúsculas),
+- ```nombre``` (por defecto máximo de 500 caracteres, obligatorio, se recomienda unicidad y mayúsculas),
 - ```observaciones``` (por defecto máximo de 5000 caracteres)
 
-El modelo en Rails debe incluir el módulo Sip::Basica
+El modelo en Rails debe incluir el módulo Sip::Basica que tendrá en cuenta esto y otros detalles.  Si una tabla básica no requiere unicidad de nombres debe definirse la constante ```Nombresunicos=false```  Ver por ejemplo tablas básicas, departamentos, municipios y clases.
 
 # Datos por defecto
 
@@ -20,6 +20,8 @@ Se recomienda ubicar datos básicos de las tablas propias del motor en ```db/dat
 Si deben hacerse cambios a datos de tablas básicas de motores que se carguen se recomienda hacerlo en ```db/cambios-basicas.rb```
 
 En una aplicación los datos básicos de los motores que la aplicación use se cargarán desde ```db/seed.rb``` con la función Sip::carga_semillas_sql.
+
+Cuando se modifiquen desde la aplicación los datos básicos de tablas propias de una aplicación puede generar nuevamente db/datos-basicas.sql ejecutando la tarea ```rake sip:vuelcabasicas```
 
 # Migraciones
 
