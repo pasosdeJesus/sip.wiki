@@ -1,5 +1,5 @@
 
-Una tabla básica representa un tipo de dato por utilizar en un sistema de información con unas pocas opciones, cada una con un nombre (por ejemplo país, tipo de documento de identidad, etc.). Incluye lo que en otros sistemas de información se llama parámetros de la apliación y vocabularios controlados.
+Una tabla básica representa un tipo de dato por utilizar en un sistema de información con unas pocas opciones, cada una con un nombre (por ejemplo país, tipo de documento de identidad, etc.). Incluye lo que en otros sistemas de información se llama _parámetros de la aplicación_ y _vocabularios controlados_.
 
 # Generador de nuevas tablas básicas
 
