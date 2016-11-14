@@ -4,7 +4,7 @@ Sin embargo para los usuarios del sistema de información debería ser natural u
 
 En SIP se ha extendido ActiveRecord::Base para poder indicar:
 * campos numéricos con decimales (por ejemplo cantidades monetarias) que deben presentarse con las convenciones del locale de la aplicación (definidas en I18n::t('numeric')
-* Campos de fecha que deben presentarse en formato estilo '05/Mar/2016'
+* Campos de fecha que deben presentarse en otrso formatos, por ejemplo '05/Mar/2016'
 
 ## Campos númericos con decimales localizados
 Si en la base de datos hay un campo ```saldo``` declare que se podrá presentar o recibir localizado en el módelo con:
@@ -12,13 +12,13 @@ Si en la base de datos hay un campo ```saldo``` declare que se podrá presentar 
 flotante_localizado :saldo
 ```
 
-Esto agregará la posibilidad de presentar saldo_localizado o escribir en este, haciendo las conversiones del locale.
+Esto agregará la posibilidad de presentar ```saldo_localizado``` o escribir en este, haciendo las conversiones del locale del servidor.
 
 Para validaciones en el modelo puede seguir usando ```saldo```, pero en vistas y donde aplique en el controlador podrá usar ```saldo_localizado``` (por ejemplo en el formulario y por tanto en la lista blanca de parametros por recibir). 
 
-## Campos de fecha por presentar en formato ddMyyyy
+## Campos de fecha en formatos localizados
 
-El formato de la fecha especifiquelo en  config/application.rb con ```config.x.formato_fecha```.  Esto fijara el formato que DatePicker usará en la interfaz, con algunas funciones auxiliares este mismo se emplea al lado del servidor para convertir al formato de PostgreSQL (al lado del servidor los formatos se especifican con notación de POSIX que es diferente, por eso y para convertir al formato estándar de PostgreSQL se requieren ayudadores).   En el momento de este escrito los formatos que más se han probado son:
+El formato de la fecha especifiquelo en  ```config/application.rb``` con ```config.x.formato_fecha```.  Esto fijara el formato que DatePicker usará en la interfaz, con algunas funciones auxiliares este mismo se emplea al lado del servidor para convertir al formato de PostgreSQL (al lado del servidor los formatos se especifican con notación de POSIX que es diferente, por eso y para convertir al formato estándar de PostgreSQL se requieren ayudadores).   En el momento de este escrito los formatos que más se han probado son:
 * ```yyyy-mm-dd``` (por ejemplo 2016-01-24, este es el formato estándar de PostgreSQL).
 * ```dd-M-yyyy``` (por ejemplo 24-Ene-2016) 
 * ```dd/M/yyyy``` (por ejemplo 24/Ene/2016) 
@@ -29,3 +29,8 @@ En los modelos puede emplear ```campofecha_localizado``` para señalar los campo
 ```
 campofecha_localizado :fechadeshabilitacion
 ```
+En las vistas utilice el nombre del campo pero agregandole ```_localizado``` por ejemplo ```fechadeshabilitacion_localizado```.  Cuando asigne este campo, se asignará automáticamente la misma fecha pero en formato estándar de PostgreSQL a fechadeshabilitación.  Analogamente cuando leea fechadeshabilitacion_localizado, leerá la misma información de fechadeshabiltiación pero convertida automáticamente al formato de config.x.formato_fecha.
+
+Tabién puede utilizar las funciones auxiliares 
+* ```fecha_local_estandar``` Que convierte una fecha en el formato especificado en config.x.formato_fecha al formato estándar de PostgreSQL
+* ```fecha_estandar_local``` Que convierte una fecha en el formato estándar de PostgreSQL al especificado en config.x.formato_fecha
