@@ -18,11 +18,14 @@ Para validaciones en el modelo puede seguir usando ```saldo```, pero en vistas y
 
 ## Campos de fecha por presentar en formato ddMyyyy
 
-Si en la base de datos hay un campo ```fechainicio``` declare que se podrá presentar o recibir localizado en el módelo con:
-```
-fecha_ddMyyyy :fechainicio
-```
+El formato de la fecha especifiquelo en  config/application.rb con ```config.x.formato_fecha```.  Esto fijara el formato que DatePicker usará en la interfaz, con algunas funciones auxiliares este mismo se emplea al lado del servidor para convertir al formato de PostgreSQL (al lado del servidor los formatos se especifican con notación de POSIX que es diferente, por eso y para convertir al formato estándar de PostgreSQL se requieren ayudadores).   En el momento de este escrito los formatos que más se han probado son:
+* ```yyyy-mm-dd``` (por ejemplo 2016-01-24, este es el formato estándar de PostgreSQL).
+* ```dd-M-yyyy``` (por ejemplo 24-Ene-2016) 
+* ```dd/M/yyyy``` (por ejemplo 24/Ene/2016) 
+* ```dd-mm-yyyy``` (por ejemplo 24-01-2016) 
+* ```dd/mm/yyyy``` (por ejemplo 24/01/2016) 
 
-Esto permitirá presentarlo/recibirlo localizado con ```fechainicio_ddMyyyy```
-
-Por el momento no se implementa de manera más general por las diferencias de formatos entre rails y datepicker.   El formato que usará datepicker se puede especificar en config/application.rb con ```config.x.formato_fecha```
+En los modelos puede emplear ```campofecha_localizado``` para señalar los campos tipo fecha que el usuario llenará con el formato de ```config.x.formato_fecha```, por ejemplo:
+```
+campofecha_localizado :fechadeshabilitacion
+```
