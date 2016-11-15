@@ -21,7 +21,7 @@ Si deben hacerse cambios a datos de tablas básicas de motores que se carguen se
 
 En una aplicación los datos básicos de los motores que la aplicación use se cargarán desde ```db/seed.rb``` con la función ```Sip::carga_semillas_sql```
 
-Cuando se modifiquen desde la aplicación los datos básicos de tablas propias de una aplicación puede generar nuevamente db/datos-basicas.sql ejecutando la tarea ```rake sip:vuelcabasicas```
+Cuando modifique desde la aplicación los datos de tablas básicas, se recomienda generar nuevamente el archivo ```db/datos-basicas.sql``` ejecutando la tarea ```rake sip:vuelcabasicas```
 
 # Migraciones
 
