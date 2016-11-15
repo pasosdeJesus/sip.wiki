@@ -27,17 +27,22 @@ Cuando modifique desde la aplicación los datos de tablas básicas, se recomiend
 
 Además de  la migración inicial para crear la tabla básica y una migración por cada actualización a la estructura de la tabla, se recomienda:
 * Una migración para incluir los datos por defecto iniciales
-* Una migración por cada modificación a los datos por defecto de la tabla básica --y la respectiva modificación a las semillas de db/datos-basicas.rb y db/cambios-basicas.rb, de forma que estos últimos consten únicamente de INSERT (y si acaso UPDATE para sobrellevar integridad referencial) tengan el estado esperado más reciente de los datos por defecto de las tablas básicas.
+* Una migración por cada modificación a los datos por omisión de la tabla básica --y la respectiva modificación a las semillas de ```db/datos-basicas.rb``` y/o ```db/cambios-basicas.rb```, de forma que estos últimos consten únicamente de ```INSERT``` (y si acaso ```UPDATE``` para sobrellevar integridad referencial) y así tengan el estado esperado más reciente de los datos por omisión de las tablas básicas.
 
 # Listado de tablas básicas
 
-Unas tareas rake para actualizar índices, volcar tablas y la creación automática de rutas dependen de algunos listados que deben definirse en  ```ability.rb``` (ubicado en app/models en aplicaciones y en app/models/mimotor en motores):
-- ```@@tablasbasicas```: Con listado de tablas básicas, cada una especificada como un arreglo de 2, prefijo y tabla
-- ```@@basicas_id_noauto```: Con listado de tablas básicas cuyo id no es entero autoincremental
-- ```@@nobasicas_indice_seq_con_id```: Con listado de tablas no básicas pero que tienen un índice que requiere actualización.
-- ```@@tablasbasicas_prio```: Con listado de tablas básicas que deben volcarse primero (para mantener integridad ref).
+Es importante definir algunas funciones en  ```ability.rb``` (ubicado en ```app/models``` en aplicaciones y en ```app/models/mimotor en motores```) para:
+1. Que las rutas para ver y modificar tablas básicas y sus vistas se generen automáticamente
+2. Que operen algunas tareas ```rake``` para actualizar índices (```rake sip:indices```) y  volcar y restaurar tablas.
+Las funciones a definir son:
+- ```def tablasbasicas```: Listado de tablas básicas, cada una especificada como un arreglo de 2, prefijo y tabla
+- ```def basicas_id_noauto```: Listado de tablas básicas cuyo id no es entero autoincremental
+- ```def nobasicas_indice_seq_con_id```: Listado de tablas no básicas pero que tienen un índice que requiere actualización.
+- ```def tablasbasicas_prio```: Listado de tablas básicas que deben volcarse primero (para mantener integridad referencial).
 
-Además especialmente si hace un motor es recomendable que defina constantes relacionadas con los anteriores con las tablas propias del motor: ```BASICAS_PROPIAS, BASICAS_ID_NOAUTO, NOBASICAS_INDSEQID, BASICAS_PRIO``` para que puedan ser referenciadas facilmente desde el ability.rb de otros motores o aplicaciones.
+Además es recomendable (especialmente si hace un motor) que defina constantes relacionadas pero propias del motor: ```BASICAS_PROPIAS, BASICAS_ID_NOAUTO, NOBASICAS_INDSEQID, BASICAS_PRIO``` para que puedan ser referenciadas facilmente desde el ability.rb de otros motores o aplicaciones.
+
+Para mantener los arreglos descritos, recomendamos no emplear variables de clase (e.g Antes usabamos @@tablasbasicas) por que el orden en el que se cargan los archivo ```ability.rb``` de los diversos motores y de la aplicación es diferente en modo de producción que en modo de desarrollo (en modo de producción usa carga ávida _eager_) que puede dar lugar a definiciones erradas e inesperadas.
 
 # Controlador
 
@@ -46,7 +51,7 @@ el método de clase ```human_attribute_name(campo)```
 Los valores de cada campo los genera con el método ```presenta``` del modelo. 
 Este método por defecto genera:
 * Booleanos como si y no
-* Campos que sean llaves foraneas con el método ```presenta_nombre``` de 
+* Campos que sean llaves foráneas con el método ```presenta_nombre``` de 
   la tabla relacionada
 * Asociaciones ```has_many``` en tablas combinadas concatendando los nombres
   (mediante ```presenta_nombre```) y separando con ';'
