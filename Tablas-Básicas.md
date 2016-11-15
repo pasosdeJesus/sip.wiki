@@ -3,7 +3,7 @@ Una tabla básica representa un tipo de dato por utilizar en un sistema de infor
 
 # Generador de nuevas tablas básicas
 
-Las nuevas tablas básicas y bastantes de los cambios requeridos se recomienda iniciarlos con la tarea rake sip:tablabasica.  
+Las nuevas tablas básicas y bastantes de los cambios requeridos se recomienda iniciarlos con la tarea ```rake sip:tablabasica```  
 
 # Modelo
 
