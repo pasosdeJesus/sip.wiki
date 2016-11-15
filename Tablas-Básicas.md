@@ -12,7 +12,7 @@ A nivel de tabla en la base de datos tiene por lo menos:
 - ```nombre``` (por defecto máximo de 500 caracteres, obligatorio, se recomienda unicidad y mayúsculas),
 - ```observaciones``` (por defecto máximo de 5000 caracteres)
 
-El modelo en Rails debe incluir el módulo Sip::Basica que tendrá en cuenta esto y otros detalles.  Si una tabla básica no requiere unicidad de nombres debe definirse la constante ```Nombresunicos=false```  Ver por ejemplo tablas básicas, departamentos, municipios y clases.
+El modelo en Rails debe incluir el módulo ```Sip::Basica``` que tendrá en cuenta esto y otros detalles.  Si una tabla básica no requiere unicidad de nombres debe definirse la constante ```Nombresunicos=false```  Ver por ejemplo tablas básicas, departamentos, municipios y clases.
 
 # Datos por defecto
 
