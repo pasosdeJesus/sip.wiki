@@ -4,9 +4,9 @@ Casi todos están en el espacio de nombres ```Sip``` excepto ```usuario``` y ```
 
 Se usa con todas las tablas en espacio de nombres ```sip_```, por lo cual se definen de verdad en ```lib/sip/concerns/models``` y en ```app/models/sip``` sólo  se incluyen.  
 
-Si motores descendientes de ```sip``` debe modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Ver por ejemplo https://github.com/pasosdeJesus/sivel2_gen/blob/master/lib/sivel2_gen/concerns/models/etiqueta.rb
+Si motores descendientes de ```sip``` deben modificarlos, se espera que usen la misma técnica, recordando que ```concerns/models/mimodelo``` puede incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.   Ver por ejemplo https://github.com/pasosdeJesus/sivel2_gen/blob/master/lib/sivel2_gen/concerns/models/etiqueta.rb
 
-Si una aplicación requiere modificar uno de estos modelos se recomienda en ```app/decorators/sip/mimodelo```.  Puede ver un ejemplo completo en https://github.com/pasosdeJesus/sivel2_sjrcol/blob/master/app/decorators/sivel2_gen/caso_decorator.rb
+Una aplicación que requiera modificar uno de estos modelos tiene dos posibilidades: (1) Crear un decorador en ```app/decorators/sip/mimodelo.rb``` o (2) definir la clase nuevamente en ```app/models/sip/mimodelo.rb``` e incluir el módulo de sip ubicado en ```lib/sip/concerns/models/mimodelo```.      Por uniformidad y para facilitar la conversión de aplicaciones en motores preferimos el segundo método.
 
 Las tablas básicas no requieren que se definan vistas, sino que su módelo incluya ```Sip::Basica``` y que su  controlador sea descendiente de ```Sip::Admin::BasicasController```, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 
