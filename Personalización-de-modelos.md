@@ -10,6 +10,11 @@ Una aplicación que requiera modificar uno de estos modelos tiene dos posibilida
 
 Las tablas básicas no requieren que se definan vistas, sino que su módelo incluya ```Sip::Basica``` y que su  controlador sea descendiente de ```Sip::Admin::BasicasController```, ver [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 
+### Tablas unión
+Las tablas unión que rails genera no tienen llave primaria simple (es compuesta), por eso no debe llamarse el método destroy en objetos de esta.
+
+Por lo mismo las asociaciones (e.g has_many) que se definan a estas tablas en los modelos de otras tablas (las que se unen) deben usar dependent: delete_all en lugar de dependent: destroy 
+
 ### Herencia con ```ability``` y ```usuarios```
 
 Por si se quiere usar el método de mixins, al igual que en otros modelos se definen ```lib/sip/concerns/models/{ability,usuario}.rb``` y en ```app/models/sip/{ability,usuario}.rb``` sólo se incluyen.   Las vistas de usuario se definen en ```app/views/sip/usuarios,``` incluyendo una vista parcial ```_usuario.html.erb```
