@@ -25,7 +25,7 @@ El formato de la fecha especifiquelo en  ```config/application.rb``` con ```conf
 * ```dd-mm-yyyy``` (por ejemplo 24-01-2016) 
 * ```dd/mm/yyyy``` (por ejemplo 24/01/2016) 
 
-En los modelos puede emplear ```campofecha_localizado``` para señalar los campos tipo fecha que el usuario llenará con el formato de ```config.x.formato_fecha```, por ejemplo:
+En los modelos incluya ```include Sip::Localizacion``` y emplee ```campofecha_localizado``` para señalar los campos tipo fecha que el usuario llenará con el formato de ```config.x.formato_fecha```, por ejemplo:
 ```
 campofecha_localizado :fechadeshabilitacion
 ```
