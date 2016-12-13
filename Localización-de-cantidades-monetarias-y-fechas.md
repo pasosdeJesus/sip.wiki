@@ -29,8 +29,8 @@ En los modelos incluya ```include Sip::Localizacion``` y emplee ```campofecha_lo
 ```
 campofecha_localizado :fechadeshabilitacion
 ```
-En las vistas utilice el nombre del campo pero agregandole ```_localizado``` por ejemplo ```fechadeshabilitacion_localizado```.  Cuando asigne este campo, se asignará automáticamente la misma fecha pero en formato estándar de PostgreSQL a fechadeshabilitación.  Analogamente cuando leea fechadeshabilitacion_localizado, leerá la misma información de fechadeshabiltiación pero convertida automáticamente al formato de config.x.formato_fecha.
+En las vistas utilice el nombre del campo pero agregandole ```_localizada``` por ejemplo ```fechadeshabilitacion_localizada```.  Cuando asigne este campo, se asignará automáticamente la misma fecha pero en formato estándar de PostgreSQL a ```fechadeshabilitacion```.  Analogamente cuando lea ```fechadeshabilitacion_localizada```, leerá la misma información de ```fechadeshabiltiacion``` pero convertida automáticamente al formato de ```config.x.formato_fecha```.
 
 Tabién puede utilizar las funciones auxiliares 
-* ```fecha_local_estandar``` Que convierte una fecha en el formato especificado en config.x.formato_fecha al formato estándar de PostgreSQL
-* ```fecha_estandar_local``` Que convierte una fecha en el formato estándar de PostgreSQL al especificado en config.x.formato_fecha
+* ```fecha_local_estandar``` Que convierte una fecha en el formato especificado en ```config.x.formato_fecha``` al formato estándar de PostgreSQL
+* ```fecha_estandar_local``` Que convierte una fecha en el formato estándar de PostgreSQL al especificado en ```config.x.formato_fecha```
