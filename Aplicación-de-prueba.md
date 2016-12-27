@@ -1,5 +1,4 @@
-Asegurate de tener un ambiente con Ruby on Rails.  Recomendamos:
-  http://dhobsd.pasosdejesus.org/Ruby_on_Rails_en_OpenBSD.html
+Asegurate de contar con los [https://github.com/pasosdeJesus/sip/wiki/Requerimientos](Requerimientos)
 
 Crea un usuario para la base de datos (remplaza ```nuevaclave``` por la clave que le pondás)
 ```
