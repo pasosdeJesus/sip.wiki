@@ -1,3 +1,6 @@
+Asegurate de tener un ambiente con Ruby on Rails recomendamos:
+```http://dhobsd.pasosdejesus.org/Ruby_on_Rails_en_OpenBSD.html```
+
 Crea un usuario para la base de datos (remplaza ```nuevaclave``` por la clave que le pondás)
 ```
 $ doas su - _postgresql
