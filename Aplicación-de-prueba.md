@@ -32,5 +32,5 @@ Finalmetne inicia la aplicación, por ejemplo asociandola al puerto 3000 (por om
 rails s -b192.168.1.3
 ```
 
-Usa la aplicación con un navegador en http://192.168.1.3:3000, puede ingresar con el usuario ```sip``` y la clave ```sip123```
+Usa la aplicación con un navegador en http://192.168.1.3:3000, puedes ingresar con el usuario ```sip``` y la clave ```sip123```
 
