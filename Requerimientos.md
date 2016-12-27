@@ -1,7 +1,7 @@
 * Ruby version >= 2.3
-* Ruby on Rails 4.2.x
-* PostgreSQL >= 9.4 con extensión ```unaccent``` disponible
-* Recomendado sobre adJ 5.8 (que incluye todos los componentes mencionados)
+* Ruby on Rails 5.0.x
+* PostgreSQL >= 9.5 con extensión ```unaccent``` disponible
+* Recomendado sobre adJ 5.9 (que incluye todos los componentes mencionados)
   usando ```bundler``` con ```doas```, ver
   <http://dhobsd.pasosdejesus.org/bundler-doas.html>.
 * El usuario que utilice la aplicación debe tener permiso de usar al menos
