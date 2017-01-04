@@ -1,6 +1,8 @@
-Para convertir las pruebas que usan rspec+capybara+capybara-webkit a minitest+capybara+poltergeist
+Para convertir las pruebas que usan rspec+capybara+capybara-webkit a minitest+capybara+poltergeist+phantomjs
 
-En el Gemfile, en la sección de pruebas agregue:
+Instale ```phantomjs```
+
+En el ```Gemfile```, en la sección de pruebas agregue:
 
 <pre>
 gem "connection_pool"
