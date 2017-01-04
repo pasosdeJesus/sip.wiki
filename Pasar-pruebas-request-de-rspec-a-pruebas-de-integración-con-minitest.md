@@ -1,6 +1,6 @@
 Para convertir las pruebas que usan rspec+capybara+capybara-webkit a minitest+capybara+poltergeist
 
-1. En el Gemfile, en la sección de pruebas agregue:
+En el Gemfile, en la sección de pruebas agregue:
 
 <pre>
 gem "connection_pool"
@@ -9,7 +9,7 @@ gem "poltergeist"
 gem 'minitest-rails-capybara'
 </pre>
 
-2. Cree el directorio ```test/integration``` y en  ```test/test_helper.rb``` ubique el siguiente contenido:
+Cree el directorio ```test/integration``` y en  ```test/test_helper.rb``` ubique el siguiente contenido:
 <pre>
 # encoding: utf-8
 
@@ -64,7 +64,8 @@ end
 ActiveRecord::Base.shared_connection = ActiveRecord::Base.connection
 </pre>
 
-3. Copie las pruebas de ```rspec/request``` a ```test/integration``` y modifíquelas teniendo en cuenta:
+Copie las pruebas de ```rspec/request``` a ```test/integration``` y modifíquelas teniendo en cuenta:
+
 * Cambiar el nombre del archivo. Por ejemplo si era ```rspec/request/acceso_spec.rb``` debe quedar como ```test/integration/acceso_test.rb```
 * Cambie ```require 'spec_helper'``` por ```require 'test_helper'```
 * Ponga todas las pruebas dentro de una clase: ```class AccesoTest < Capybara::Rails::TestCase ... end```
@@ -72,6 +73,7 @@ ActiveRecord::Base.shared_connection = ActiveRecord::Base.connection
 * Cambie los ```it``` por ```test``` por ejemplo en lugar de ```it "puede crear caso" do``` queda ```test "puede crear caso" do```
 * Cambie verificaciones del estilo ```expect(page).to_have_content('Administrar')``` por ```assert page.has_content?('Administrar')```
 
-4. En lugar de ```rspec``` las pruebas se ejecutan con  ```rails test``` que opcionalmente reciben el archivo que desea probar.
 
-5. Cada controlador de capybara es diferente, eventualmente tendrá que modificar las pruebas para que pasen.
+En lugar de ```rspec``` las pruebas se ejecutan con  ```rails test``` que opcionalmente reciben el archivo que desea probar.
+
+Cada controlador de capybara es diferente, eventualmente tendrá que modificar las pruebas para que pasen.
