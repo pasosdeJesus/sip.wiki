@@ -1,11 +1,68 @@
 Para convertir las pruebas que usan capybara-webkit:
 
-En el Gemfile, en la secciónd e pruebas agregue:
+En el Gemfile, en la secciónd de pruebas agregue:
 
 <pre>
 gem "connection_pool"
 gem "minitest-reporters" 
 gem "poltergeist" 
 gem 'minitest-rails-capybara'
-
 </pre>
+
+Cree el directorio ```test/integration``` y en  ```test/test_helper.rb``` ubique el siguiente contenido:
+<pre>
+# encoding: utf-8
+
+ENV['RAILS_ENV'] ||= 'test'
+require File.expand_path('../../config/environment', __FILE__)
+require 'rails/test_help'
+
+require 'minitest/reporters'
+Minitest::Reporters.use!(
+  Minitest::Reporters::ProgressReporter.new,
+  ENV,
+  Minitest.backtrace_filter)
+
+require "minitest/rails/capybara"
+require "capybara/rails"
+require "capybara/poltergeist"
+Capybara.javascript_driver = :poltergeist
+
+class ActiveSupport::TestCase
+  fixtures :all
+
+  #Rails.application.load_seed
+
+  protected
+  def load_seeds
+    load "#{Rails.root}/db/seeds.rb"
+  end
+end
+
+class ActionDispatch::IntegrationTest
+  # Ver http://www.rubytutorial.io/how-to-test-an-autocomplete-with-rails/
+  include Capybara::DSL
+
+  require 'capybara/poltergeist'
+
+  Capybara.javascript_driver = :poltergeist
+
+  def teardown
+    Capybara.current_driver = nil
+  end
+end
+
+class ActiveRecord::Base
+   # Ver https://gist.github.com/mperham/3049152
+   mattr_accessor :shared_connection
+   @@shared_connection = nil
+
+   def self.connection
+     @@shared_connection || ConnectionPool::Wrapper.new(:size => 1) { retrieve_connection }
+  end
+end
+ActiveRecord::Base.shared_connection = ActiveRecord::Base.connection
+</pre>
+
+Copie las pruebas de rspec/request a test/integration y modifiquelas teniendo en cuenta:
+* 
