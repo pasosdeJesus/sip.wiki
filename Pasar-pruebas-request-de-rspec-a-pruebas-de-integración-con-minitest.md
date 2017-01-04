@@ -64,5 +64,10 @@ end
 ActiveRecord::Base.shared_connection = ActiveRecord::Base.connection
 </pre>
 
-Copie las pruebas de rspec/request a test/integration y modifiquelas teniendo en cuenta:
-* 
+Copie las pruebas de ```rspec/request``` a ```test/integration``` y modifíquelas teniendo en cuenta:
+* Cambiar el nombre del archivo. Por ejemplo si era ```rspec/request/acceso_spec.rb``` debe quedar como ```test/integration/acceso_test.rb```
+* Cambie ```require 'spec_helper'``` por ```require 'test_helper'```
+* Ponga todas las pruebas dentro de una clase: ```class AccesoTest < Capybara::Rails::TestCase ... end```
+* Quite los describe
+* Cambie los ```it``` por ```test``` por ejemplo en lugar de ```it "puede crear caso" do``` queda ```test "puede crear caso" do```
+* Cambie verificaciones del estilo ```expect(page).to_have_content('Administrar')``` por ```assert page.has_content?('Administrar')```
