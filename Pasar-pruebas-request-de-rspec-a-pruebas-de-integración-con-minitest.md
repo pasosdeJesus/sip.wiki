@@ -1,6 +1,6 @@
 Para convertir las pruebas que usan rspec+capybara+capybara-webkit a minitest+capybara+poltergeist+phantomjs
 
-Instale ```phantomjs```
+Instale ```phantomjs``` (hace parte de adJ 6.0)
 
 En el ```Gemfile```, en la sección de pruebas agregue:
 
