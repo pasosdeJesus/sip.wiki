@@ -2,7 +2,7 @@ Para convertir las pruebas que usan rspec+capybara+capybara-webkit a minitest+ca
 
 Instale ```phantomjs``` (hace parte de adJ 6.0)
 
-En el ```Gemfile```, en la sección de pruebas agregue:
+En el ```Gemfile```, en la sección de pruebas quite la gema ```rspec-rails``` y agregue:
 
 <pre>
 gem "connection_pool"
@@ -70,7 +70,12 @@ Copie las pruebas de ```rspec/request``` a ```test/integration``` y modifíquela
 
 * Cambiar el nombre del archivo. Por ejemplo si era ```rspec/request/acceso_spec.rb``` debe quedar como ```test/integration/acceso_test.rb```
 * Cambie ```require 'spec_helper'``` por ```require 'test_helper'```
-* Ponga todas las pruebas dentro de una clase: ```class AccesoTest < Capybara::Rails::TestCase ... end```
+* Ponga todas las pruebas dentro de una clase:
+<pre>
+class AccesoTest < Capybara::Rails::TestCase 
+  ...
+end
+</pre>
 * Quite los ```describe```
 * Cambie los ```it``` por ```test``` por ejemplo en lugar de ```it "puede crear caso" do``` queda ```test "puede crear caso" do```
 * Cambie verificaciones del estilo ```expect(page).to_have_content('Administrar')``` por ```assert page.has_content?('Administrar')```
