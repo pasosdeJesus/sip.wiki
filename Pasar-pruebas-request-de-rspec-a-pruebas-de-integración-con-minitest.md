@@ -74,8 +74,7 @@ Copie las pruebas de ```rspec/request``` a ```test/integration``` y modifíquela
 <pre>
 class AccesoTest < Capybara::Rails::TestCase 
   ...
-end
-</pre>
+end</pre>
 * Quite los ```describe```
 * Cambie los ```it``` por ```test``` por ejemplo en lugar de ```it "puede crear caso" do``` queda ```test "puede crear caso" do```
 * Cambie verificaciones del estilo ```expect(page).to_have_content('Administrar')``` por ```assert page.has_content?('Administrar')```
