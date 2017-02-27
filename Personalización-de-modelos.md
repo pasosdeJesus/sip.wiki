@@ -23,6 +23,7 @@ En motores descendientes podría usarse la misma técnica, pero es más breve de
 
 Se espera que las aplicaciones creen ```app/models/ability.rb``` y  ```app/models/usuario.rb``` que hereden respectivamente de Sip::Ability y Sip::Usuario (o sus equivalentes en otros motores descendientes de sip, como por ejemplo https://github.com/pasosdeJesus/cor1440/blob/master/app/models/ability.rb y https://github.com/pasosdeJesus/cor1440/blob/master/app/models/usuario.rb ).
   
+En la tabla usuario no puede sobrecargarse la validación de mínima longitud, por lo que se ha introducido la constante  ```longitud_nusuario``` en ```lib/sip/engine.rb``` (inicialmente en valor 15) que una aplicación puede sobrecargar en ```config/initializers/sip.rb```  (ver por ejemplo <https://github.com/pasosdeJesus/sal7711_cinep/blob/master/config/initializers/sip.rb.plantilla> ).
 Una convención respecto a permiso de ingresar a la página principal por parte de un usuario autenticado es que tenga la habilidad de CanCanCan: ```:contar,  Sip::Ubicacion``` Por esto en motores que sobrecargen la función ```initialize``` de ```ability.rb``` debe asegurarse de pemitir esta operación a todos los usuarios:
 ```
   can :contar, Sip::Ubicacion
