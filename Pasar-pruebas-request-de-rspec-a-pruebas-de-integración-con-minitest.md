@@ -83,3 +83,7 @@ end</pre>
 En lugar de ```rspec``` las pruebas se ejecutan con  ```rails test``` que opcionalmente reciben el archivo que desea probar.
 
 Cada controlador de capybara es diferente, eventualmente tendrá que modificar las pruebas para que pasen.
+
+# Referencias
+
+* http://www.rubypigeon.com/posts/minitest-cheat-sheet/
