@@ -8,13 +8,13 @@ Las nuevas tablas básicas y bastantes de los cambios requeridos se recomienda i
 # Modelo
 
 A nivel de tabla en la base de datos tiene por lo menos: 
-- ```id``` (por defecto un entero autoincremental, pero puede ser otro tipo)
-- ```nombre``` (por defecto máximo de 500 caracteres, obligatorio, se recomienda unicidad y mayúsculas),
-- ```observaciones``` (por defecto máximo de 5000 caracteres)
+- ```id``` (por omisión un entero autoincremental, pero puede ser otro tipo)
+- ```nombre``` (por omisión máximo de 500 caracteres, obligatorio, se recomienda unicidad y mayúsculas),
+- ```observaciones``` (por omisión máximo de 5000 caracteres)
 
 El modelo en Rails debe incluir el módulo ```Sip::Basica``` que tendrá en cuenta esto y otros detalles.  Si una tabla básica no requiere unicidad de nombres debe definirse la constante ```Nombresunicos=false```  Ver por ejemplo tablas básicas, departamentos, municipios y clases.
 
-# Datos por defecto
+# Datos por omisión
 
 Se recomienda ubicar datos básicos de las tablas propias del motor en ```db/datos-basicas.rb```
 Si deben hacerse cambios a datos de tablas básicas de motores que se carguen se recomienda hacerlo en ```db/cambios-basicas.rb```
@@ -26,7 +26,7 @@ Cuando modifique desde la aplicación los datos de tablas básicas, se recomiend
 # Migraciones
 
 Además de  la migración inicial para crear la tabla básica y una migración por cada actualización a la estructura de la tabla, se recomienda:
-* Una migración para incluir los datos por defecto iniciales
+* Una migración para incluir los datos por omisión iniciales
 * Una migración por cada modificación a los datos por omisión de la tabla básica --y la respectiva modificación a las semillas de ```db/datos-basicas.rb``` y/o ```db/cambios-basicas.rb```, de forma que estos últimos consten únicamente de ```INSERT``` (y si acaso ```UPDATE``` para sobrellevar integridad referencial) y así tengan el estado esperado más reciente de los datos por omisión de las tablas básicas.
 
 # Listado de tablas básicas
@@ -49,7 +49,7 @@ Para mantener los arreglos descritos, recomendamos no emplear variables de clase
 A nivel de controlador las acciones ```index``` y ```show``` presentan los nombres de campos usando
 el método de clase ```human_attribute_name(campo)```
 Los valores de cada campo los genera con el método ```presenta``` del modelo. 
-Este método por defecto genera:
+Este método por omisión genera:
 * Booleanos como si y no
 * Campos que sean llaves foráneas con el método ```presenta_nombre``` de 
   la tabla relacionada
