@@ -61,6 +61,10 @@ En los modelos puede sobrecargar los métodos de objeto ```presenta_nombre```
 y ```presenta```, así como definir traducciones o sobrecargar el método de clase
 ```human_attribute_name``` para personalizar más.
 
+# Vistas
+
+Son automáticas, no necesita editar código para estas. 
+
 En el formulario de edición/creación como controles de edición se usaran:
 * Campos de selección para llaves foraneas
 * Campos de selección múltiple para asociaciones ```has_many```
@@ -70,6 +74,11 @@ En el formulario de edición/creación como controles de edición se usaran:
 
 Sin embargo puede personalizarse el control para edición para un campo
 digamos con nombre ```tfuente``` creando en la aplicación la vista parcial ```app/views/sip/admin/basicas/_tfuente.html.erb```
+
+Hay tablas que no son básicas pero son muy similares (por cuanto tienen un campo nombre). En tales casos es posible usar la infraestructura para tablas básicas, simplificar así la creación del controlador y ahorrarse la creación de vistas, puede ver un ejemplo con proyectofinanciero del motor cor1440_gen:
+- Modelo: https://github.com/pasosdeJesus/cor1440_gen/blob/master/lib/cor1440_gen/concerns/models/proyectofinanciero.rb y https://github.com/pasosdeJesus/cor1440_gen/blob/master/app/models/cor1440_gen/proyectofinanciero.rb
+- Controlador: https://github.com/pasosdeJesus/cor1440_gen/blob/master/lib/cor1440_gen/concerns/controllers/proyectosfinancieros_controller.rb y https://github.com/pasosdeJesus/cor1440_gen/blob/master/app/controllers/cor1440_gen/proyectosfinancieros_controller.rb
+- Vista: no se requiere
 
 ### Actualización de indices y volcado de datos
 
