@@ -17,19 +17,19 @@ echo "*:*:*:sipdes:nuevaclave" >> ~/.pgpass
 ```
 Copia la plantilla de configuración de la base de datos y modificala con la nueva clave que asignaste (y el usuario si lo cambiaste y si lo deseas puees cambiar nombres de base de datos, o ubicación del socket de PostgreSQL):
 ```
-$ cd spec/dummy
+$ cd test/dummy
 $ cp config/database.yml.plantilla config/database.yml
 $ vi config/database.yml
 ```
 En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asignado al usuario ```sipdes```.
 
-A continuación desde el mismo directorio ```spec/dummy``` crea la base de datos
+A continuación desde el mismo directorio ```test/dummy``` crea la base de datos
 ```
 rake db:setup
 rake sip:indices
 ```
 
-Finalmetne inicia la aplicación, por ejemplo asociandola al puerto 3000 (por omisión) de la IP del servidor donde operas (en este ejemplo 192.168.1.3) con:
+Finalmetne inicia la aplicación, por ejemplo asociándola al puerto 3000 (por omisión) de la IP del servidor donde operas (en este ejemplo 192.168.1.3) con:
 ```
 rails s -b192.168.1.3
 ```
