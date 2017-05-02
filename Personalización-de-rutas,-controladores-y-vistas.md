@@ -66,6 +66,7 @@ scope 'miorg/miap' do
 end
 </pre>
 No incluya entre estos el montaje de las rutas de sip y otros motores
+
 2. Después de cerrar esa sección ```scope```, incluya puntos de montaje de motores como sip asi:
 <pre>
 mount Sip::Engine, at: '/miorg/miap', as: 'sip'
