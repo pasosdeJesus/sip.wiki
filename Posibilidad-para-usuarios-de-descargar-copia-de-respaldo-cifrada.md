@@ -15,21 +15,21 @@ when Ability::ROLADMIN
 ```
 
 # Utilización por parte de usuarios finales
-Se recomienda usarlo con periodicidad (por ejemplo mensual) para descargar
+
+Se recomienda con periodicidad (por ejemplo mensual) descargar
 y archivar un respaldo seguro de los anexos y la base de datos.  Un respaldo
 de estos se puede usar para reconstruir el sitio o para cambiar de hospedaje
-o de plataforma si alguna vez lo requieren  (esperamos que no).
+o de plataforma si alguna vez se requiere.
 
 Se recomienda elegir una clave que sólo las personas responsables de la
 organización conozcan y cambiarla por ejemplo anualmente.
 
-> ![Aviso](img/aviso.png)
 > ***Aviso***
 > *La clave es indispensable para acceder al archivo de respaldo.*
-> *Si olvidan la clave perderán la información.*
+> *Si olvida la clave perderá la información.*
 
-Se realiza desde el menú __Administración->Respaldo cifrado__ que lo
-conducirá a formulario que solicita clave y confirmación.
+La copia cifrada se descarga desde el menú __Administración->Respaldo cifrado__ que lo
+conducirá a formulario que solicita clave y confirmación (es decir repetir la clave).
 
 Una vez de una clave y su confirmación se descargará un archivo, se trata
 de un comprimido de los anexos y de la base de datos pero cifrado con la
