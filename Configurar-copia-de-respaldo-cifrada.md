@@ -1,0 +1,14 @@
+Para que los usuarios puedan descargar copia de respaldo cifrada que les permite recuperar el sitio (volcado de la base de datos y anexos):
+* Asegurar tener ```7z``` en servidor
+* Agregar un menú o alguna manera para que los roles con permiso puedan descargar. Por ejemplo en app/views/layout/application.html.erb agregar:
+```
+<% if can? :manage, Sip::Respaldo7z %>
+     <%= menu_item "Respaldo cifrado", sip.respaldo7z_path %>
+<% end %>
+```
+* Agregar permiso para que los roles apropiados puedan descargar, por ejemplo entre las autorización para el rol ROLADMIN de ```app/models/ability.rb``` agregar:
+```
+when Ability::ROLADMIN
+  can :manage, Sip::Respaldo7z
+```
+
