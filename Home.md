@@ -2,7 +2,7 @@ Motor para Sistemas de Información Estilo Pasos de Jesús
 
 
 - [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
-- [Tablas Básicas] (https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
+- [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 - [Personalización de rutas, controladores y vistas](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-rutas,-controladores-y-vistas)
 - [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
 - [Personalización de diseño, logo y favicon](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-dise%C3%B1o,-logo-y-favicon)
