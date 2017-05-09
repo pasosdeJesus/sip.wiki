@@ -7,6 +7,7 @@ Motor para Sistemas de Información Estilo Pasos de Jesús
 - [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
 - [Personalización de diseño, logo y favicon](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-dise%C3%B1o,-logo-y-favicon)
 - [Internacionalización y personalización de nombres de campos y tablas](https://github.com/pasosdeJesus/sip/wiki/Internacionalizaci%C3%B3n-y-personalizaci%C3%B3n-de-nombres-de-campos-y-tablas)
+- [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Pruebas](https://github.com/pasosdeJesus/sip/wiki/Pruebas)
 - [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
