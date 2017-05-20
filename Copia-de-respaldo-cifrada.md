@@ -1,7 +1,7 @@
 
 Se recomienda con periodicidad (por ejemplo mensual) descargar
-y archivar un respaldo seguro de los anexos y la base de datos.  Un respaldo
-de estos se puede usar para reconstruir el sitio o para cambiar de hospedaje
+y archivar un respaldo seguro de los anexos y la base de datos y almacenarlo en uno o varios discos externos que no mantengan conectados a computador alguno.
+Un respaldo de estos se puede usar para reconstruir el sitio o para cambiar de hospedaje
 o de plataforma si alguna vez se requiere.
 
 Se recomienda elegir una clave que sólo las personas responsables de la
