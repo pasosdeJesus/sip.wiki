@@ -16,4 +16,3 @@ when Ability::ROLADMIN
   can :manage, Sip::Respaldo7z
 ```
 
-En el computador cliente donde se realiza la descarga se podrá descomprimir siempre y cuando tenga 7z completo instalado.  Por ejemplo en el caso de Ubuntu 16.04 requiere instalar el paquete ```p7zip-full```
