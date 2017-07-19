@@ -1,6 +1,6 @@
-* Ruby version >= 2.3
-* Ruby on Rails 5.0.x
-* PostgreSQL >= 9.5 con extensión ```unaccent``` disponible
+* Ruby version >= 2.4
+* Ruby on Rails 5.1.x
+* PostgreSQL >= 9.6 con extensión ```unaccent``` disponible
 * ```node.js``` y ```coffescript``` instalado globalmente (i.e  ```npm install -g coffee-script```)
 * Recomendado sobre adJ 6.0 (que incluye todos los componentes mencionados)
   usando ```bundler``` con ```doas```, ver
