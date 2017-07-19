@@ -31,7 +31,7 @@ bin/rails sip:indices
 
 Finalmetne inicia la aplicación, por ejemplo asociándola al puerto 3000 (por omisión) de la IP del servidor donde operas (en este ejemplo 192.168.1.3) con:
 ```
-bin/rails s -b192.168.1.3
+bin/rails s -b 192.168.1.3
 ```
 
 Usa la aplicación con un navegador en http://192.168.1.3:3000, puedes ingresar con el usuario ```sip``` y la clave ```sip123```
