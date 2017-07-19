@@ -1,8 +1,8 @@
 * Ruby version >= 2.4
-* Ruby on Rails 5.1.x
+* Ruby on Rails 5.1.x 
 * PostgreSQL >= 9.6 con extensión ```unaccent``` disponible
 * ```node.js``` y ```coffescript``` instalado globalmente (i.e  ```npm install -g coffee-script```)
-* Recomendado sobre adJ 6.0 (que incluye todos los componentes mencionados)
+* Recomendado sobre adJ 6.1 (que incluye todos los componentes mencionados)
   usando ```bundler``` con ```doas```, ver
   <http://dhobsd.pasosdejesus.org/bundler-doas.html>.
 * El usuario que utilice la aplicación debe tener permiso de usar al menos
