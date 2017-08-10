@@ -156,7 +156,7 @@ Notará que las vistas automáticas usan bootstrap, chosen para los campos de te
 
 ## 2.3 Filtro en listado 
 
-Notara que en el listado del modelo (vista index) se ve un filtro que inicialmente sólo tiene la identificacioń (para buscar por esta), para agregar otros criterios basta agregar scopes apropiados en el modelo.
+Notará que en el listado del modelo (vista index) se ve un filtro que inicialmente sólo tiene la identificacioń (para buscar por esta), para agregar otros criterios basta agregar scopes en el modelo cuyo nombre sea de la forma :filtro_campo donde campo es alguno de los campos de atributos_index.
 
 Por ejemplo para filtrar  por tipo de moneda, 
 <pre>
@@ -165,4 +165,14 @@ scope :filtro_tipomoneda_id, lambda { |t|
 }
 </pre>
 
+Es fácil que el filtro maneje un rango usando los posfijos ini y fin, por ejemplo para filtrar en un rango de fechas:
+<pre>
+scope :filtro_fecha_localizadaini lambda { |f|
+  where('fecha >= ?', f)
+}
+
+scope :filtro_fecha_localizadafin lambda { |f|
+  where('fecha <= ?', f)
+}
+</pre>
 
