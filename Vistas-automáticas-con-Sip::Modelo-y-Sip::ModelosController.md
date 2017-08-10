@@ -122,7 +122,7 @@ class TasascambioController < Sip::ModelosController
     ])
   end
 end
-<pre>
+</pre>
 
 ## 2.1 Lo clásico de un controlador 
 
