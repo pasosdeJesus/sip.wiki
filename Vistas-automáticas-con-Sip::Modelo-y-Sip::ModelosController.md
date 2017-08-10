@@ -152,6 +152,16 @@ resources :tasascambio,
 
 El método genclase retorna el genéro en español del módelo, por ejemplo como decimos "la tasa de cambio" (femenino) se retorna 'F',  (si fueses "el proyecto" sería 'M').
 
+Notará que las vistas automáticas usan bootstrap, chosen para los campos de texto
+
+## 2.3 Filtro en listado 
+
+Notara que en el listado del modelo (vista index) se ve un filtro que inicialmente sólo tiene la identificacioń (para buscar por esta), para agregar otros criterios basta agregar scopes apropiados en el modelo.
+
+Por ejemplo para filtrar  por tipo de moneda, 
+scope :filtro_tipomoneda_id, lambda { |t|
+  where(tipomoneda_id: t)
+}
 
 
 
