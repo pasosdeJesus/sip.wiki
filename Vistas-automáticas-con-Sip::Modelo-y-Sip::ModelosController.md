@@ -176,3 +176,10 @@ scope :filtro_fecha_localizadafin, lambda { |f|
 }
 </pre>
 
+Para campos tipo cadena recomendamos algo como:
+<pre>
+scope :filtro_observaciones, lambda {|o|
+    where("unaccent(observaciones) ILIKE '%' || unaccent(?) || '%'", o)
+} 
+</pre>
+Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
