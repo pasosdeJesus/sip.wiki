@@ -165,7 +165,7 @@ scope :filtro_tipomoneda_id, lambda { |t|
 }
 </pre>
 
-Es fácil que el filtro maneje un rango usando los posfijos ini y fin, por ejemplo para filtrar en un rango de fechas:
+Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando un scope con posfijo ini y otro con posfijo fin, por ejemplo para filtrar en un rango de fechas:
 <pre>
 scope :filtro_fecha_localizadaini, lambda { |f|
   where('fecha >= ?', f)
