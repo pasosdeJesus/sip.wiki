@@ -167,11 +167,11 @@ scope :filtro_tipomoneda_id, lambda { |t|
 
 Es fácil que el filtro maneje un rango usando los posfijos ini y fin, por ejemplo para filtrar en un rango de fechas:
 <pre>
-scope :filtro_fecha_localizadaini lambda { |f|
+scope :filtro_fecha_localizadaini, lambda { |f|
   where('fecha >= ?', f)
 }
 
-scope :filtro_fecha_localizadafin lambda { |f|
+scope :filtro_fecha_localizadafin, lambda { |f|
   where('fecha <= ?', f)
 }
 </pre>
