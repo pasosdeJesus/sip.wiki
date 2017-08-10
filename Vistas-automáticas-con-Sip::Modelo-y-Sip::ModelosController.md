@@ -65,8 +65,10 @@ Note que es un modelo típico pero incluye Sip::Modelo para facilitar la creaci�
 
 ### 2. El controlador debe ser descendiente de Sip::ModelosController
 
-En este caso como la forma plural de tasa de cambio es tasas de cambio en config/initializers/inflections.rb agregamos:
-```inflect.irregular 'tasacambio', 'tasascambio'```
+En este caso como la forma plural de tasa de cambio es tasas de cambio en ```config/initializers/inflections.rb```agregamos:
+```
+  inflect.irregular 'tasacambio', 'tasascambio'
+```
 
 Y el contenido de ```app/controllers/tasascabio_controller``` es:
 <pre>
@@ -122,4 +124,34 @@ class TasascambioController < Sip::ModelosController
 end
 <pre>
 
-Notará que tiene varios métodos típicos de un controlador de rails: 
+## 2.1 Lo clásico de un controlador 
+
+Notará que tiene varios métodos típicos de un controlador de rails: ```tasacambio_params```, ```set_tasacambio``` y al comienzo las declaraciones:
+<pre>
+   before_action :set_tasacambio,
+    only: [:show, :edit, :update, :destroy]
+  load_and_authorize_resource class: ::Tasacambio
+</pre>
+
+La primera para establecer la variabee @tasacambio antes de llamar métodos show, edit, update y destroy con la función set_tasacambio.  Notará que esa función establece @ŧasacambio como es típico en rails, pero también @registros que es requerida por las vistas automáticas.
+La segunda asegura que se cumplan las reglas de autorización que se definan sobre ::TasaCambio.
+
+## 2.2 Lo nuevo en un controlador
+
+El método clase retorna una cadena con el módelo de la clase que principalmente modificaran las vistas automáticas.
+
+El método atributos_index retorna un vector con los campos que deben presentarse en la vista index (también sería posible especificar atributos por presentar en el formulario y en la vista show, pero si no se especifican mediante los métodos atributos_form y atributos_show por omisión serán los mismos de atributos_index.)
+
+El método index_reordenar reordena los registros que se presentarán en la vista index.
+
+El método new_modelo_path retorna la ruta para crear un nuevo registro de la tabla tasacambio.  En este caso supondremos que será el típico de rails que se crea cuando en ```config/routes.rb``` definimos:
+<pre>
+resources :tasascambio,
+      path_names: { new: 'nueva', edit: 'edita' }
+</pre>
+
+El método genclase retorna el genéro en español del módelo, por ejemplo como decimos "la tasa de cambio" (femenino) se retorna 'F',  (si fueses "el proyecto" sería 'M').
+
+
+
+
