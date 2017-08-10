@@ -1,10 +1,10 @@
-Emplear tipos estándar en base de datos (i.e  ```:decimal, precision: 20, scale: 2``` para cantidades monetarias (e.g 4333.33) e ISO 8601 para fechas (e.g '2016-03-13').
+Es recomendable emplear tipos estándar en base de datos (i.e  ```:decimal, precision: 20, scale: 2``` para cantidades monetarias (e.g 4333.33) e ISO 8601 para fechas (e.g '2016-03-13').
 
 Sin embargo para los usuarios del sistema de información debería ser natural utilizar las convenciones de su país.  
 
 En SIP se ha extendido ActiveRecord::Base para poder indicar:
 * campos numéricos con decimales (por ejemplo cantidades monetarias) que deben presentarse con las convenciones del locale de la aplicación (definidas en I18n::t('numeric')
-* Campos de fecha que deben presentarse en otrso formatos, por ejemplo '05/Mar/2016'
+* Campos de fecha que deben presentarse en otros formatos, por ejemplo '05/Mar/2016'
 
 ## Campos númericos con decimales localizados
 Si en la base de datos hay un campo ```saldo``` declare que se podrá presentar o recibir localizado en el módelo con:
@@ -14,7 +14,7 @@ flotante_localizado :saldo
 
 Esto agregará la posibilidad de presentar ```saldo_localizado``` o escribir en este, haciendo las conversiones del locale del servidor.
 
-Para validaciones en el modelo puede seguir usando ```saldo```, pero en vistas y donde aplique en el controlador podrá usar ```saldo_localizado``` (por ejemplo en el formulario y por tanto en la lista blanca de parametros por recibir). 
+Para validaciones en el modelo puede seguir usando ```saldo```, pero en vistas y donde aplique en el controlador podrá usar ```saldo_localizado``` (por ejemplo en el formulario y por tanto en la lista blanca de parámetros por recibir). 
 
 ## Campos de fecha en formatos localizados
 
