@@ -159,9 +159,10 @@ Notará que las vistas automáticas usan bootstrap, chosen para los campos de te
 Notara que en el listado del modelo (vista index) se ve un filtro que inicialmente sólo tiene la identificacioń (para buscar por esta), para agregar otros criterios basta agregar scopes apropiados en el modelo.
 
 Por ejemplo para filtrar  por tipo de moneda, 
+<pre>
 scope :filtro_tipomoneda_id, lambda { |t|
   where(tipomoneda_id: t)
 }
-
+</pre>
 
 
