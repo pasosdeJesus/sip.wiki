@@ -9,7 +9,7 @@ Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tab
 * Valor en pesos de la moneda a la fecha dada
 
 
-1. Incluir Sip::Modelo en el modelo
+### 1. Incluir Sip::Modelo en el modelo
 
 Supongamos que creamos uno inicial con:
 <pre>
@@ -63,7 +63,7 @@ end
 Note que es un modelo típico pero incluye Sip::Modelo para facilitar la creación de vistas genéricas y Sip::Localizacion para facilitar localización de fechas.
 
 
-2. El controlador debe ser descendiente de Sip::ModelosController
+### 2. El controlador debe ser descendiente de Sip::ModelosController
 
 En este caso como la forma plural de tasa de cambio es tasas de cambio en config/initializers/inflections.rb agregamos:
 ```inflect.irregular 'tasacambio', 'tasascambio'```
