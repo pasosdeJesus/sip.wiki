@@ -1,5 +1,23 @@
-rails g migration crea_tasacambio
+En SIP es posible tener vistas automáticas para un modelo y su controlador, con buen grado de personalización.
 
+Esto requiere que el modelo incluya el módulo Sip::Modelo y que el controlador sea descendiente de Sip::ModelosControlador
+
+Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tabla histórica con tasas de cambio a diversos tipos de moneda (como se tiene en cor1440_cinep).  La tabla será tasacambio, con modelo Tasacambio sus campos serán:
+* id
+* Fecha localizada (i.e dia/Mes/año)
+* Tipo de moneda, la cual será llave foranea de la tabla básica Tipomoneda (es decir tendrá campos id y nombre). Sera un decimla localizado
+* Valor en pesos de la moneda a la fecha dada
+
+
+1. Incluir Sip::Modelo en el modelo
+
+Supongamos que creamos uno inicial con:
+<pre>
+rails g migration crea_tasacambio
+</pre>
+
+Y que en la migración que se crea (digamos db/migrate/20170810040012_crea_tasacambio.rb):
+<pre>
 class CreaTasacambio < ActiveRecord::Migration[5.1]
   def change
     create_table :tasacambio do |t|
@@ -11,7 +29,16 @@ class CreaTasacambio < ActiveRecord::Migration[5.1]
     add_foreign_key :tasacambio, :tipomoneda
   end
 end
+</pre>
 
+Se podrá crear la tabla en la base de datos con:
+<pre>
+rails db:migrate
+</pre>
+
+El modelo en ```app/models/tasacambio``` es:
+
+<pre>
 class Tasacambio < ActiveRecord::Base
   include Sip::Modelo
   include Sip::Localizacion
@@ -20,7 +47,6 @@ class Tasacambio < ActiveRecord::Base
   flotante_localizado :enpesos
 
   belongs_to :tipomoneda, class_name: '::Tipomoneda',
-    foreign_key: 'tipomoneda_id'
     foreign_key: 'tipomoneda_id'
 
   validates :fecha, presence: true
@@ -32,7 +58,18 @@ class Tasacambio < ActiveRecord::Base
     message: 'no puede haber dos tasas para una moneda en una misma fecha'
   }
 end
+</pre>
 
+Note que es un modelo típico pero incluye Sip::Modelo para facilitar la creación de vistas genéricas y Sip::Localizacion para facilitar localización de fechas.
+
+
+2. El controlador debe ser descendiente de Sip::ModelosController
+
+En este caso como la forma plural de tasa de cambio es tasas de cambio en config/initializers/inflections.rb agregamos:
+```inflect.irregular 'tasacambio', 'tasascambio'```
+
+Y el contenido de ```app/controllers/tasascabio_controller``` es:
+<pre>
 class TasascambioController < Sip::ModelosController
   helper ::ApplicationHelper
 
@@ -83,4 +120,6 @@ class TasascambioController < Sip::ModelosController
     ])
   end
 end
+<pre>
 
+Notará que tiene varios métodos típicos de un controlador de rails: 
