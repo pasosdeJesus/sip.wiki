@@ -5,7 +5,7 @@ Esto requiere que el modelo incluya el módulo Sip::Modelo y que el controlador 
 Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tabla histórica con tasas de cambio a diversos tipos de moneda (como se tiene en cor1440_cinep).  La tabla será tasacambio, con modelo Tasacambio sus campos serán:
 * id
 * Fecha localizada (i.e dia/Mes/año)
-* Tipo de moneda, la cual será llave foranea de la tabla básica Tipomoneda (es decir tendrá campos id y nombre). Sera un decimla localizado
+* Tipo de moneda, la cual será llave foranea de la tabla básica Tipomoneda (es decir tendrá campos id y nombre). Sera un decimal localizado
 * Valor en pesos de la moneda a la fecha dada
 
 
@@ -16,7 +16,7 @@ Supongamos que creamos uno inicial con:
 rails g migration crea_tasacambio
 </pre>
 
-Y que en la migración que se crea (digamos db/migrate/20170810040012_crea_tasacambio.rb):
+Y que en la migración que se crea (digamos `db/migrate/20170810040012_crea_tasacambio.rb`):
 <pre>
 class CreaTasacambio < ActiveRecord::Migration[5.1]
   def change
@@ -60,17 +60,17 @@ class Tasacambio < ActiveRecord::Base
 end
 </pre>
 
-Note que es un modelo típico pero incluye Sip::Modelo para facilitar la creación de vistas genéricas y Sip::Localizacion para facilitar localización de fechas.
+Note que es un modelo típico pero incluye `Sip::Modelo` para facilitar la creación de vistas genéricas y `Sip::Localizacion` para facilitar localización de fechas.
 
 
-# 2. El controlador debe ser descendiente de Sip::ModelosController
+# 2. El controlador debe ser descendiente de `Sip::ModelosController`
 
-En este caso como la forma plural de tasa de cambio es tasas de cambio en ```config/initializers/inflections.rb```agregamos:
+En este caso como la forma plural de tasa de cambio es tasas de cambio en `config/initializers/inflections.rb` agregamos:
 ```
   inflect.irregular 'tasacambio', 'tasascambio'
 ```
 
-Y el contenido de ```app/controllers/tasascabio_controller``` es:
+Y el contenido de `app/controllers/tasascabio_controller` es:
 <pre>
 class TasascambioController < Sip::ModelosController
   helper ::ApplicationHelper
@@ -126,37 +126,38 @@ end
 
 ## 2.1 Lo clásico de un controlador 
 
-Notará que tiene varios métodos típicos de un controlador de rails: ```tasacambio_params```, ```set_tasacambio``` y al comienzo las declaraciones:
+Notará que tiene varios métodos típicos de un controlador de rails: `tasacambio_params`, `set_tasacambio` y al comienzo las declaraciones:
 <pre>
    before_action :set_tasacambio,
     only: [:show, :edit, :update, :destroy]
   load_and_authorize_resource class: ::Tasacambio
 </pre>
 
-La primera para establecer la variabee @tasacambio antes de llamar métodos show, edit, update y destroy con la función set_tasacambio.  Notará que esa función establece @ŧasacambio como es típico en rails, pero también @registros que es requerida por las vistas automáticas.
-La segunda asegura que se cumplan las reglas de autorización que se definan sobre ::TasaCambio.
+La primera para establecer la variable `@tasacambio` antes de llamar métodos `show`, `edit`, `update` y `destroy` con la función `set_tasacambio`.  Notará que esa función establece `@ŧasacambio` como es típico en rails, pero también `@registros` que es requerida por las vistas automáticas.
+
+Por su parte `load_and_authorize...`  asegura que se cumplan las reglas de autorización que se definan sobre `::TasaCambio`.
 
 ## 2.2 Lo nuevo en un controlador
 
-El método clase retorna una cadena con el módelo de la clase que principalmente modificaran las vistas automáticas.
+El método `clase` retorna una cadena con el módelo de la clase que principalmente modificaran las vistas automáticas.
 
-El método atributos_index retorna un vector con los campos que deben presentarse en la vista index (también sería posible especificar atributos por presentar en el formulario y en la vista show, pero si no se especifican mediante los métodos atributos_form y atributos_show por omisión serán los mismos de atributos_index.)
+El método `atributos_index` retorna un vector con los campos que deben presentarse en la vista `index` (también sería posible especificar atributos por presentar en el formulario y en la vista show, pero si no se especifican mediante los métodos `atributos_form` y `atributos_show` por omisión serán los mismos de `atributos_index`.)
 
-El método index_reordenar reordena los registros que se presentarán en la vista index.
+El método `index_reordenar` reordena los registros que se presentarán en la vista `index`.
 
-El método new_modelo_path retorna la ruta para crear un nuevo registro de la tabla tasacambio.  En este caso supondremos que será el típico de rails que se crea cuando en ```config/routes.rb``` definimos:
+El método `new_modelo_path` retorna la ruta para crear un nuevo registro de la tabla `tasacambio`.  En este caso supondremos que será el típico de rails que se crea cuando en ```config/routes.rb``` definimos:
 <pre>
 resources :tasascambio,
       path_names: { new: 'nueva', edit: 'edita' }
 </pre>
 
-El método genclase retorna el genéro en español del módelo, por ejemplo como decimos "la tasa de cambio" (femenino) se retorna 'F',  (si fueses "el proyecto" sería 'M').
+El método `genclase` retorna el genero en español del módelo, por ejemplo como decimos "la tasa de cambio" (femenino) se retorna 'F',  (si fueses "el proyecto" sería 'M').
 
-Notará que las vistas automáticas usan bootstrap, chosen para los campos de texto
+Notará que las vistas automáticas usan bootstrap para el diseño y chosen para los campos de texto
 
 ## 2.3 Filtro en listado 
 
-Notará que en el listado del modelo (vista index) se ve un filtro que inicialmente sólo tiene la identificacioń (para buscar por esta), para agregar otros criterios basta agregar scopes en el modelo cuyo nombre sea de la forma :filtro_campo donde campo es alguno de los campos de atributos_index.
+Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
 
 Por ejemplo para filtrar  por tipo de moneda, 
 <pre>
@@ -165,7 +166,7 @@ scope :filtro_tipomoneda_id, lambda { |t|
 }
 </pre>
 
-Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando un scope con posfijo ini y otro con posfijo fin, por ejemplo para filtrar en un rango de fechas:
+Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando dos `scope`, uno con posfijo `ini` y otro con posfijo `fin`. Por ejemplo para filtrar en un rango de fechas:
 <pre>
 scope :filtro_fecha_localizadaini, lambda { |f|
   where('fecha >= ?', f)
