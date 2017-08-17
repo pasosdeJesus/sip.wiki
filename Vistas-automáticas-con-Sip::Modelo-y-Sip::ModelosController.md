@@ -124,6 +124,12 @@ class TasascambioController < Sip::ModelosController
 end
 </pre>
 
+En este caso supondremos que las rutas serán las típicas de rails (tasascambio, tasascambio/1) aunque preferimos en español las rutas para editar y nuevas.  Se crean definiendo en ```config/routes.rb```:
+<pre>
+resources :tasascambio,
+      path_names: { new: 'nueva', edit: 'edita' }
+</pre>
+
 ## 2.1 Lo clásico de un controlador 
 
 Notará que tiene varios métodos típicos de un controlador de rails: `tasacambio_params`, `set_tasacambio` y al comienzo las declaraciones:
@@ -145,12 +151,7 @@ El método `atributos_index` retorna un vector con los campos que deben presenta
 
 El método `index_reordenar` reordena los registros que se presentarán en la vista `index`.
 
-El método `new_modelo_path` retorna la ruta para crear un nuevo registro de la tabla `tasacambio`.  En este caso supondremos que será el típico de rails que se crea cuando en ```config/routes.rb``` definimos:
-<pre>
-resources :tasascambio,
-      path_names: { new: 'nueva', edit: 'edita' }
-</pre>
-
+El método `new_modelo_path` retorna la ruta para crear un nuevo registro de la tabla `tasacambio`.  
 El método `genclase` retorna el genero en español del módelo, por ejemplo como decimos "la tasa de cambio" (femenino) se retorna 'F',  (si fueses "el proyecto" sería 'M').
 
 Notará que las vistas automáticas usan bootstrap para el diseño y chosen para los campos de texto
