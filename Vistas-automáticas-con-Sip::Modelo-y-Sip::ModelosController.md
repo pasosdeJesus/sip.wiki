@@ -176,6 +176,10 @@ Con el botón Nueva ingresará al formulario de edición, la cual tendrá como c
 
 # 4. Personalización de las vistas 
 
+Puede usar sus propias vistas creando los archivos `app/views/tiposcambio/index.html.erb`, `app/views/tiposcambio/show.html.erb`, `app/views/tiposcambio/edit.html.erb` y `app/views/tiposcambio/new.html.erb`.
+
+Como haría en una aplicación rails típica, sin embargo la infraestructura de Sip permite hacer pequeñas modificaciones a las vistas genéricas que genera para Sip::Modelo, como se explica en esta sección.
+
 # 4.1 Filtro en listado 
 
 Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
