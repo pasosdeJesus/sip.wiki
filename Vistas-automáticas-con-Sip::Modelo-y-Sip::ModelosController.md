@@ -170,7 +170,7 @@ Verá el listado con diseño estilo bootstrap y listo para agregar nuevos regist
 
 Notará un primer filtro en la columna id, podrá definir otros personalizando un poco más el modelo y el controlador o creando vistas parciales.
 
-Con el botón Nueva ingresará a la ficha de edición, la cual tendrá como campos de selección (agradables con chosen) los campos que en el modelo sean belongs_to y has_many.  
+Con el botón Nueva ingresará al formulario de edición, la cual tendrá como campos de selección (agradables con chosen) los campos que en el modelo sean belongs_to y has_many.  
 
 
 
