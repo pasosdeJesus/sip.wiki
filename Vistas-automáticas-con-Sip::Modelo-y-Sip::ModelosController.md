@@ -160,13 +160,18 @@ Notará que las vistas automáticas usan bootstrap para el diseño y chosen para
 # 3. Prueba inicial
 
 Con esto basta para usar las vistas creadas automáticamente. Inicie el servidor de prueba
+<pre>
 rails s
+</pre>
 
-Y puede dirigirse a la ruta /tasascambio
+Y en el navegador puede dirigirse a la ruta `/tasascambio`
 
-Vera el listado con diseño estilo bootstrap y listo para agregar nuevos registros. Cuando agregue suficientes verá el paginado.
+Verá el listado con diseño estilo bootstrap y listo para agregar nuevos registros. Cuando agregue suficientes verá el paginado.
 
 Notará un primer filtro en la columna id, podrá definir otros personalizando un poco más el modelo y el controlador o creando vistas parciales.
+
+Con el botón Nueva ingresará a la ficha de edición, la cual tendrá como campos de selección (agradables con chosen) los campos que en el modelo sean belongs_to y has_many.  
+
 
 
 # 4. Personalización de las vistas 
