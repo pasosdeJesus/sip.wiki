@@ -209,9 +209,11 @@ Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, n
 
 # 4.2 Formulario
 
-Si prefiere tener un control no estándar para algún campo del formulario basta que cree un directorio para las vistas y un archivo con nombre de la forma `_campo_nombre.html.erb`.  Por ejemplo en la aplicación de ejemplos si quiere emplear un campo diferente para tipo de moneda que no incluya PESOS, cree el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
+Si prefiere tener un control no estándar para algún campo del formulario basta que cree un directorio para las vistas y un archivo con nombre de la forma `_campo_nombre.html.erb`.  
+
+Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de moneda que no incluya PESOS, lo que debe hacer es crear el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
 <pre>
-<%= f.association :tipomoneda,
+< %= f.association :tipomoneda,
    collection: tm,
    label_method: :presenta_nombre,
    value_method: :id,
