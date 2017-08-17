@@ -157,7 +157,21 @@ El método `genclase` retorna el genero en español del módelo, por ejemplo com
 
 Notará que las vistas automáticas usan bootstrap para el diseño y chosen para los campos de texto
 
-# 3. Filtro en listado 
+# 3. Prueba inicial
+
+Con esto basta para usar las vistas creadas automáticamente. Inicie el servidor de prueba
+rails s
+
+Y puede dirigirse a la ruta /tasascambio
+
+Vera el listado con diseño estilo bootstrap y listo para agregar nuevos registros. Cuando agregue suficientes verá el paginado.
+
+Notará un primer filtro en la columna id, podrá definir otros personalizando un poco más el modelo y el controlador o creando vistas parciales.
+
+
+# Personalización de las vistas 
+
+# 4.1 Filtro en listado 
 
 Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
 
@@ -188,9 +202,7 @@ scope :filtro_observaciones, lambda {|o|
 Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
 
 
-# 4. Personalización de las vistas
-
-# 4.1 Formulario
+# 4.2 Formulario
 
 Si prefiere tener un control no estándar para algún campo del formulario basta que cree un directorio para las vistas y un archivo con nombre de la forma `_campo_nombre.html.erb`.  Por ejemplo en la aplicación de ejemplos si queremos emplear un campo diferente para tipo de moneda que no incluya PESOS, creamos el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
 <pre>
