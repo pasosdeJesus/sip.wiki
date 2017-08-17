@@ -169,7 +169,7 @@ Vera el listado con diseño estilo bootstrap y listo para agregar nuevos registr
 Notará un primer filtro en la columna id, podrá definir otros personalizando un poco más el modelo y el controlador o creando vistas parciales.
 
 
-# Personalización de las vistas 
+# 4. Personalización de las vistas 
 
 # 4.1 Filtro en listado 
 
