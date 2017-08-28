@@ -249,6 +249,7 @@ Si prefiere tener un control no estándar para algún campo del formulario basta
 
 Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de moneda que no incluya PESOS, lo que debe hacer es crear el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
 <pre>
+< % tm = ::Tipomoneda.where("nombre!='PESO'") %>
 < %= f.association :tipomoneda,
    collection: tm,
    label_method: :presenta_nombre,
