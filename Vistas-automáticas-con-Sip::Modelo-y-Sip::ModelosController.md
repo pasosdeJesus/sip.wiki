@@ -223,8 +223,22 @@ Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, n
 #### 4.1.2.1 Control utilizado en el filtro
 
 Al igual que en formulario se generará un control para el filtro con base en el tipo del campo y su relación con el modelo que se presenta. Si prefiere especificar un control particular para un campo cree una plantilla
-`app/views/tasascambio/_filtro_tipomoneda_id`  (tal como en el caso de un sólo campo en formulario que se explica en 4.2.1)
+`app/views/tasascambio/_filtro_tipomoneda_id.html.erb` con:
 
+<pre>
+< %= f.input :bustipomonedad_id,
+  collection: ::Tipomoneda.where('id<>1')
+  include_blank: true,
+  label_method: :presenta_nombre,
+  value_method: :id,
+  label: false,
+  selected: Sip::ModeloHelper.poromision(params, :busrespgp_id),
+  input_html: {
+    class: 'chosen-select',
+    'data-enviarautomatico' => ''
+  }
+%>
+</pre>
 
 ## 4.2 Formulario
 
