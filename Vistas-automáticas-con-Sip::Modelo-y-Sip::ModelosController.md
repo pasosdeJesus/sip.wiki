@@ -180,16 +180,16 @@ Puede usar sus propias vistas creando los archivos `app/views/tiposcambio/index.
 
 Como haría en una aplicación rails típica, sin embargo la infraestructura de Sip permite hacer pequeñas modificaciones a las vistas genéricas que genera para Sip::Modelo, como se explica en esta sección.
 
-## Listado
+## 4.1 Listado
 
-### 4.1 Nombres de campos
+### 4.1.1 Nombres de campos
 Los nombres que se presentan como títulos de columna en el listado (así como los nombres de campo en el formulario) se modifican en `config/locale/es.yml`  allí dentro de `es.attributes.activerecord.attributes` cree una sección como:
 <pre>
   tasacambio:
     tipomoneda: Tipo de moneda
 </pre>
 
-### 4.2 Filtro en listado 
+### 4.1.2 Filtro en listado 
 
 Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
 
@@ -223,7 +223,7 @@ Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, n
 ## 4.2 Formulario
 
 
-### Remplazar un sólo campo
+### 4.2.1 Remplazar un sólo campo
 
 Si prefiere tener un control no estándar para algún campo del formulario basta que cree un directorio para las vistas y un archivo con nombre de la forma `_campo_nombre.html.erb`.  
 
