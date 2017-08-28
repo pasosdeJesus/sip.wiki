@@ -182,6 +182,14 @@ Como haría en una aplicación rails típica, sin embargo la infraestructura de 
 
 ## 4.1 Listado
 
+### 4.1.1 Título
+Se presenta en la parte superior se configura en `config/locale/es.yml` en la sección del modelo, por ejemplo dentro de `es.activerecord.attributes`
+<pre>
+      tasacambio:
+        Tasacambio: Tasa de cambio
+        Tasascambio: Tasas de cambio
+</pre>
+
 ### 4.1.1 Nombres de campos
 Los nombres que se presentan como títulos de columna en el listado (así como los nombres de campo en el formulario) se modifican en `config/locale/es.yml`  allí dentro de `es.attributes.activerecord.attributes` cree una sección como:
 <pre>
