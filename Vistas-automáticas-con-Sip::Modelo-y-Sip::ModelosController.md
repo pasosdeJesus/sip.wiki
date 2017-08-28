@@ -227,7 +227,7 @@ Al igual que en formulario se generará un control para el filtro con base en el
 
 <pre>
 < %= f.input :bustipomonedad_id,
-  collection: ::Tipomoneda.where('id<>1')
+  collection: ::Tipomoneda.where("nombre!='PESO'"), 
   include_blank: true,
   label_method: :presenta_nombre,
   value_method: :id,
