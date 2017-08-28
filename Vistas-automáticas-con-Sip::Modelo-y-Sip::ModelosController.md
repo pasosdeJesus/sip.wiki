@@ -206,6 +206,7 @@ scope :filtro_fecha_localizadaini, lambda { |f|
   where('fecha >= ?', f)
 }
 
+
 scope :filtro_fecha_localizadafin, lambda { |f|
   where('fecha <= ?', f)
 }
@@ -218,6 +219,11 @@ scope :filtro_observaciones, lambda {|o|
 } 
 </pre>
 Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
+
+#### 4.1.2.1 Control utilizado en el filtro
+
+Al igual que en formulario se generará un control para el filtro con base en el tipo del campo y su relación con el modelo que se presenta. Si prefiere especificar un control particular para un campo cree una plantilla
+`app/views/tasascambio/_filtro_tipomoneda_id`  (tal como en el caso de un sólo campo en formulario que se explica en 4.2.1)
 
 
 ## 4.2 Formulario
