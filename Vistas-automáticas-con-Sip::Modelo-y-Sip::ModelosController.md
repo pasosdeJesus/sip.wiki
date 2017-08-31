@@ -206,12 +206,12 @@ scope :filtro_tipomoneda_id, lambda { |t|
 Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando dos `scope`, uno con posfijo `ini` y otro con posfijo `fin`. Por ejemplo para filtrar en un rango de fechas:
 <pre>
 scope :filtro_fecha_localizadaini, lambda { |f|
-  where('fecha >= ?', f)
+  where('fecha >= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
 }
 
 
 scope :filtro_fecha_localizadafin, lambda { |f|
-  where('fecha <= ?', f)
+  where('fecha <= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
 }
 </pre>
 
