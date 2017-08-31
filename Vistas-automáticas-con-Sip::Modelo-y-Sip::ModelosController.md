@@ -243,6 +243,22 @@ Al igual que en formulario se generará un control para el filtro con base en el
 %>
 </pre>
 
+### 4.1.3 Información de cada campo
+
+Es posible configurar la presentación de un campo mediante la función presenta del modelo.  Por ejemplo en el modelo usuario que tiene un campo entero rol, cuya representación en cadena no está en una tabla sino en la aplicación 
+(en un vector Ability::ROLES):
+
+<pre>
+def presenta(atr)                                                                                                                        
+  if (atr == 'rol')                                                                                                                      
+    a = Ability::ROLES.select { |v| v[1] = rol }                                                                                         
+    a.first[0]                                                                                                                           
+  else                                                                                                                                   
+    presenta_gen(atr)                                                                                                                    
+  end                                                                                                                                    
+end             
+</pre>
+
 ## 4.2 Formulario
 
 
