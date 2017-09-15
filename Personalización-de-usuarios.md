@@ -4,7 +4,7 @@ Recomendamos emplear `usuario` como nombre de tabla y modelo para usuarios del s
 
 # 1. En aplicaciones
 
-# 1.1 Modelo
+## 1.1 Modelo
 
 El modelo usuario ubicado en `app/models/usuario.rb` debe incluir Sip::Concerns::Models::Usuario (u otro modulo de un motor que a su vez lo incluya).  Por ejemplo:
 ```
@@ -17,7 +17,7 @@ class Usuario < ActiveRecord::Base
 end
 ```
 
-# 1.2 Controlador
+## 1.2 Controlador
 
 El controlador se hace de manera análoga pero descendiente de Sip::ModelosController, por ejemplo `app/controllers/usuario_controller.rb`:
 ```
@@ -38,7 +38,9 @@ Se personalizan como otras vistas de modelos Sip::Modelo (ver <https://github.co
 
 # 2. En motores
 
-Definir particularidades del model en lib/mimotor/concerns/models/usuario.rb por ejemplo:
+## 2.1 Modelo
+
+Definir particularidades del modelo en lib/mimotor/concerns/models/usuario.rb por ejemplo:
 ```
 # encoding: UTF-8
 
@@ -66,6 +68,78 @@ end
 En la aplicación de prueba `test/dummy` operar como en el caso de aplicaciones.
 
 ## 2.2 Controlador
+
+Definir particularidades en `lib/mimotor/concerns/controllers/usuarios_controller.rb`,  por ejemplo:
+
+```
+# encoding: UTF-8
+
+require 'sip/concerns/controllers/usuarios_controller'
+
+module Cor1440Gen
+  module Concerns
+    module Controllers
+      module UsuariosController
+
+        extend ActiveSupport::Concern
+        include Sip::Concerns::Controllers::UsuariosController
+
+        included do
+
+          def atributos_index
+            [ "id",
+              "nusuario",
+              "nombre",
+              "rol",
+              "oficina_id",
+              "email",
+              "created_at_localizada"
+            ]
+          end
+
+          def atributos_form
+            r = [
+              "nusuario",
+              "nombre",
+              "descripcion",
+              "rol",
+              "oficina_id",
+              "email",
+              "idioma",
+              "encrypted_password",
+              "fechacreacion_localizada",
+              "fechadeshabilitacion_localizada",
+              "failed_attempts",
+              "unlock_token",
+              "locked_at"
+            ]
+          end
+
+          private
+
+          def usuario_params
+            p = params.require(:usuario).permit(
+              :id, :nusuario, :password,
+              :nombre, :descripcion, :oficina_id,
+              :rol, :idioma, :email, :encrypted_password,
+              :fechacreacion_localizada, :fechadeshabilitacion_localizada,
+              :reset_password_token,
+              :reset_password_sent_at, :remember_created_at, :sign_in_count,
+              :current_sign_in_at, :last_sign_in_at, :current_sign_in_ip,
+              :failed_attempts, :unlock_token, :locked_at,
+              :last_sign_in_ip, :etiqueta_ids => []
+            )
+            return p
+          end
+
+
+        end  # included
+
+      end
+    end
+  end
+end                                                            
+```
 
 ## 2.3 Vistas
 
