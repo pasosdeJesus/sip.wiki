@@ -4,6 +4,8 @@ Recomendamos emplear `usuario` como nombre de tabla y modelo para usuarios del s
 
 # 1. En aplicaciones
 
+# 1.1 Modelo
+
 El modelo usuario ubicado en `app/models/usuario.rb` debe incluir Sip::Concerns::Models::Usuario (u otro modulo de un motor que a su vez lo incluya).  Por ejemplo:
 ```
 # encoding: UTF-8
@@ -15,6 +17,20 @@ class Usuario < ActiveRecord::Base
 end
 ```
 
+# 1.2 Controlador
+
+El controlador se hace de manera análoga, por ejemplo `app/controllers/usuario_controller.rb`:
+```
+# encoding: UTF-8
+require 'sip/concerns/controllers/usuarios_controller'
+
+class UsuariosController < Sip::ModelosController
+
+  include Sip::Concerns::Controllers::UsuariosController
+
+end
+
+```
 
 # 2. En motores
 
