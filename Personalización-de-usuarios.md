@@ -31,6 +31,11 @@ end
 
 Tal como en modelo en lugar de incluir el modulo de sip puede incluirse el de otro motor que a su vez incluya el de SIP.
 
+## 1.3 Vistas
+
+Se personalizan como otras vistas de modelos Sip::Modelo (ver <https://github.com/pasosdeJesus/sip/wiki/Vistas-autom%C3%A1ticas-con-Sip::Modelo-y-Sip::ModelosController>).
+
+
 # 2. En motores
 
 Definir particularidades del model en lib/mimotor/concerns/models/usuario.rb por ejemplo:
@@ -59,3 +64,9 @@ module Sivel2Gen
 end
 ```
 En la aplicación de prueba `test/dummy` operar como en el caso de aplicaciones.
+
+## 2.2 Controlador
+
+## 2.3 Vistas
+
+Si por ejemplo se necesita personalizar el campo presentado en un filtro poner el control por usar en `app/views/mimotor/usuario/_filtro_campo.html.erb`
