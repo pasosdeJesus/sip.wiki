@@ -25,12 +25,11 @@ El controlador se hace de manera análoga pero descendiente de Sip::ModelosContr
 require 'sip/concerns/controllers/usuarios_controller'
 
 class UsuariosController < Sip::ModelosController
-
   include Sip::Concerns::Controllers::UsuariosController
-
 end
-
 ```
+
+Tal como en modelo en lugar de incluir el modulo de sip puede incluirse el de otro motor que a su vez incluya el de SIP.
 
 # 2. En motores
 
