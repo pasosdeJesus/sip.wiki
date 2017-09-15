@@ -19,7 +19,7 @@ end
 
 # 1.2 Controlador
 
-El controlador se hace de manera análoga, por ejemplo `app/controllers/usuario_controller.rb`:
+El controlador se hace de manera análoga pero descendiente de Sip::ModelosController, por ejemplo `app/controllers/usuario_controller.rb`:
 ```
 # encoding: UTF-8
 require 'sip/concerns/controllers/usuarios_controller'
