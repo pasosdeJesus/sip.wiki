@@ -1,9 +1,20 @@
 Recomendamos emplear `usuario` como tabla y modelo para usuarios del sistema.
 
-1. En aplicaciones
+# 1. En aplicaciones
+
+El modelo usuario ubicado en `app/models/usuario.rb` debe incluir Sip::Concerns::Models::Usuario (u otro modulo de un motor que a su vez lo incluya).  Por ejemplo:
+```
+# encoding: UTF-8
+
+require 'sip/concerns/models/usuario'
+
+class Usuario < ActiveRecord::Base
+  include Sip::Concerns::Models::Usuario
+end
+```
 
 
-2. En motores
+# 2. En motores
 
 Definir particularidades del model en lib/mimotor/concerns/models/usuario.rb por ejemplo:
 ```
@@ -30,3 +41,4 @@ module Sivel2Gen
   end
 end
 ```
+En la aplicación de prueba `test/dummy` operar como en el caso de aplicaciones.
