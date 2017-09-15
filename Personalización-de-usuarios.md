@@ -6,11 +6,11 @@ Recomendamos emplear `usuario` como tabla y modelo para usuarios del sistema.
 2. En motores
 
 Definir particularidades del model en lib/mimotor/concerns/models/usuario.rb por ejemplo:
-
+```
 # encoding: UTF-8
 
 require 'sip/concerns/models/usuario'
-```
+
 module Sivel2Gen
   module Concerns
     module Models
