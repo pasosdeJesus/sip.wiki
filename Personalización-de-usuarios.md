@@ -1,4 +1,6 @@
-Recomendamos emplear `usuario` como tabla y modelo para usuarios del sistema.
+
+Recomendamos emplear `usuario` como nombre de tabla y modelo para usuarios del sistema.  Al hacerlo pueden aprovecharse las diversas características que se han desarrollado para sip, comenzando porque se ha construido sobre Sip::Modelo así que las vistas son automáticas y el esfuerzo para desarrollar y mantener controladores y modelo es menor.
+
 
 # 1. En aplicaciones
 
