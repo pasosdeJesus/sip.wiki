@@ -53,9 +53,10 @@ module Sivel2Gen
     module Models
       module Usuario
         extend ActiveSupport::Concern
-        include Sip::Concerns::Models::Usuario
-
+        
         included do
+          include Sip::Concerns::Models::Usuario
+
           has_many :caso_usuario, foreign_key: "id_usuario", validate: true,
             class_name: 'Sivel2Gen::CasoUsuario'
 
@@ -84,9 +85,9 @@ module Cor1440Gen
       module UsuariosController
 
         extend ActiveSupport::Concern
-        include Sip::Concerns::Controllers::UsuariosController
 
         included do
+          include Sip::Concerns::Controllers::UsuariosController
 
           def atributos_index
             [ "id",
