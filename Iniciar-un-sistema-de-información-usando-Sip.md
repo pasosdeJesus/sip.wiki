@@ -37,6 +37,7 @@ echo "gem 'font-awesom-rails'" >> Gemfile
 echo "gem 'jquery-ui-rails'" >> Gemfile
 echo "gem 'bootstrap-datepicker-rails'" >> Gemfile
 echo "gem 'twitter_cldr' " >> Gemfile
+echo "gem 'chosen-rails' " >> Gemfile
 bundle install
 ```
 - Crea el modelo usuario ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controlador de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
