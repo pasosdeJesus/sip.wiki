@@ -33,6 +33,7 @@ echo "gem 'devise-i18n'" >> Gemfile
 echo "gem 'rails-i18n'" >> Gemfile
 echo "gem 'will_paginate'" >> Gemfile
 echo "gem 'twitter-bootstrap-rails'" >> Gemfile
+echo "gem 'font-awesom-rails'" >> Gemfile
 echo "gem 'jquery-ui-rails'" >> Gemfile
 echo "gem 'bootstrap-datepicker-rails'" >> Gemfile
 echo "gem 'twitter_cldr' " >> Gemfile
