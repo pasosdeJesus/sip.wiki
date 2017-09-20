@@ -45,25 +45,24 @@ bundle install
 class Ability  < Sip::Ability
 end
 ```
-- Crea el archivo ```app/models/usuario.rb```. Si no planeas hacer cambios
-  al modelo de SIP utiliza:
+- Crea el archivo ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controldor de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
 ```
 # encoding: UTF-8
-
-class Usuario < Sip::Usuario
-end
-```
-Si planeas hacer cambios utiliza:
-```
-# encoding: UTF-8
-
 require 'sip/concerns/models/usuario'
 
 class Usuario < ActiveRecord::Base
   include Sip::Concerns::Models::Usuario
 end
 ```
+- Crea un controlador, inicialmente basta:
+```
+# encoding: UTF-8
+require 'sip/concerns/controllers/usuarios_controller'
 
+class UsuariosController < Sip::ModelosController
+  include Sip::Concerns::Controllers::UsuariosController
+end
+```
 - Para establecer ruta de anexos crea un directorio (ej.
   ```mkdir -p /var/www/resbase/minsip```) y configura tu aplicación
   con un título y esa ruta para enviar anexos y volcados, lo haces en
