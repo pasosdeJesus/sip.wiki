@@ -185,7 +185,7 @@ config.active_record.schema_format = :sql
 ```
 ftp -o db/structure.sql https://raw.githubusercontent.com/pasosdeJesus/sip/master/test/dummy/db/structure.sql
 ```
-- Prepara y carga como semillas para la base de datos las incluidas en
+- Prepara y carga como semillas para la base de datos las semillas incluidas en
   sip y un usuario sip con clave sip123, modificando db/seeds.rb:
 
 ```
