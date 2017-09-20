@@ -12,10 +12,15 @@ $ doas su - _postgresql
 $ createuser -h /var/www/var/run/postgresql/ miusuario -s -Upostgres
 $ psql -h /var/www/var/run/postgresql/ -Upostgres  
 postgres=# alter user isa5417 password 'aqui_la_clave';  
+$ exit
 ```
 -  Configura usuario y base de datos que emplearás en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión:
 ```
 host: /var/www/var/run/postgresql
+```
+- Crea la base de datos:
+```
+$ bin/rails db:create
 ```
 - Incluye ```sip``` y otras gemas necesarias:
 ```
