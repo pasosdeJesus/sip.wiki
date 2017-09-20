@@ -6,9 +6,14 @@ Para iniciar una aplicación que usará **sip** sugerimos:
 rails new minsip --database=postgresql
 cd minsip
 ```
-- Crea el usuario y la base de datos que emplearás y configurala 
-  en ```config/database.yml```.  Recuerda que en adJ debes incluir para
-  la conexión por omisión:
+- Crea el usuario y la base de datos que emplearás. Por ejemplo en adJ sería:
+```
+$ doas su - _postgresql
+$ createuser -h /var/www/var/run/postgresql/ miusuario -s -Upostgres
+$ psql -h /var/www/var/run/postgresql/ -Upostgres  
+postgres=# alter user isa5417 password 'aqui_la_clave';  
+```
+-  Configura usuario y base de datos que emplearás en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión:
 ```
 host: /var/www/var/run/postgresql
 ```
