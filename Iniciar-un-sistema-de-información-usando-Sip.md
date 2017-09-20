@@ -38,14 +38,7 @@ echo "gem 'bootstrap-datepicker-rails'" >> Gemfile
 echo "gem 'twitter_cldr' " >> Gemfile
 bundle install
 ```
-- Crea el archivo ```app/models/ability.rb``` inicialmente con:
-```
-# encoding: UTF-8
-
-class Ability  < Sip::Ability
-end
-```
-- Crea el archivo ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controldor de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
+- Crea el modelo usuario ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controlador de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
 ```
 # encoding: UTF-8
 require 'sip/concerns/models/usuario'
@@ -54,13 +47,20 @@ class Usuario < ActiveRecord::Base
   include Sip::Concerns::Models::Usuario
 end
 ```
-- Crea un controlador, inicialmente basta:
+- Crea un controlador para usuario, inicialmente basta:
 ```
 # encoding: UTF-8
 require 'sip/concerns/controllers/usuarios_controller'
 
 class UsuariosController < Sip::ModelosController
   include Sip::Concerns::Controllers::UsuariosController
+end
+```
+- Crea el control de acceso en ```app/models/ability.rb``` inicialmente con:
+```
+# encoding: UTF-8
+
+class Ability  < Sip::Ability
 end
 ```
 - Para establecer ruta de anexos crea un directorio (ej.
