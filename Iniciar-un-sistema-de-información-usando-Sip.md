@@ -204,7 +204,7 @@ conexion.execute("INSERT INTO usuario
 ```
 - Inicializa base de datos con:
 ```
-rake db:setup sip:indices
+bin/rails db:setup sip:indices
 ```
 - Pon el logo que deseas ver en la página inicial de la aplicación 
   en  ```public/images/logo.jpg```
