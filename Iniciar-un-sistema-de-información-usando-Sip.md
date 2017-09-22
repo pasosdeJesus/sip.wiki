@@ -221,6 +221,7 @@ end
 config.time_zone = 'America/Bogota'
 config.i18n.default_locale = :es
 config.active_record.schema_format = :sql
+config.railties_order = [:main_app, Sip::Engine, :all]
 ```
 - Copia la estructura de la base de datos y creala
 ```
