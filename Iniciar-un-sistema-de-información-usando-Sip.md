@@ -120,15 +120,15 @@ end
 
 ```
 - Para establecer ruta de anexos crea un directorio (ej.
-  ```mkdir -p /var/www/resbase/minsip```) y configura tu aplicación
+  ```mkdir -p archivos/anexos archivos/volcados```) y configura tu aplicación
   con un título y esa ruta para enviar anexos y volcados, lo haces en
   ```config/initializers/sip.rb``` con algo como:
 ```
 #encoding: UTF-8 
 
 Sip.setup do |config|
-      config.ruta_anexos = "/var/www/resbase/miap/anexos/"
-      config.ruta_volcados = "/var/www/resbase/miap/volcados/"
+      config.ruta_anexos = "#{Rails.root}/archivos/anexos/"
+      config.ruta_volcados = "#{Rails.root}/archivos/volcados/"
       # En heroku los anexos son super-temporales
       if !ENV["HEROKU_POSTGRESQL_GREEN_URL"].nil?
         config.ruta_anexos = "#{Rails.root}/tmp/"
