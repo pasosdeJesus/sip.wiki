@@ -4,6 +4,7 @@ Implementación
 * [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)
 * Modelos
   * [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
+  * [Vistas automáticas con Sip::Modelo y Sip::ModelosController](https://github.com/pasosdeJesus/sip/wiki/Vistas-autom%C3%A1ticas-con-Sip::Modelo-y-Sip::ModelosController)
   * [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 * [Personalización de rutas, controladores y vistas](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-rutas,-controladores-y-vistas)
   * [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
