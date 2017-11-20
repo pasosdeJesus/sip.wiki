@@ -1,4 +1,4 @@
-Motor Rails para Sistemas de Información Estilo Pasos de Jesús
+Motor sobre Ruby on Rails para facilitar creación de Sistemas de Información al estilo Pasos de Jesús
 
 Implementación
 * [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)
