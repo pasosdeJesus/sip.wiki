@@ -26,4 +26,4 @@ Mantenimiento y actualización
 - [Actualizando a rails 5](https://github.com/pasosdeJesus/sip/wiki/Actualizando-a-rails-5)
 
 Convenciones
-- [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
+- [Convenciones respecto al código fuente](https://github.com/pasosdeJesus/sip/wiki/Convenciones-respecto-al-c%C3%B3digo-fuente)
