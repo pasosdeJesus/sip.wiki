@@ -1,13 +1,19 @@
 Motor para Sistemas de Información Estilo Pasos de Jesús
 
-
+Implementación
 - [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
 - [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
 - [Personalización de rutas, controladores y vistas](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-rutas,-controladores-y-vistas)
 - [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
 - [Personalización de diseño, logo y favicon](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-dise%C3%B1o,-logo-y-favicon)
 - [Internacionalización y personalización de nombres de campos y tablas](https://github.com/pasosdeJesus/sip/wiki/Internacionalizaci%C3%B3n-y-personalizaci%C3%B3n-de-nombres-de-campos-y-tablas)
-- [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
+
+Pruebas
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Pruebas](https://github.com/pasosdeJesus/sip/wiki/Pruebas)
+
+Mantenimiento
+- [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
+
+Convenciones
 - [Convenciones](https://github.com/pasosdeJesus/sip/wiki/Convenciones)
