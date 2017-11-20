@@ -1,11 +1,16 @@
 Motor sobre Ruby on Rails para facilitar creación de Sistemas de Información al estilo Pasos de Jesús
 
+Es posible desarrollar rápidamente aplicaciones sobre Ruby on Rails por  el principio de convención sobre configuración.
+Con sip se ha buscado aplicar más este principio eligiendo algunas gemas adicionales a las de rails necesarias para desarrollar sistemas de información en español, con interfaces estéticas y adaptables y en las fuentes empleando el idioma español en lo que resulta posible, por ejemplo para autenticación se emplea `Devise` con modelo `usuario`.
+
+
 Implementación
 * [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)
 * Modelos
   * [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
   * [Vistas automáticas con Sip::Modelo y Sip::ModelosController](https://github.com/pasosdeJesus/sip/wiki/Vistas-autom%C3%A1ticas-con-Sip::Modelo-y-Sip::ModelosController)
   * [Tablas Básicas](https://github.com/pasosdeJesus/sip/wiki/Tablas-B%C3%A1sicas)
+  * [Uso y personalización del modelo usuario](https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario)
 * [Personalización de rutas, controladores y vistas](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-rutas,-controladores-y-vistas)
   * [Personalización de recursos javascript y css](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-recursos-javascript-y-css)
   * [Personalización de diseño, logo y favicon](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-dise%C3%B1o,-logo-y-favicon)
