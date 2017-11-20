@@ -15,4 +15,5 @@
 
 Estas instrucciones suponen que operas en este ambiente, puedes ver más sobre
 la instalación de Ruby on Rails en adJ en
-<http://dhobsd.pasosdejesus.org/Ruby_on_Rails_en_OpenBSD.html>
+<http://pasosdejesus.github.io/usuario_adJ/conf-programas.html#ruby>
+
