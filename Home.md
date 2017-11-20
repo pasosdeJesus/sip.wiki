@@ -13,7 +13,7 @@ Implementación
 
 Pruebas
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
-- [Pruebas](https://github.com/pasosdeJesus/sip/wiki/Pruebas)
+- [Pruebas de Regresión](https://github.com/pasosdeJesus/sip/wiki/Pruebas-de-Regresi%C3%B3n)
 
 Mantenimiento y actualización
 - [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
