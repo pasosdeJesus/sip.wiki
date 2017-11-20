@@ -1,7 +1,10 @@
 Motor sobre Ruby on Rails para facilitar creación de Sistemas de Información al estilo Pasos de Jesús
 
 Es posible desarrollar rápidamente aplicaciones sobre Ruby on Rails por  el principio de convención sobre configuración.
-Con sip se ha buscado aplicar más este principio eligiendo algunas gemas adicionales a las de rails necesarias para desarrollar sistemas de información en español, con interfaces estéticas y adaptables y en las fuentes empleando el idioma español en lo que resulta posible, por ejemplo para autenticación se emplea `Devise` con modelo `usuario`.
+
+Con sip se ha buscado aplicar más este principio al proceso de desarrollo, suponiendo que se seguirá una metodología agil para desarrollar y poner en marcha y un ciclo regular (cada 6 meses) de actualizaciones que mantenga sobre tecnologías recientes lo desarrollado por años.
+
+Entre las diversas elecciones, un poco contracorriente se ha preferido el idioma español tanto para los sistemas que se desarrollan como para las fuentes  (por ejemplo para autenticación se emplea `Devise` con modelo `usuario`).
 
 
 Implementación
