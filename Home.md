@@ -12,7 +12,7 @@ Pruebas
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Pruebas](https://github.com/pasosdeJesus/sip/wiki/Pruebas)
 
-Mantenimiento
+Mantenimiento y actualización
 - [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
 
 Convenciones
