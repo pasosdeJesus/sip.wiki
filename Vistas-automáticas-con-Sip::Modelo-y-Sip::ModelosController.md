@@ -1,23 +1,23 @@
 En SIP es posible tener vistas automáticas para un modelo y su controlador, con buen grado de personalización.
 
-Esto requiere que el modelo incluya el módulo Sip::Modelo y que el controlador sea descendiente de Sip::ModelosControlador
+Esto requiere que el modelo incluya el módulo `Sip::Modelo` y que el controlador sea descendiente de `Sip::ModelosControlador`
 
-Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tabla histórica con tasas de cambio a diversos tipos de moneda (como se tiene en cor1440_cinep).  La tabla será tasacambio, con modelo Tasacambio sus campos serán:
+Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tabla histórica con tasas de cambio a diversos tipos de moneda (como se tiene en `cor1440_cinep`).  La tabla será `tasacambio`, con modelo `Tasacambio` sus campos serán:
 * id
 * Fecha localizada (i.e dia/Mes/año)
-* Tipo de moneda, la cual será llave foranea de la tabla básica Tipomoneda (es decir tendrá campos id y nombre). Sera un decimal localizado
+* Tipo de moneda, la cual será llave foránea de la tabla básica `Tipomoneda` (es decir tendrá campos id y nombre). Sera un decimal localizado
 * Valor en pesos de la moneda a la fecha dada
 
 
-# 1. Incluir Sip::Modelo en el modelo
+# 1. Incluir `Sip::Modelo` en el modelo
 
 Supongamos que creamos uno inicial con:
-<pre>
+```sh
 rails g migration crea_tasacambio
-</pre>
+```
 
 Y que en la migración que se crea (digamos `db/migrate/20170810040012_crea_tasacambio.rb`):
-<pre>
+```ruby
 class CreaTasacambio < ActiveRecord::Migration[5.1]
   def change
     create_table :tongue: acambio do |t|
@@ -29,16 +29,16 @@ class CreaTasacambio < ActiveRecord::Migration[5.1]
     add_foreign_key :tasacambio, :tipomoneda
   end
 end
-</pre>
+```
 
 Se podrá crear la tabla en la base de datos con:
-<pre>
+```sh
 rails db:migrate
-</pre>
+```
 
 El modelo en ```app/models/tasacambio``` es:
 
-<pre>
+```ruby
 class Tasacambio < ActiveRecord::Base
   include Sip::Modelo
   include Sip::Localizacion
@@ -58,7 +58,7 @@ class Tasacambio < ActiveRecord::Base
     message: 'no puede haber dos tasas para una moneda en una misma fecha'
   }
 end
-</pre>
+```
 
 Note que es un modelo típico pero incluye `Sip::Modelo` para facilitar la creación de vistas genéricas y `Sip::Localizacion` para facilitar localización de fechas.
 
@@ -66,12 +66,12 @@ Note que es un modelo típico pero incluye `Sip::Modelo` para facilitar la creac
 # 2. El controlador debe ser descendiente de `Sip::ModelosController`
 
 En este caso como la forma plural de tasa de cambio es tasas de cambio en `config/initializers/inflections.rb` agregamos:
-```
+```ruby
   inflect.irregular 'tasacambio', 'tasascambio'
 ```
 
 Y el contenido de `app/controllers/tasascabio_controller` es:
-<pre>
+```ruby
 class TasascambioController < Sip::ModelosController
   helper ::ApplicationHelper
 
@@ -122,22 +122,22 @@ class TasascambioController < Sip::ModelosController
     ])
   end
 end
-</pre>
+```
 
 En este caso supondremos que las rutas serán las típicas de rails (tasascambio, tasascambio/1) aunque preferimos en español las rutas para editar y nuevas.  Se crean definiendo en ```config/routes.rb```:
-<pre>
+```ruby
 resources :tasascambio,
       path_names: { new: 'nueva', edit: 'edita' }
-</pre>
+```
 
 ## 2.1 Lo clásico de un controlador 
 
 Notará que tiene varios métodos típicos de un controlador de rails: `tasacambio_params`, `set_tasacambio` y al comienzo las declaraciones:
-<pre>
+```ruby
    before_action :set_tasacambio,
     only: [:show, :edit, :update, :destroy]
   load_and_authorize_resource class: ::Tasacambio
-</pre>
+```
 
 La primera para establecer la variable `@tasacambio` antes de llamar métodos `show`, `edit`, `update` y `destroy` con la función `set_tasacambio`.  Notará que esa función establece `@ŧasacambio` como es típico en rails, pero también `@registros` que es requerida por las vistas automáticas.
 
@@ -160,9 +160,9 @@ Notará que las vistas automáticas usan bootstrap para el diseño y chosen para
 # 3. Prueba inicial
 
 Con esto basta para usar las vistas creadas automáticamente. Inicie el servidor de prueba
-<pre>
+```sh
 rails s
-</pre>
+```
 
 Y en el navegador puede dirigirse a la ruta `/tasascambio`
 
@@ -170,7 +170,7 @@ Verá el listado con diseño estilo bootstrap y listo para agregar nuevos regist
 
 Notará un primer filtro en la columna id, podrá definir otros personalizando un poco más el modelo y el controlador o creando vistas parciales.
 
-Con el botón Nueva ingresará al formulario de edición, la cual tendrá como campos de selección (agradables con chosen) los campos que en el modelo sean belongs_to y has_many.  
+Con el botón Nueva ingresará al formulario de edición, la cual tendrá como campos de selección (agradables con chosen) los campos que en el modelo sean `belongs_to` y `has_many`.  
 
 
 
@@ -178,33 +178,33 @@ Con el botón Nueva ingresará al formulario de edición, la cual tendrá como c
 
 Puede usar sus propias vistas creando los archivos `app/views/tiposcambio/index.html.erb`, `app/views/tiposcambio/show.html.erb`, `app/views/tiposcambio/edit.html.erb` y `app/views/tiposcambio/new.html.erb`.
 
-Como haría en una aplicación rails típica, sin embargo la infraestructura de Sip permite hacer pequeñas modificaciones a las vistas genéricas que genera para Sip::Modelo, como se explica en esta sección.
+Como haría en una aplicación rails típica, sin embargo la infraestructura de Sip permite hacer pequeñas modificaciones a las vistas genéricas que genera para `Sip::Modelo`, como se explica en esta sección.
 
 ## 4.1 Listado
 
 ### 4.1.1 Título y nombres de campos
 El título se presenta en la parte superior del listado y los nombres de campos son los títulos de las
 columnas (así como los nombres de campo en el formulario) se modifican en `config/locale/es.yml`  allí dentro de `es.attributes.activerecord.attributes` cree una sección como: 
-<pre>
+```yaml
       tasacambio:
         Tasacambio: Tasa de cambio
         Tasascambio: Tasas de cambio
         tipomoneda: Tipo de moneda
-</pre>
+```
 
 ### 4.1.2 Filtro en listado 
 
 Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
 
 Por ejemplo para filtrar  por tipo de moneda, 
-<pre>
+```ruby
 scope :filtro_tipomoneda_id, lambda { |t|
   where(tipomoneda_id: t)
 }
-</pre>
+```
 
 Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando dos `scope`, uno con posfijo `ini` y otro con posfijo `fin`. Por ejemplo para filtrar en un rango de fechas:
-<pre>
+```ruby
 scope :filtro_fecha_localizadaini, lambda { |f|
   where('fecha >= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
 }
@@ -213,14 +213,14 @@ scope :filtro_fecha_localizadaini, lambda { |f|
 scope :filtro_fecha_localizadafin, lambda { |f|
   where('fecha <= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
 }
-</pre>
+```
 
 Para campos tipo cadena recomendamos algo como:
-<pre>
+```ruby
 scope :filtro_observaciones, lambda {|o|
     where("unaccent(observaciones) ILIKE '%' || unaccent(?) || '%'", o)
 } 
-</pre>
+```
 Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
 
 #### 4.1.2.1 Control utilizado en el filtro
@@ -228,7 +228,7 @@ Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, n
 Al igual que en formulario se generará un control para el filtro con base en el tipo del campo y su relación con el modelo que se presenta. Si prefiere especificar un control particular para un campo cree una plantilla
 `app/views/tasascambio/_filtro_tipomoneda_id.html.erb` con:
 
-<pre>
+```erb
 < %= f.input :bustipomonedad_id,
   collection: ::Tipomoneda.where("nombre!='PESO'"), 
   include_blank: true,
@@ -241,13 +241,15 @@ Al igual que en formulario se generará un control para el filtro con base en el
     'data-enviarautomatico' => ''
   }
 %>
-</pre>
+```
 
 ### 4.1.3 Información de cada campo
 
 Es posible configurar la presentación de un campo de dos maneras (1) con una vista parcial de nombre `_index_campo_nombrecampo.html.erb` o (2) mediante la función `presenta` del modelo.  
 
-Un ejemplo de personalización usando una vista parcial puede verse en cor1440_cinep, donde los anexos de un efecto se presentan agregando el archivo `app/views/efectos/_index_campo_anexo_efecto.html.erb` con un contenido que utiliza la variable registro:
+#### 4.1.3.1 Usando una vista parcial
+
+Un ejemplo verse en `cor1440_cinep`, donde los anexos de un efecto se presentan agregando el archivo `app/views/efectos/_index_campo_anexo_efecto.html.erb` con un contenido que utiliza la variable registro:
 ```ruby
 <% if registro %>
   <% registro.sip_anexo.each do |i| %>
@@ -259,10 +261,11 @@ Un ejemplo de personalización usando una vista parcial puede verse en cor1440_c
   <% end %>
 <% end %>
 ```
-Un ejemplo de personalización usando la función `presenta` del modelo, es en las fuentes de sip en el modelo `usuario` que tiene un campo entero `rol`, cuya representación en cadena no está en tabla alguna sino en la aplicación 
-(en un vector `Ability::ROLES`):
 
-<pre>
+#### 4.1.3.2 Usando función `presenta` del modelo 
+Un ejemplo está en las fuentes de `sip`en el modelo `usuario` que tiene un campo entero `rol`, cuya representación en cadena no está en tabla alguna sino en la aplicación (se trata de un vector `Ability::ROLES`):
+
+```ruby
 def presenta(atr)                                                                                                                        
   if (atr == 'rol')                                                                                                                      
     a = Ability::ROLES.select { |v| v[1] = rol }                                                                                         
@@ -271,7 +274,7 @@ def presenta(atr)
     presenta_gen(atr)                                                                                                                    
   end                                                                                                                                    
 end             
-</pre>
+```
 
 ## 4.2 Formulario
 
@@ -281,7 +284,7 @@ end
 Si prefiere tener un control no estándar para algún campo del formulario basta que cree un directorio para las vistas y un archivo con nombre de la forma `_campo_nombre.html.erb`.  
 
 Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de moneda que no incluya PESOS, lo que debe hacer es crear el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
-<pre>
+```erb
 < % tm = ::Tipomoneda.where("nombre!='PESO'") %>
 < %= f.association :tipomoneda,
    collection: tm,
@@ -289,4 +292,4 @@ Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de
    value_method: :id,
    input_html: { class: 'chosen-select' }
 %>
-</pre>
+```
