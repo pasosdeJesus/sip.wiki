@@ -245,8 +245,22 @@ Al igual que en formulario se generará un control para el filtro con base en el
 
 ### 4.1.3 Información de cada campo
 
-Es posible configurar la presentación de un campo mediante la función presenta del modelo.  Por ejemplo en el modelo usuario que tiene un campo entero rol, cuya representación en cadena no está en una tabla sino en la aplicación 
-(en un vector Ability::ROLES):
+Es posible configurar la presentación de un campo de dos maneras (1) con una vista parcial de nombre `_index_campo_nombrecampo.html.erb` o (2) mediante la función `presenta` del modelo.  
+
+Un ejemplo de personalización usando una vista parcial puede verse en cor1440_cinep, donde los anexos de un efecto se presentan agregando el archivo `app/views/efectos/_index_campo_anexo_efecto.html.erb` con un contenido que utiliza la variable registro:
+```ruby
+<% if registro %>
+  <% registro.sip_anexo.each do |i| %>
+    <%= link_to(
+      image_tag("cor1440_gen/clip.svg", size: "16"),
+      sip.descarga_anexo_path(i.id),
+      {"data-turbolinks" => false }
+    ) %>
+  <% end %>
+<% end %>
+```
+Un ejemplo de personalización usando la función `presenta` del modelo, es en las fuentes de sip en el modelo `usuario` que tiene un campo entero `rol`, cuya representación en cadena no está en tabla alguna sino en la aplicación 
+(en un vector `Ability::ROLES`):
 
 <pre>
 def presenta(atr)                                                                                                                        
