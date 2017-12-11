@@ -250,7 +250,7 @@ Es posible configurar la presentación de un campo de dos maneras (1) con una vi
 #### 4.1.3.1 Usando una vista parcial
 
 Un ejemplo verse en `cor1440_cinep`, donde los anexos de un efecto se presentan agregando el archivo `app/views/efectos/_index_campo_anexo_efecto.html.erb` con un contenido que utiliza la variable registro:
-```ruby
+```erb
 <% if registro %>
   <% registro.sip_anexo.each do |i| %>
     <%= link_to(
@@ -285,8 +285,8 @@ Si prefiere tener un control no estándar para algún campo del formulario basta
 
 Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de moneda que no incluya PESOS, lo que debe hacer es crear el archivo `app/views/tasascambio/_campo_tipomoneda_id.html.erb` con contenido:
 ```erb
-< % tm = ::Tipomoneda.where("nombre!='PESO'") %>
-< %= f.association :tipomoneda,
+<% tm = ::Tipomoneda.where("nombre!='PESO'") %>
+<%= f.association :tipomoneda,
    collection: tm,
    label_method: :presenta_nombre,
    value_method: :id,
