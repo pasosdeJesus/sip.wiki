@@ -229,7 +229,7 @@ Al igual que en formulario se generará un control para el filtro con base en el
 `app/views/tasascambio/_filtro_tipomoneda_id.html.erb` con:
 
 ```erb
-< %= f.input :bustipomonedad_id,
+<%= f.input :bustipomonedad_id,
   collection: ::Tipomoneda.where("nombre!='PESO'"), 
   include_blank: true,
   label_method: :presenta_nombre,
