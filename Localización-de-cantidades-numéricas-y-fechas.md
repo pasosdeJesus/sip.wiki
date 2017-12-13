@@ -1,4 +1,4 @@
-Es recomendable emplear tipos estándar en base de datos (i.e  ```:decimal, precision: 20, scale: 2``` para cantidades monetarias (e.g 4333.33) e ISO 8601 para fechas (e.g '2016-03-13').
+Es recomendable emplear tipos estándar en base de datos (i.e  ```:decimal, precision: 20, scale: 2``` para cantidades con decimales (e.g 4333.33) e ISO 8601 para fechas (e.g '2016-03-13').
 
 Sin embargo para los usuarios del sistema de información debería ser natural utilizar las convenciones de su país.  
 
