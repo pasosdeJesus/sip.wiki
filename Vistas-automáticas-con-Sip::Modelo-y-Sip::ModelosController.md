@@ -180,7 +180,7 @@ Puede usar sus propias vistas creando los archivos `app/views/tiposcambio/index.
 
 Como haría en una aplicación rails típica, sin embargo la infraestructura de Sip permite hacer pequeñas modificaciones a las vistas genéricas que genera para `Sip::Modelo`, como se explica en esta sección.
 
-## 4.1 Listado
+## 4.1 Listado (vista `index`)
 
 ### 4.1.1 Título y nombres de campos
 El título se presenta en la parte superior del listado y los nombres de campos son los títulos de las
@@ -276,8 +276,7 @@ def presenta(atr)
 end             
 ```
 
-## 4.2 Formulario
-
+## 4.2 Formulario (vista `_form`)
 
 ### 4.2.1 Remplazar un sólo campo
 
@@ -293,3 +292,5 @@ Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de
    input_html: { class: 'chosen-select' }
 %>
 ```
+
+## 4.3 Resumen (vista `show`)
