@@ -1,5 +1,11 @@
 Es recomendable emplear tipos estándar en base de datos (i.e  ```:decimal, precision: 20, scale: 2``` para cantidades con decimales (e.g 4333.33) e ISO 8601 para fechas (e.g '2016-03-13').
 
+Por ejemplo a nivel de modelo podría agregar un campo numérico en un migración con:
+```ruby
+add_column :cor1440_gen_actividad, :tiempo, :decimal,
+      precision: 20, scale: 2
+```
+
 Sin embargo para los usuarios del sistema de información debería ser natural utilizar las convenciones de su país.  
 
 En SIP se ha extendido ActiveRecord::Base para poder indicar:
