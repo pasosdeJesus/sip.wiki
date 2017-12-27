@@ -1,6 +1,6 @@
 En SIP es posible tener vistas automáticas para un modelo y su controlador, con buen grado de personalización.
 
-Esto requiere que el modelo incluya el módulo `Sip::Modelo` y que el controlador sea descendiente de `Sip::ModelosControlador`
+Esto requiere que el modelo incluya el módulo `Sip::Modelo` y que el controlador sea descendiente de `Sip::ModelosController`
 
 Lo ilustramos a continuación con un ejemplo, supongamos que necesitamos una tabla histórica con tasas de cambio a diversos tipos de moneda (como se tiene en `cor1440_cinep`).  La tabla será `tasacambio`, con modelo `Tasacambio` sus campos serán:
 * id
