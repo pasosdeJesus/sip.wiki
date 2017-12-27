@@ -51,7 +51,7 @@ class Usuario < ActiveRecord::Base
   include Sip::Concerns::Models::Usuario
 end
 ```
-- Crea un controlador para usuario, inicialmente basta:
+- Crea un controlador `app/controllers/usuario_controller.rb` inicialmente con:
 ```
 # encoding: UTF-8
 require 'sip/concerns/controllers/usuarios_controller'
