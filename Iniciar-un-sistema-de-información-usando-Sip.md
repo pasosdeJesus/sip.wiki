@@ -120,7 +120,7 @@ end
 
 ```
 - Para establecer ruta de anexos crea un directorio (ej.
-  ```mkdir -p archivos/anexos archivos/volcados```) y configura tu aplicación
+  ```mkdir -p archivos/anexos/archivos/volcados```) y configura tu aplicación
   con un título y esa ruta para enviar anexos y volcados, lo haces en
   ```config/initializers/sip.rb``` con algo como:
 ```
