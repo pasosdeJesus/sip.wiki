@@ -252,7 +252,7 @@ bin/rails db:setup sip:indices
   en  ```public/images/logo.jpg```
 - Lanza tu aplicación
 ```
-rails s 
+bin/rails s 
 ```
 y examinala en el puerto 3000 con tu navegador http://localhost:3000, 
 recuerda que el usuario inicial es sip con clave sip123
