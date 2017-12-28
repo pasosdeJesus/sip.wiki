@@ -194,7 +194,9 @@ columnas (así como los nombres de campo en el formulario) se modifican en `conf
 
 ### 4.1.2 Filtro en listado 
 
-Notará que en el listado del modelo (vista `index`) se ve un filtro que inicialmente sólo tiene la identificación (para buscar por esta), para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
+Usted puede modificar por completo el filtro estándar que se presenta definiendo en el directorio de la vista el archivo `_index_filtro.html.erb` que recibe el formulario en la variable `f`.  
+
+Si prefiere también puede personalizar el filtro por omisión de una vista index, el cual  inicialmente sólo tiene la identificación (para buscar por esta).  Para agregar otros criterios basta agregar `scopes` en el modelo cuyo nombre sea de la forma `:filtro_campo` donde campo es alguno de los campos de `atributos_index`.
 
 Por ejemplo para filtrar  por tipo de moneda, 
 ```ruby
@@ -243,7 +245,7 @@ Al igual que en formulario se generará un control para el filtro con base en el
 %>
 ```
 
-### 4.1.3 Información de cada campo
+### 4.1.3 Información de cada campo dentro de la tabla
 
 Es posible configurar la presentación de un campo de dos maneras (1) con una vista parcial de nombre `_index_campo_nombrecampo.html.erb` o (2) mediante la función `presenta` del modelo.  
 
@@ -275,6 +277,13 @@ def presenta(atr)
   end                                                                                                                                    
 end             
 ```
+
+### 4.1.4 Epilogo de la tabla
+Después de la tabla es posible configurar un epilogo definiendo en el directorio de la vista el archivo
+`_index_post_tabla` que recibe el formulario en la variable `f`.
+
+Si no define uno diferente el epilogo por omisión permite paginar y presenta un botón "Nuevo" que permite añadir registros.
+
 
 ## 4.2 Formulario (vista `_form`)
 
