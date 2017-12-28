@@ -237,7 +237,7 @@ Al igual que en formulario se generará un control para el filtro con base en el
   label_method: :presenta_nombre,
   value_method: :id,
   label: false,
-  selected: Sip::ModeloHelper.poromision(params, :busrespgp_id),
+  selected: Sip::ModeloHelper.poromision(params, :bustipomoneda_id),
   input_html: {
     class: 'chosen-select',
     'data-enviarautomatico' => ''
