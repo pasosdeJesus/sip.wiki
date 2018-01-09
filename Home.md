@@ -1,4 +1,4 @@
-Motor sobre Ruby on Rails para facilitar desarrollo y actualización de Sistemas de Información al estilo Pasos de Jesús
+Blanca, Motor sobre Ruby on Rails para facilitar desarrollo y actualización de Sistemas de Información al estilo Pasos de Jesús
 
 Es posible desarrollar rápidamente aplicaciones sobre Ruby on Rails, entre otras, por  el principio de convención sobre configuración.
 
