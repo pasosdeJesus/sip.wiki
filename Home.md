@@ -25,7 +25,8 @@ Pruebas
 - [Aplicación de prueba](https://github.com/pasosdeJesus/sip/wiki/Aplicaci%C3%B3n-de-prueba)
 - [Pruebas de Regresión](https://github.com/pasosdeJesus/sip/wiki/Pruebas-de-Regresi%C3%B3n)
 - [Pruebas del sistema con sideex](https://github.com/pasosdeJesus/sip/wiki/Pruebas-del-sistema-con-sideex)
-- Mantenimiento y actualización
+
+Mantenimiento y actualización
 - [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
 - [Actualizando a rails 5](https://github.com/pasosdeJesus/sip/wiki/Actualizando-a-rails-5)
 
