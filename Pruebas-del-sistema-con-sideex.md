@@ -287,9 +287,7 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 
   ### Teclas de acceso rápido
   
-  # Tecla de acceso   Función
-  
-  . Ctrl + S          Guardar una suite de prueba
+  . Ctrl + S:          Guardar una suite de prueba
   
   . Ctrl + O          Abrir un archivo de suite de prueba
   
