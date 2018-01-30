@@ -286,16 +286,27 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   y para que funcione cambiamos por //div[@id='ubicacion']/div/div/div/select
 
   ###Teclas de acceso rápido
+  
   #Tecla de acceso   Función
+  
   . Ctrl + S          Guardar una suite de prueba
+  
   . Ctrl + O          Abrir un archivo de suite de prueba
+  
   . Ctrl + P          Correr este caso de prueba
+  
   . Ctrl + I          Insertar un nuevo comando
+  
   . Ctrl + A          Seleccionar todos los comandos
+  
   . Ctrl + X          Cortar comandos
+  
   . Ctrl + C          Copiar comandos
+  
   . Ctrl + V          Pegar comandos
+  
   . Del               Eliminar los comandos seleccionados
+  
   . Ctrl + B          Alternar un punto de interrupción
 
 * Las nuevas versiones de Sideex no se 
