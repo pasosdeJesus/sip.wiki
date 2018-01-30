@@ -218,45 +218,50 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 
   ![5opciones]()
 
-* Record: Grabar. Haga clic empezar grabar la secuencia de comandos de 
-  una prueba 
-  PlayThisCase: Correr este caso. Se puede correr un solo caso de 
-  una suit. Haga clic sobre el caso que quiere correr, se hará visible 
-  y luego haga clic en PlayThisCase
-  PlayThisSuite: Correr esta suit. Haga clic sobre PlayThisSuite 
-  para correr toda la suit con que esta trabajando.
-  PlayAllSuites: Correr todas las suits. Haga clic y podra correr 
-  todas las suit que halla abierto en el panel.
-  Pause: Pausa. Sirve para detener una prueba en determinado momento, 
-  luego clic de nuevo y se puede continuar. 
-  Luego vera dos cuadros grandes:
-  A la izquierda se ve :
+  . Record: Grabar. Haga clic empezar grabar la secuencia de comandos de 
+    una prueba 
+  
+  . PlayThisCase: Correr este caso. Se puede correr un solo caso de 
+    una suit. Haga clic sobre el caso que quiere correr, se hará visible 
+    y luego haga clic en PlayThisCase
+  
+  . PlayThisSuite: Correr esta suit. Haga clic sobre PlayThisSuite 
+    para correr toda la suit con que esta trabajando.
+  
+  . PlayAllSuites: Correr todas las suits. Haga clic y podra correr 
+    todas las suit que halla abierto en el panel.
+  
+  . Pause: Pausa. Sirve para detener una prueba en determinado momento, 
+    luego clic de nuevo y se puede continuar. 
+    Luego vera dos cuadros grandes:
+    A la izquierda se ve :
 
   ![6tessuit]()
 
-* TEST SUITES
-  Al lado de las palabras TEST SUITES se ve un icono de archivo y que 
-  al hacer clic abre los archivos para guardar las pruebas
+  . TEST SUITES
+    Al lado de las palabras TEST SUITES se ve un icono de archivo y que 
+    al hacer clic abre los archivos para guardar las pruebas
 
   ![7archivo ]()
 
-* Al lado derecho aparece un mas que al hacer clic se puede dar 
-  nombre a la suit.
+  . Al lado derecho aparece un mas que al hacer clic se puede dar 
+    nombre a la suit.
 
   ![8mas]()
 
-* Al lado derecho hay otro cuadro que contiene en su parte superior 
-  Command: Comando. Cuando graba un caso se verán debajo todos los 
-  comandos utilizados en cada prueba.
+  . Al lado derecho hay otro cuadro que contiene en su parte superior 
+    Command: Comando. Cuando graba un caso se verán debajo todos los 
+    comandos utilizados en cada prueba.
 
   ![9comando]()
 
-* Command 
-  Target: 
-  Value: Valor. Son valores que nosotros escribimos o 
-  y en la parte inferior al hacer clic sobre una linea aparecen 
-  todos los Command, Target y Value de esa linea. Y se pueden modificar.
-  Command
+  . Command 
+  
+  .  Target: 
+  .  Value: Valor. Son valores que nosotros escribimos o 
+     y en la parte inferior al hacer clic sobre una linea aparecen 
+     todos los Command, Target y Value de esa linea. Y se pueden modificar.
+     Command
   En Target  se ve una flecha, si hace clic sobre la flecha le muestra 
   una lista de selectores  que se pueden utilizar de ser necesario.
 
