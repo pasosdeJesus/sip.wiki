@@ -307,9 +307,9 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   
   . Ctrl + B:          Alternar un punto de interrupción
 
-* Las nuevas versiones de Sideex no se 
-  actualizarán automáticamente. Debe volver al  
-  sitio oficial y buscar nuevas versiones.  
+* Las nuevas versiones de Sideex no se actualizarán 
+  automáticamente. 
+  Debe volver al sitio oficial y buscar nuevas versiones.  
 
 
 
