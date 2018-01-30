@@ -178,17 +178,23 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 * Después de descargar Sideex se vera al lado derecho de la barra de 
   direcciones el icono de Sideex.
 
-  ![2sideex() 
+  ![2sideex]() 
 
 * Para empezar a hacer pruebas con sideex
     . inicie firefox/ Chrome
+    
     . abra la página en que se va a hacer las pruebas.
+    
     . haga clic sobre el icono de sideex  en la barra de herramientas del navegador   
+    
     . Haga clic en el mas del cuadro de test suites a la izquierda y dele nombre a la 
       suit y aceptar.
-    . Haga clic en  el lado derecho del nombre de la suit creada sobre el mas y de el 
+    
+   . Haga clic en  el lado derecho del nombre de la suit creada sobre el mas y de el 
       nombre del primer caso de la suit
-    . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
+   
+   . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
+
 * Haga clic con el botón derecho en el nombre de la suite de pruebas y 
   le da varias opciones guardar, abrir, cerrar, renombrar, añadir un nuevo caso 
   a la suite de casos de pruebas.
