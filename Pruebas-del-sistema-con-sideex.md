@@ -172,10 +172,14 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 * Sideex Espera automática para completar la carga de la página.
 * Sidee se ejecuta como una extensión para Chrome y Firefox. 
   Está disponible para descarga y uso gratuitos en  http://sideex.org/
-  ![1descarga]()
-* Después de descargar Sideex se vera al lado derecho de la barra de direcciones
-  el icono de Sideex.
-  ![2asiseve]()
+ 
+ ![1descarga]()
+
+* Después de descargar Sideex se vera al lado derecho de la barra de 
+  direcciones el icono de Sideex.
+
+  ![2asiseve]() 
+
 * Para empezar a hacer pruebas con sideex
   . inicie firefox/ Chrome
   . abra la página en que se va a hacer las pruebas.
@@ -187,22 +191,28 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
 * Haga clic con el botón derecho en el nombre de la suite de pruebas y 
   le da varias opciones guardar, abrir, cerrar, renombrar, añadir un nuevo caso 
-  a la suite de casos de pruebas.                          
+  a la suite de casos de pruebas.
+                          
   ![3opciones]()
+
 * Al pasar el mouse al lado izquierdo del nombre aparece una flecha hacia abajo 
   y haga clic para guardar una suit de pruebas.
+
   ![4flecha]()
+
 * Todos los casos de una suit de pruebas se guardarán como un único archivo 
   de suite de pruebas. 
 * En la parte inferior aparecen las palabras 
   RUN  que al correr la suit hace conteo de casos se corren 
   FAILURES que cuenta el numero de casos que fallan.
 * En la parte superior vemos varias opciones:
+
   ![5opciones]()
+
 * Record: Grabar. Haga clic empezar grabar la secuencia de comandos de 
   una prueba 
   PlayThisCase: Correr este caso. Se puede correr un solo caso de 
-  una suit. Haga clic sobre el caso que quiere     correr, se hará visible 
+  una suit. Haga clic sobre el caso que quiere correr, se hará visible 
   y luego haga clic en PlayThisCase
   PlayThisSuite: Correr esta suit. Haga clic sobre PlayThisSuite 
   para correr toda la suit con que esta trabajando.
@@ -212,18 +222,26 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   luego clic de nuevo y se puede continuar. 
   Luego vera dos cuadros grandes:
   A la izquierda se ve :
+
   ![6tessuit]()
+
 * TEST SUITES
   Al lado de las palabras TEST SUITES se ve un icono de archivo y que 
   al hacer clic abre los archivos para guardar las pruebas
+
   ![7archivo ]()
+
 * Al lado derecho aparece un mas que al hacer clic se puede dar 
   nombre a la suit.
+
   ![8mas]()
+
 * Al lado derecho hay otro cuadro que contiene en su parte superior 
   Command: Comando. Cuando graba un caso se verán debajo todos los 
   comandos utilizados en cada prueba.
+
   ![9comando]()
+
 * Command 
   Target: 
   Value: Valor. Son valores que nosotros escribimos o 
@@ -232,14 +250,18 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   Command
   En Target  se ve una flecha, si hace clic sobre la flecha le muestra 
   una lista de selectores  que se pueden utilizar de ser necesario.
+
   ![10flecha2]()
+
   tiene la opción select (seleccionar) que la puede utilizar para 
   insertar una linea nueva en medio de un prueba. Haga clic sobre 
   la linea, haga clic en Record, haga clic en select, haga clic en 
   Y también tiene la opción find
   Value: 
   Otro cuadro en la parte inferior 
+
   ![11inferior]()
+
 * ChooseOkOnNextConfirmation es un comando que se utiliza antes de 
   eliminar y evita tener que ayudarle manualmente en confirmar si 
   quiere eliminar 
@@ -248,77 +270,21 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   ejemplo yo tenia //select[@id='caso_ubicacion_attributes_9_id_pais']
   y para que funcione cambiamos por //div[@id='ubicacion']/div/div/div/select
 
-  Comandos soportados
-  Comando                  objetivo                      Valor
-  Comand                   Target                        Value
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- * TEN EN CUENTA QUE: las nuevas versiones de Sideex no se 
-   actualizarán automáticamente. Tienes que volver al  
-   sitio oficial y buscar nuevas versiones.  
+  Teclas de acceso rápido
+Tecla de acceso   Función
+Ctrl + S          Guardar una suite de prueba
+Ctrl + O          Abrir un archivo de suite de prueba
+Ctrl + P          Correr este caso de prueba
+Ctrl + I          Insertar un nuevo comando
+Ctrl + A          Seleccionar todos los comandos
+Ctrl + X          Cortar comandos
+Ctrl + C          Copiar comandos
+Ctrl + V          Pegar comandos
+Del               Eliminar los comandos seleccionados
+Ctrl + B          Alternar un punto de interrupción
+* Las nuevas versiones de Sideex no se 
+  actualizarán automáticamente. Debe volver al  
+  sitio oficial y buscar nuevas versiones.  
 
 
 
