@@ -161,34 +161,34 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 * Aunque sideex se inspiró en Selenium-IDE, en general no requiere ordenes que 
   esperen la presencia de un element como ```waitForElementPresent```
 * Sideex admite la ejecución de dos o más pruebas de Sideex en diferentes 
-  ventanas de explorador al mismo tiempo en un escritorio para procesar suites de 
+  ventanas de explorador al mismo tiempo en un escritorio para procesar suits de 
   prueba de manera más eficiente. Por ejemplo, inicie tres ventanas de navegador 
   (NO pestañas) y abra Sideex en la barra de herramientas de cada ventana del 
-  navegador, luego cargue y reproduzca las suites de prueba por cada Sideex 
+  navegador, luego cargue y reproduzca las suits de prueba por cada Sideex 
   con su ventana de navegador correspondiente.
 * Sideex admite la apertura, edición y ejecución de múltiples 
-  suites de prueba en un solo panel. Las suits de prueba se pueden activar y 
+  suits de prueba en un solo panel. Las suits de prueba se pueden activar y 
   procesar automáticamente de forma secuencial. 
 * Sideex Espera automática para completar la carga de la página.
 * Sidee se ejecuta como una extensión para Chrome y Firefox. 
   Está disponible para descarga y uso gratuitos en  http://sideex.org/
  
- ![1descarga]()
+  ![1descarga]()
 
 * Después de descargar Sideex se vera al lado derecho de la barra de 
   direcciones el icono de Sideex.
 
-  ![2asiseve]() 
+  ![2sideex() 
 
 * Para empezar a hacer pruebas con sideex
-  . inicie firefox/ Chrome
-  . abra la página en que se va a hacer las pruebas.
-  . haga clic sobre el icono de sideex  en la barra de herramientas del navegador   
-  . Haga clic en el mas del cuadro de test suites a la izquierda y dele nombre a la 
-    suit y aceptar.
-  . Haga clic en  el lado derecho del nombre de la suit creada sobre el mas y de el 
-    nombre del primer caso de la suit
-  . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
+    . inicie firefox/ Chrome
+    . abra la página en que se va a hacer las pruebas.
+    . haga clic sobre el icono de sideex  en la barra de herramientas del navegador   
+    . Haga clic en el mas del cuadro de test suites a la izquierda y dele nombre a la 
+      suit y aceptar.
+    . Haga clic en  el lado derecho del nombre de la suit creada sobre el mas y de el 
+      nombre del primer caso de la suit
+    . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
 * Haga clic con el botón derecho en el nombre de la suite de pruebas y 
   le da varias opciones guardar, abrir, cerrar, renombrar, añadir un nuevo caso 
   a la suite de casos de pruebas.
