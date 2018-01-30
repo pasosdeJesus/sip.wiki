@@ -285,9 +285,9 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   ejemplo yo tenia //select[@id='caso_ubicacion_attributes_9_id_pais']
   y para que funcione cambiamos por //div[@id='ubicacion']/div/div/div/select
 
-  ###Teclas de acceso rápido
+  ### Teclas de acceso rápido
   
-  #Tecla de acceso   Función
+  # Tecla de acceso   Función
   
   . Ctrl + S          Guardar una suite de prueba
   
