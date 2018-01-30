@@ -247,7 +247,7 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   . Al lado derecho aparece un mas que al hacer clic se puede dar 
     nombre a la suit.
 
-  ![8mas]()
+    ![8mas]()
 
   . Al lado derecho hay otro cuadro que contiene en su parte superior 
     Command: Comando. Cuando graba un caso se verán debajo todos los 
@@ -258,7 +258,8 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   . Command 
   
   .  Target: 
-  .  Value: Valor. Son valores que nosotros escribimos o 
+  
+  .  Value: Valor. Son valores que nosotros escribimos  
      y en la parte inferior al hacer clic sobre una linea aparecen 
      todos los Command, Target y Value de esa linea. Y se pueden modificar.
      Command
@@ -284,18 +285,19 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   ejemplo yo tenia //select[@id='caso_ubicacion_attributes_9_id_pais']
   y para que funcione cambiamos por //div[@id='ubicacion']/div/div/div/select
 
-  Teclas de acceso rápido
-Tecla de acceso   Función
-Ctrl + S          Guardar una suite de prueba
-Ctrl + O          Abrir un archivo de suite de prueba
-Ctrl + P          Correr este caso de prueba
-Ctrl + I          Insertar un nuevo comando
-Ctrl + A          Seleccionar todos los comandos
-Ctrl + X          Cortar comandos
-Ctrl + C          Copiar comandos
-Ctrl + V          Pegar comandos
-Del               Eliminar los comandos seleccionados
-Ctrl + B          Alternar un punto de interrupción
+  ###Teclas de acceso rápido
+  #Tecla de acceso   Función
+  . Ctrl + S          Guardar una suite de prueba
+  . Ctrl + O          Abrir un archivo de suite de prueba
+  . Ctrl + P          Correr este caso de prueba
+  . Ctrl + I          Insertar un nuevo comando
+  . Ctrl + A          Seleccionar todos los comandos
+  . Ctrl + X          Cortar comandos
+  . Ctrl + C          Copiar comandos
+  . Ctrl + V          Pegar comandos
+  . Del               Eliminar los comandos seleccionados
+  . Ctrl + B          Alternar un punto de interrupción
+
 * Las nuevas versiones de Sideex no se 
   actualizarán automáticamente. Debe volver al  
   sitio oficial y buscar nuevas versiones.  
