@@ -207,10 +207,13 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   ![4flecha]()
 
 * Todos los casos de una suit de pruebas se guardarán como un único archivo 
-  de suite de pruebas. 
+  de suit de pruebas. 
 * En la parte inferior aparecen las palabras 
-  RUN  que al correr la suit hace conteo de casos se corren 
-  FAILURES que cuenta el numero de casos que fallan.
+ 
+  . RUN  que al correr la suit hace conteo de los casos que se corren. 
+  
+  .  FAILURES que cuenta el numero de casos que fallan.
+
 * En la parte superior vemos varias opciones:
 
   ![5opciones]()
