@@ -172,24 +172,25 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   suits de prueba en un solo panel. Las suits de prueba se pueden activar y 
   procesar automáticamente de forma secuencial. 
 * Sideex Espera automática para completar la carga de la página.
-* Sidee se ejecuta como una extensión para Chrome y Firefox. 
+* Sideex se ejecuta como una extensión para Chrome y Firefox. 
   Está disponible para descarga y uso gratuitos en  http://sideex.org/
  
   ![1descarga]()
 
 * Después de descargar Sideex se vera en la barra de 
   herramientas el icono de Sideex.
+* Al abrir se vera el panel
 
   ![2sideex]() 
 
 * Para empezar a hacer pruebas con sideex
-    . inicie firefox/ Chrome
+    . Inicie firefox/ Chrome
     
     . Abra la página en que se va a hacer las pruebas.
     
     . Haga clic sobre el icono de sideex  en la barra de herramientas del navegador   
     
-    . Haga clic en el mas del cuadro de test suites a la izquierda y dele nombre a la 
+    . Haga clic en el mas del cuadro de test suits a la izquierda y dele nombre a la 
        suit y aceptar.
     
    . Haga clic en  el lado derecho del nombre de la suit creada sobre el mas y de el 
@@ -197,14 +198,14 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
    
    . Haga clic en el botón Record(grabar) para iniciar las operaciones de grabación 
 
-* Haga clic con el botón derecho en el nombre de la suite de pruebas y 
+* Haga clic con el botón derecho en el nombre de la suit de pruebas y 
   le da varias opciones guardar, abrir, cerrar, renombrar, añadir un nuevo caso 
-  a la suite de casos de pruebas.
+  a la suit de casos de pruebas.
                           
   ![3opciones]()
 
 * Al pasar el mouse al lado izquierdo del nombre aparece una flecha hacia abajo 
-  y haga clic para guardar una suit de pruebas.
+  y haga clic para guardar la suit de pruebas.
 
   ![4flecha]()
 
@@ -279,7 +280,7 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 
   ![11inferior]()
 
-* ChooseOkOnNextConfirmation es un comando que se utiliza antes de 
+* ```ChooseOkOnNextConfirmation``` es un comando que se utiliza antes de 
   eliminar y evita tener que ayudarle manualmente en confirmar si 
   quiere eliminar 
   para ubicación del país me da la opción con una fecha que hay en 
@@ -289,25 +290,25 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
 
   ### Teclas de acceso rápido
   
-  . Ctrl + S:          Guardar una suite de prueba
+  . *Ctrl + S*:          Guardar una suite de prueba
   
-  . Ctrl + O:          Abrir un archivo de suite de prueba
+  . *Ctrl + O*:          Abrir un archivo de suite de prueba
   
-  . Ctrl + P:          Correr este caso de prueba
+  . *Ctrl + P*:          Correr este caso de prueba
   
-  . Ctrl + I:          Insertar un nuevo comando
+  . *Ctrl + I*:          Insertar un nuevo comando
   
-  . Ctrl + A:          Seleccionar todos los comandos
+  . *Ctrl + A*:          Seleccionar todos los comandos
   
-  . Ctrl + X:          Cortar comandos
+  . *Ctrl + X*:          Cortar comandos
   
-  . Ctrl + C:          Copiar comandos
+  . *Ctrl + C*:          Copiar comandos
   
-  . Ctrl + V:          Pegar comandos
+  . *Ctrl + V*:          Pegar comandos
   
-  . Del:               Eliminar los comandos seleccionados
+  . *Del*:               Eliminar los comandos seleccionados
   
-  . Ctrl + B:          Alternar un punto de interrupción
+  . *Ctrl + B*:          Alternar un punto de interrupción
 
 * Las nuevas versiones de Sideex no se actualizarán 
   automáticamente. 
