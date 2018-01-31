@@ -166,6 +166,8 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   (NO pestañas) y abra Sideex en la barra de herramientas de cada ventana del 
   navegador, luego cargue y reproduzca las suits de prueba por cada Sideex 
   con su ventana de navegador correspondiente.
+* Cuando haga pruebas solo abra la pestaña de la prueba porque si abre otra 
+  pestaña al mismo tiempo la prueba correrá en esa pestaña también.
 * Sideex admite la apertura, edición y ejecución de múltiples 
   suits de prueba en un solo panel. Las suits de prueba se pueden activar y 
   procesar automáticamente de forma secuencial. 
@@ -175,8 +177,8 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
  
   ![1descarga]()
 
-* Después de descargar Sideex se vera al lado derecho de la barra de 
-  direcciones el icono de Sideex.
+* Después de descargar Sideex se vera en la barra de 
+  herramientas el icono de Sideex.
 
   ![2sideex]() 
 
@@ -212,7 +214,7 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
  
   . RUN  que al correr la suit hace conteo de los casos que se corren. 
   
-  .  FAILURES que cuenta el numero de casos que fallan.
+  . FAILURES que cuenta el numero de casos que fallan.
 
 * En la parte superior vemos varias opciones:
 
@@ -228,7 +230,7 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
   . PlayThisSuite: Correr esta suit. Haga clic sobre PlayThisSuite 
     para correr toda la suit con que esta trabajando.
   
-  . PlayAllSuites: Correr todas las suits. Haga clic y podra correr 
+  . PlayAllSuites: Correr todas las suits. Haga clic y podrá correr 
     todas las suit que halla abierto en el panel.
   
   . Pause: Pausa. Sirve para detener una prueba en determinado momento, 
@@ -263,8 +265,8 @@ Selenium-IDE cuando se enfoca la orden en un caso de prueba.
      y en la parte inferior al hacer clic sobre una linea aparecen 
      todos los Command, Target y Value de esa linea. Y se pueden modificar.
      Command
-  En Target  se ve una flecha, si hace clic sobre la flecha le muestra 
-  una lista de selectores  que se pueden utilizar de ser necesario.
+     En Target  se ve una flecha, si hace clic sobre la flecha le muestra 
+     una lista de selectores  que se pueden utilizar de ser necesario.
 
   ![10flecha2]()
 
