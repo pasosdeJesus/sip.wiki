@@ -309,4 +309,4 @@ Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de
 
 ## 4.3 Resumen (vista `show`)
 
-El contenido de un campo puede presentarse de forma personalizada bien con la función presenta del modelo (como en el caso del listado --vista `index`) o bien con una vista parcial de nombre `_show_campo_nombrecampo`
+El contenido de un campo puede presentarse de forma personalizada bien con la función `presenta` del modelo  o bien con una vista parcial de nombre `_show_campo_nombrecampo`.  Ambas situaciones son análogas en la vista `index` por lo que lo referenciamos a ver la sección anterior.
