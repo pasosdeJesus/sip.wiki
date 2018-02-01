@@ -225,7 +225,7 @@ scope :filtro_observaciones, lambda {|o|
 ```
 Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
 
-#### 4.1.2.1 Control par un campo utilizado en el filtro
+#### 4.1.2.1 Control para un campo del filtro
 
 Al igual que en formulario se generará un control para el filtro con base en el tipo del campo y su relación con el modelo que se presenta. Si prefiere especificar un control particular para un campo cree una plantilla
 `app/views/tasascambio/_filtro_tipomoneda_id.html.erb` con:
