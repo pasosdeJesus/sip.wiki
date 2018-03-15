@@ -4,7 +4,7 @@
 * ```node.js``` y ```coffescript``` instalado globalmente (i.e  ```npm install -g coffee-script```)
 * Recomendado sobre adJ 6.2 (que incluye todos los componentes mencionados)
   usando ```bundler``` con ```doas```, ver
-  <http://dhobsd.pasosdejesus.org/bundler-doas.html>.
+  <http://pasosdejesus.github.io/usuario_adJ/conf-programas.html#ruby>.
 * El usuario que utilice la aplicación debe tener permiso de usar al menos
   1024M en RAM y para abrir al menos 2048 archivos.  En adJ asegurate de poner
   un valor alto al máximo de archivos que el kernel pueden abrir
