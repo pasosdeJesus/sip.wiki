@@ -1,4 +1,4 @@
-Asegurate de contar con los [Requerimientos](https://github.com/pasosdeJesus/sip/wiki/Requerimientos)
+Asegurate de contar con los [Requisitos](https://github.com/pasosdeJesus/sip/wiki/Requisitos)
 
 Crea un usuario para la base de datos (remplaza ```nuevaclave``` por la clave que le pondás)
 ```
