@@ -310,3 +310,5 @@ Suponiendo que en tasacambio quisiera emplear un campo diferente para el tipo de
 ## 4.3 Resumen (vista `show`)
 
 El contenido de un campo puede presentarse de forma personalizada bien con la función `presenta` del modelo  o bien con una vista parcial de nombre `_show_campo_nombrecampo`.  Ambas situaciones son análogas en la vista `index` por lo que lo referenciamos a ver la sección 4.1.
+
+Los botones de esta viste puede configurarse por completo para un modelo con una vista parcial `_show_acciones` o pueden agregarse botones antes del botón Eliminar en `_show_mas_acciones`. Estos parciales deben ubicarse en una ruta de la forma `app/views/modelo/_show_acciones`
