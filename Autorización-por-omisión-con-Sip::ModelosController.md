@@ -1,5 +1,5 @@
 
-Se emplea cancancan (ver {1}) teniendo en cuenta:
+Es bastante flexible, pues se basa en cancancan (ver {1}):
 
 - La acción más amplia es :manage que cubre cualquier otra acción (aunque debe usarse con cuidado en caso de restringir una regla como se explica en {1}).
 - Las acciones mínimas son CRUD: :create, :read, :updated y :destroy  
