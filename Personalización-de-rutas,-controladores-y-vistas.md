@@ -81,4 +81,4 @@ así como en ```config/initializers/punto_montaje.rb``` con algo como:
 MiAp::Application.config.relative_url_root = '/miorg/miap'
 MiAp::Application.config.assets.prefix = '/miorg/miap/assets'
 </pre>
-5. En la aplicación si requiere referirse a ruta y no puede utilizar ayudadores, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
+5. En la aplicación si requiere referirse a ruta y no puede utilizar auxiliares, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
