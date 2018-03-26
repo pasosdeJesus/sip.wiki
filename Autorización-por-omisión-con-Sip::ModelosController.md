@@ -11,6 +11,7 @@ Es bastante flexible, pues se basa en cancancan (ver {1}):
       * Presentará botón de "Nuevo" si hay autorización :new para la clase
       * En cada registro: (1) si se presenta el campo id, será un enlace siempre que haya autorización :show de lo contrarió será una cadena, (2) se presenta el botón "Editar" entre las acciones siempre que hay autorización :edit, (3) se presenta el botón "Eliminar" entre las acciones siempre que haya autorización :destroy
    * show: (1) se presenta el botón "Editar" entre las acciones siempre que hay autorización :edit, (3) se presenta el botón "Eliminar" entre las acciones siempre que haya autorización :destroy
+   * update: después de crear el objeto en memoria, verificará que cumpla las reglas de autorización (por ejemplo un usuario puede tener autoridad para crear  otros usuarios pero sólo con su mismo rol como se hace en la aplicación de prueba de sip, ver <https://github.com/pasosdeJesus/sip/blob/master/test/dummy/app/models/ability.rb>)
 
 
 # Referencias
