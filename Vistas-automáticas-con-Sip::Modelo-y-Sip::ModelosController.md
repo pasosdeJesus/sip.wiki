@@ -141,7 +141,7 @@ Notará que tiene varios métodos típicos de un controlador de rails: `tasacamb
 
 La primera para establecer la variable `@tasacambio` antes de llamar métodos `show`, `edit`, `update` y `destroy` con la función `set_tasacambio`.  Notará que esa función establece `@ŧasacambio` como es típico en rails, pero también `@registros` que es requerida por las vistas automáticas.
 
-Por su parte `load_and_authorize...`  asegura que se cumplan las reglas de autorización que se definan sobre `::TasaCambio`.  Sin embargo el controladore y las vistas automáticas lo obligan como se explica en [Autorizaci%C3%B3n-por-omisi%C3%B3n-con-Sip::ModelosController](https://github.com/pasosdeJesus/sip/wiki/Autorizaci%C3%B3n-por-omisi%C3%B3n-con-Sip::ModelosController)
+Por su parte `load_and_authorize...`  asegura que se cumplan las reglas de autorización que se definan sobre `::TasaCambio`.  Sin embargo el controladore y las vistas automáticas lo obligan como se explica en [Autorización por omisión con Sip::ModelosController](https://github.com/pasosdeJesus/sip/wiki/Autorizaci%C3%B3n-por-omisi%C3%B3n-con-Sip::ModelosController)
 
 ## 2.2 Lo nuevo en un controlador
 
