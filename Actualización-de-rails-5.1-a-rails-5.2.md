@@ -16,7 +16,7 @@ gem 'bootsnap', '>=1.1.0', require: false
 require 'bootsnap/setup'
 ```
 
-3. Eliminar de `config/initializers/new_framework_defaults.rb`  las línea 
+3. Eliminar de `config/initializers/new_framework_defaults.rb`  (o `test/dummy/config/initializers/new_framework_defaults.rb` en el caso de motores) las líneas 
 ```
 # Require `belongs_to` associations by default. Previous versions had false
 Rails.application.config.active_record.belongs_to_required_by_default = false
