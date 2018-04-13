@@ -40,3 +40,13 @@ En las vistas utilice el nombre del campo pero agregandole ```_localizada``` por
 Por otra parte en campos que no estén en sus modelos o cuando lo requiera, puede emplear las funciones auxiliares 
 * ```fecha_local_estandar``` Que convierte una fecha en el formato especificado en ```config.x.formato_fecha``` al formato estándar de PostgreSQL
 * ```fecha_estandar_local``` Que convierte una fecha en el formato estándar de PostgreSQL al especificado en ```config.x.formato_fecha```
+
+### Campos de fecha que se llenan con año y mes
+
+Por ejemplo si fechaformulacion es un campo tipo fecha pero del cual sólo se requiere año y mes, use:
+
+campofecha_mesanio :fechaformulacion
+
+En las vistas, modelo y controlador podrá examinar o asignar `fechaformulacion_mes` y `fechaformulacion_anio`
+
+
