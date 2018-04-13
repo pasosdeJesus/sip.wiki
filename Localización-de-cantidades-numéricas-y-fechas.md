@@ -44,9 +44,9 @@ Por otra parte en campos que no estén en sus modelos o cuando lo requiera, pued
 ### Campos de fecha que se llenan con año y mes
 
 Por ejemplo si fechaformulacion es un campo tipo fecha pero del cual sólo se requiere año y mes, use:
-
+```
 campofecha_mesanio :fechaformulacion
-
+```
 En las vistas, modelo y controlador podrá examinar o asignar `fechaformulacion_mes` y `fechaformulacion_anio`
 
 
