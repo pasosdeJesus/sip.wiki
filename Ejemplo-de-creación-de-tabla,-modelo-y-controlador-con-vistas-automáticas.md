@@ -68,8 +68,8 @@ es:
         actividad: Actividad
         actividades: Actividades
         nombre: Nombre de la actividad
-        fecha: Fecha de la actividad
-        valor: Costo
+        fecha_localizada: Fecha de la actividad
+        valor_localizado: Costo
 ```
 
 # 6. Edite el modelo generado
@@ -126,7 +126,7 @@ class ActividadesController < Sip::ModelosController
   end
 
   def index_reordenar(registros)
-    return registros.reorder(:fecha)
+    return registros.reorder(:nombre)
   end
 
   def new_modelo_path(o)
@@ -173,4 +173,3 @@ Ejecute
 $ bin/rails s
 ```
 y navegue a http://localhost:3000/
-
