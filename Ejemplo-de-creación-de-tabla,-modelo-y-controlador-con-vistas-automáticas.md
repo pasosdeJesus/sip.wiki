@@ -1,18 +1,18 @@
-Supongamos que en una aplicación que usa sip y que usa los 2 roles por omisión (administradores y operadores) necesita que los ambos roles administren actividades.  Una actividad constará de un nombre, un valor y una fecha.  
+Supongamos que en una aplicación que usa sip y que usa los 2 roles por omisión (administradores y operadores) necesita que los ambos roles administren actividades, es decir que puedan ver, crear, editar y eliminar actividades.  Una actividad constará de un nombre, un valor y una fecha.  
 
-Si aún no tiene una aplicación que use sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
+Si aún no tiene una aplicación que use Sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
 
-Como la aplicación se dirige a usuarios de Colombia todo debe verse en español (incluyendo URLs), los nombres de las deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también deben estar en el formato de Colombia (e.g 10/Ene/2010).
+Como la aplicación se dirige a usuarios de Colombia todo debe verse en español (incluyendo URLs), los nombres de las actividades deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también deben estar en el formato de Colombia (e.g 10/Ene/2010).
 
 # 1. Generación parcial 
 
-En una aplicación que ya use sip (ver [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar migración parcial (para crear la tabla), el modelo y controlador con:
+En una aplicación que ya use sip (ver [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar una migración parcial (para crear la tabla), el modelo y controlador con:
 ```sh
 $ DISABLE_SPRING=1 bin/rails g sip:modelo actividad actividades
 ```
-Note que se requiere la forma singular de actividad y la plural, pues tabla y modelo usaran la forma singular, mientras que controlador y vistas la forma plural.
+Note que se requiere la forma singular del modelo (i.e actividad) y la plural (i.e actividades), pues la tabla y el modelo usaran la forma singular, mientras que el controlador y las vistas usarán la forma plural.
 
-Siga las instrucciones dadas al realizar la generación.  A continuación se detallan.
+Tras generar archivos, complete la aplicación siguiendo las instrucciones que el generador da y que detallamos a continuación.
 
 # 2. Modificar la migración generada
 
