@@ -1,8 +1,8 @@
-Supongamos que en una aplicación que usa sip necesita que los usuarios administradores y operadores administren actividades.  Una actividad constará de un nombre, un valor y una fecha.  
+Supongamos que en una aplicación que usa sip y que usa los 2 roles por omisión (administradores y operadores) necesita que los ambos roles administren actividades.  Una actividad constará de un nombre, un valor y una fecha.  
 
 Si aún no tiene una aplicación que use sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
 
-Se requiere que la aplicación sea dirigida a usuario en Colombia, por lo que todo debe verse en español, los nombres de las deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también esté en el formato de Colombia (e.g 10/Ene/2010).
+Como la aplicación se dirige a usuarios de Colombia todo debe verse en español (incluyendo URLs), los nombres de las deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también deben estar en el formato de Colombia (e.g 10/Ene/2010).
 
 # 1. Generación parcial 
 
@@ -10,10 +10,13 @@ En una aplicación que ya use sip (ver [Iniciar un sistema de información usand
 ```sh
 $ DISABLE_SPRING=1 bin/rails g sip:modelo actividad actividades
 ```
+Note que se requiere la forma singular de actividad y la plural, pues tabla y modelo usaran la forma singular, mientras que controlador y vistas la forma plural.
+
+Siga las instrucciones dadas al realizar la generación.  A continuación se detallan.
 
 # 2. Modificar la migración generada
 
-Siga las instrucciones de sip:modelo, modificando la migración por ejemplo para que quede:
+Por ejemplo para que quede:
 ```rb
 class CreateActividad < ActiveRecord::Migration[5.2]
   def change
