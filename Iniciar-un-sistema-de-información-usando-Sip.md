@@ -53,7 +53,7 @@ $ cat >> Gemfile <<EOF
 gem 'sip', github: 'pasosdeJesus/sip'
 gem 'paperclip'                  # Anexos
 gem 'simple_form'                # Formularios
-gem 'cancancan'                  # Autorizaciones
+gem 'cancancan'                  # Control de acceso
 gem 'devise'                     # Autenticación
 gem 'devise-i18n'                # Localización e Internacionalización
 gem 'rails-i18n'                 # Localización e Internacionalización
