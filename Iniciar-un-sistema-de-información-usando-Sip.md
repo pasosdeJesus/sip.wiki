@@ -247,10 +247,11 @@ Rails.application.routes.draw do
 end
 ```
 - Modifica la configuración de `config/application.rb` asegurando
-  emplear volcados SQL, por ejemplo:
+  emplear volcados SQL, estableciendo zona horaria y localización por ejemplo:
 ```rb
 config.time_zone = 'America/Bogota'
 config.i18n.default_locale = :es
+config.x.formato_fecha = 'dd/M/yyyy'
 config.active_record.schema_format = :sql
 config.railties_order = [:main_app, Sip::Engine, :all]
 ```
