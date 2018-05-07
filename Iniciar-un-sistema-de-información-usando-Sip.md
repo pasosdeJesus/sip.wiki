@@ -159,7 +159,7 @@ Sip.setup do |config|
       if !ENV["HEROKU_POSTGRESQL_GREEN_URL"].nil?
         config.ruta_anexos = "#{Rails.root}/tmp/"
       end
-      config.titulo = "Titulo en config/initializers/sip.rb"
+      config.titulo = "Aplicación mínima que usa SIP"
 end
 ```
 - Remplaza `app/controller/application_controller` por
