@@ -1,6 +1,8 @@
-Supongamos que se necesita administrar actividades, y que cada actividad tiene un nombre, un valor y una fecha.  En la aplicación queremos que los nombres de las actividades se comparen en español, que el valor sea monetario con localización de Colombia (e.g 1.000,4) y que la fecha también esté en el formato de Colombia (e.g 10/Ene/2010).
+Supongamos que se necesita administrar actividades, y que cada actividad tiene un nombre, un valor y una fecha.  
 
-En una aplicación que ya use sip (ver como iniciar una en [Inicia](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar un inicio de migración que crea la tabla, modelo y controlador con:
+En la aplicación queremos que los nombres de las actividades se comparen en español, que el valor sea monetario con localización de Colombia (e.g 1.000,4) y que la fecha también esté en el formato de Colombia (e.g 10/Ene/2010).
+
+En una aplicación que ya use sip (ver [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar migración parcial (para crear la tabla), el modelo y controlador con:
 ```sh
 $ DISABLE_SPRING=1 bin/rails g sip:modelo actividad actividades
 ```
