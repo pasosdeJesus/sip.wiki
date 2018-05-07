@@ -1,11 +1,17 @@
-Supongamos que se necesita administrar actividades, y que cada actividad tiene un nombre, un valor y una fecha.  
+Supongamos que en una aplicación que usa sip necesita que los usuarios administradores y operadores administren actividades.  Una actividad constará de un nombre, un valor y una fecha.  
+
+Si aún no tiene una aplicación que use sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
 
 En la aplicación queremos que los nombres de las actividades se comparen en español, que el valor sea monetario con localización de Colombia (e.g 1.000,4) y que la fecha también esté en el formato de Colombia (e.g 10/Ene/2010).
+
+# 1. Generación parcial 
 
 En una aplicación que ya use sip (ver [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar migración parcial (para crear la tabla), el modelo y controlador con:
 ```sh
 $ DISABLE_SPRING=1 bin/rails g sip:modelo actividad actividades
 ```
+
+# 2. Modificar la migración generada
 
 Siga las instrucciones de sip:modelo, modificando la migración por ejemplo para que quede:
 ```rb
@@ -21,6 +27,8 @@ class CreateActividad < ActiveRecord::Migration[5.2]
   end
 end
 ```
+
+# 3. Establecer Control de Acceso
 
 Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLANALISTA tendría que:
 1. Agregar `can :manage, ::Actividad` en los casos de Ability::ROLADMIN y Ability::ROLANALISTA de la función initialize.
@@ -39,11 +47,16 @@ ROLES_CA = [
     ]
 ```
 
+# 4. Inflección plural en español
+
 Agregue manualmente la inflección no regular (para el inglés) en `config/initializers/inflections.rb` al estilo:
 ```rb
   inflect.irregular 'actividad', 'actividades'
 ```
-Aregue nombre del modelo y sus campos en español en `config/locales/es.yml`, por ejemplo si no tenía otras cadena en este archivo quedaría:
+
+# 5. Nombres en español
+
+Agregue el nombre del modelo y sus campos en español en `config/locales/es.yml`, por ejemplo si no tenía otras cadena en este archivo quedaría:
 ```yml
 es:
   activerecord:
@@ -56,3 +69,8 @@ es:
         valor: Costo
 ```
 
+# 6. Editar el modelo generado
+
+# 7. Editar el controlador generado
+
+# 8. Lanzar la aplicación
