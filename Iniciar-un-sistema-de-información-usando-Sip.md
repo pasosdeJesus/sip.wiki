@@ -27,7 +27,7 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  username: minsip
+  username: isa5417
   password: aquilaclave
   host: /var/www/var/run/postgresql
 
