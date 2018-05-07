@@ -152,5 +152,15 @@ class ActividadesController < Sip::ModelosController
 
 end
 ```
+
+# 8. Agregue ruta para las vistas automáticas
+
+Editando `config/routes.rb` y agregue `resources :actividades, path_names: { new: 'nueva', edit: 'edita' }` (antes de la declaración de la ruta raiz `root`).
  
 # 8. Lanzar la aplicación
+
+Ejecute 
+```sh
+$ bin/rails s
+```
+y navegue a http://localhost:3000/actividades
