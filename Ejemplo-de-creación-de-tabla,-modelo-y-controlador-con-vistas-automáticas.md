@@ -172,4 +172,5 @@ Ejecute
 ```sh
 $ bin/rails s
 ```
-y navegue a http://localhost:3000/actividades
+y navegue a http://localhost:3000/
+
