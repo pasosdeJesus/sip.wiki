@@ -1,0 +1,39 @@
+Supongamos que se necesita administrar actividades, y que cada actividad tiene un nombre, un valor y una fecha.  En la aplicación queremos que los nombres de las actividades se comparen en español, que el valor sea monetario con localización de Colombia (e.g 1.000,4) y que la fecha también esté en el formato de Colombia (e.g 10/Ene/2010).
+
+En una aplicación que ya use sip, puede generar un inicio de migración que crea la tabla, modelo y controlador con:
+```sh
+$ DISABLE_SPRING=1 bin/rails g sip:modelo actividad actividades
+```
+
+Siga las instrucciones de sip:modelo, modificando la migración por ejemplo para que quede:
+```rb
+class CreateActividad < ActiveRecord::Migration[5.2]
+  def change
+    create_table :actividades do |t|
+      t.text :nombre, limit: 254, null: false, collation: 'es_co_utf_8'
+      t.date :fecha
+      t.decimal :valor
+      t.timestamp :created_at
+      t.timestamp :updated_at
+    end
+  end
+end
+```
+
+Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLANALISTA tendría que:
+1. Agregar `can :manage, ::Actividad` en los casos de Ability::ROLADMIN y Ability::ROLANALISTA de la función initialize.
+2. Modificar ROLES_CA para agregar la descripción de este acceso para los roles indicados (si no ha cambiado los ROLES por omisión de SIP, serán 1 para ROLADMIN y 5 para ROLANALISTA), por ejemplo:
+```rb
+ROLES_CA = [
+      "Administrar actividades. " +
+      "Crear copias de respaldo cifradas. " +
+      "Administrar usuarios. " +
+      "Administrar tablas básicas. " #1,
+      "", #2
+      "", #3
+      "", #4
+      "Administrar actividades. ",  #5
+      "" #6
+    ]
+```
+
