@@ -41,13 +41,16 @@ Agregue manualmente la inflección no regular (para el inglés) en `config/initi
 ```rb
   inflect.irregular 'actividad', 'actividades'
 ```
-Aregue nombre del modelo y sus campos en español en `config/locales/es.yml` al estilo:
+Aregue nombre del modelo y sus campos en español en `config/locales/es.yml`, por ejemplo si no tenía otras cadena en este archivo quedaría:
 ```yml
-    "actividad":
-      actividad: Actividad
-      actividades: Actividades
-      nombre: Nombre de la actividad
-      fecha: Fecha en la que se realiza
-      valor: Costo
+es:
+  activerecord:
+    attributes:
+      "actividad":
+        actividad: Actividad
+        actividades: Actividades
+        nombre: Nombre de la actividad
+        fecha: Fecha de la actividad
+        valor: Costo
 ```
 
