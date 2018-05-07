@@ -37,3 +37,17 @@ ROLES_CA = [
     ]
 ```
 
+Agregue manualmente la inflección no regular (para el inglés) en `config/initializers/inflections.rb` al estilo:
+```rb
+  inflect.irregular 'actividad', 'actividades'
+```
+Aregue nombre del modelo y sus campos en español en `config/locales/es.yml` al estilo:
+```yml
+    "actividad":
+      actividad: Actividad
+      actividades: Actividades
+      nombre: Nombre de la actividad
+      fecha: Fecha en la que se realiza
+      valor: Costo
+```
+
