@@ -1,7 +1,7 @@
 Para iniciar una aplicación que usará **sip** sugerimos:
 
 - Crea una aplicación rails  que use PostgreSQL
-```
+```sh
 $ rails new minsip --database=postgresql
 $ cd minsip
 $ mkdir .bundle
@@ -13,7 +13,7 @@ $ cat > .bundle/config <<EOF
 $ bundle install
 ```
 - Crea el usuario de PostgreSQL que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aqui_la_clave' sería:
-```
+```sh
 $ doas su - _postgresql
 $ createuser -h /var/www/var/run/postgresql/ isa5417 -s -Upostgres
 $ psql -h /var/www/var/run/postgresql/ -Upostgres  
@@ -21,11 +21,7 @@ postgres=# ALTER USER isa5417 WITH PASSWORD 'aqui_la_clave';
 postgres=# \q
 $ exit
 ```
--  Configura el usuario, su clave, así como los nombres que usarás para las bases de datos de pruebas, desarrollo y producción (no es necesario crearlas antes)  en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión:
-```
-host: /var/www/var/run/postgresql
-```
-Un ejemplo de este archivo es:
+-  Configura el usuario, su clave, así como los nombres que usarás para las bases de datos de pruebas, desarrollo y producción (no es necesario crearlas antes)  en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión `host: /var/www/var/run/postgresql`.  Un ejemplo de este archivo completo es:
 ```yml
 default: &default
   adapter: postgresql
@@ -48,28 +44,30 @@ production:
   database: minsip_production
 ```
 - Crea la base de datos de desarrollo:
-```
+```sh
 $ bin/rails db:create
 ```
 - Incluye ```sip``` y otras gemas necesarias:
-```
-echo "gem 'sip', github: 'pasosdeJesus/sip'" >> Gemfile
-echo "gem 'paperclip'" >> Gemfile
-echo "gem 'simple_form'" >> Gemfile
-echo "gem 'cancancan'" >> Gemfile
-echo "gem 'devise'" >> Gemfile
-echo "gem 'devise-i18n'" >> Gemfile
-echo "gem 'rails-i18n'" >> Gemfile
-echo "gem 'will_paginate'" >> Gemfile
-echo "gem 'twitter-bootstrap-rails'" >> Gemfile
-echo "gem 'font-awesome-rails'" >> Gemfile
-echo "gem 'jquery-ui-rails'" >> Gemfile
-echo "gem 'bootstrap-datepicker-rails'" >> Gemfile
-echo "gem 'twitter_cldr' " >> Gemfile
-echo "gem 'chosen-rails' " >> Gemfile
-echo "gem 'jquery-rails' " >> Gemfile
-echo "gem 'jquery-ui-rails' " >> Gemfile
-bundle install
+```sh
+$ cat >> Gemfile <<EOF
+gem 'sip', github: 'pasosdeJesus/sip'
+gem 'paperclip'
+gem 'simple_form'
+gem 'cancancan'
+gem 'devise'
+gem 'devise-i18n'
+gem 'rails-i18n'
+gem 'will_paginate'
+gem 'twitter-bootstrap-rails'
+gem 'font-awesome-rails'
+gem 'jquery-ui-rails'
+gem 'bootstrap-datepicker-rails'
+gem 'twitter_cldr'
+gem 'chosen-rails'
+gem 'jquery-rails'
+gem 'jquery-ui-rails'
+EOF
+$ bundle install
 ```
 - Crea el modelo usuario ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controlador de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
 ```
