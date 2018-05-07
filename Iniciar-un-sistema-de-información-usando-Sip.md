@@ -12,12 +12,12 @@ $ cat > .bundle/config <<EOF
 > EOF
 $ bundle install
 ```
-- Crea el usuario de PostgreSQL que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aqui_la_clave' sería:
+- Crea el usuario de PostgreSQL que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aquilaclave' sería:
 ```sh
 $ doas su - _postgresql
 $ createuser -h /var/www/var/run/postgresql/ isa5417 -s -Upostgres
 $ psql -h /var/www/var/run/postgresql/ -Upostgres  
-postgres=# ALTER USER isa5417 WITH PASSWORD 'aqui_la_clave';  
+postgres=# ALTER USER isa5417 WITH PASSWORD 'aquilaclave';  
 postgres=# \q
 $ exit
 ```
@@ -28,7 +28,7 @@ default: &default
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: minsip
-  password: aqui_la_clave
+  password: aquilaclave
   host: /var/www/var/run/postgresql
 
 development:
@@ -70,7 +70,7 @@ EOF
 $ bundle install
 ```
 - Crea el modelo usuario ```app/models/usuario.rb```. Puedes ver como personalizar el modelo y controlador de usuario en <https://github.com/pasosdeJesus/sip/wiki/Uso-y-personalizaci%C3%B3n-del-modelo-usuario> pero inicialmente basta:
-```
+```rb
 # encoding: UTF-8
 require 'sip/concerns/models/usuario'
 
@@ -79,7 +79,7 @@ class Usuario < ActiveRecord::Base
 end
 ```
 - Crea un controlador `app/controllers/usuarios_controller.rb` inicialmente con:
-```
+```rb
 # encoding: UTF-8
 require 'sip/concerns/controllers/usuarios_controller'
 
@@ -88,7 +88,7 @@ class UsuariosController < Sip::ModelosController
 end
 ```
 - Crea el control de acceso en ```app/models/ability.rb``` inicialmente con:
-```
+```rb
 # encoding: UTF-8
 
 class Ability  < Sip::Ability
@@ -144,13 +144,12 @@ class Ability  < Sip::Ability
   end ·# def initialize
 
 end
-
 ```
 - Para establecer ruta de anexos crea un directorio (ej.
-  ```mkdir -p archivos/anexos/; mkdir -p archivos/volcados```) y configura tu aplicación
+  `mkdir -p archivos/anexos/; mkdir -p archivos/volcados`) y configura tu aplicación
   con un título y esa ruta para enviar anexos y volcados, lo haces en
-  ```config/initializers/sip.rb``` con algo como:
-```
+  `config/initializers/sip.rb` con algo como:
+```rb
 #encoding: UTF-8 
 
 Sip.setup do |config|
@@ -163,8 +162,8 @@ Sip.setup do |config|
       config.titulo = "Titulo en config/initializers/sip.rb"
 end
 ```
-- Remplaza ```app/controller/application_controller``` por
-```
+- Remplaza `app/controller/application_controller` por
+```rb
 # encoding: UTF-8
 
 require 'sip/application_controller'
@@ -174,21 +173,21 @@ class ApplicationController < Sip::ApplicationController
   protect_from_forgery with: :exception
 end
 ```
-- Remplaza ```app/assets/javascript/application.js``` por
-```
+- Remplaza `app/assets/javascript/application.js` por
+```js
 //= require sip/application
 //= require_tree .
 ```
-- Remplaza ```app/assets/stylesheet/application.css``` por
-```
+- Remplaza `app/assets/stylesheet/application.css` por
+```css
 /*
  *= require_tree .
  *= require sip/application.css
  *= require_self
  */
 ```
-- Remplaza ```app/views/layout/application.html.erb``` por algo como:
-```
+- Remplaza `app/views/layout/application.html.erb` por algo como:
+```erb
 <% content_for :titulo do %>
     <%= Sip.titulo %>
 <% end %>
@@ -223,8 +222,8 @@ end
 
 <%= render template: "layouts/sip/application" %>
 ```
-- Remplaza ```config/routes.rb``` por
-```
+- Remplaza `config/routes.rb` por
+```rb
 Rails.application.routes.draw do
   devise_scope :usuario do
     get 'sign_out' => 'devise/sessions#destroy'
@@ -242,22 +241,22 @@ Rails.application.routes.draw do
   mount Sip::Engine, at: "/"
 end
 ```
-- Modifica la configuración de ```config/application.rb``` asegurando
+- Modifica la configuración de `config/application.rb` asegurando
   emplear volcados SQL, por ejemplo:
-```
+```rb
 config.time_zone = 'America/Bogota'
 config.i18n.default_locale = :es
 config.active_record.schema_format = :sql
 config.railties_order = [:main_app, Sip::Engine, :all]
 ```
-- Copia la estructura de la base de datos y creala
-```
-ftp -o db/structure.sql https://raw.githubusercontent.com/pasosdeJesus/sip/master/test/dummy/db/structure.sql
+- Copia la estructura de la base de datos y créala
+```sh
+$ ftp -o db/structure.sql https://raw.githubusercontent.com/pasosdeJesus/sip/master/test/dummy/db/structure.sql
 ```
 - Prepara y carga como semillas para la base de datos las semillas incluidas en
-  sip y un usuario sip con clave sip123, modificando db/seeds.rb:
+  sip y un usuario sip con clave sip123, modificando `db/seeds.rb`:
 
-```
+```rb
 # encoding: UTF-8
 
 conexion = ActiveRecord::Base.connection();
@@ -272,14 +271,14 @@ conexion.execute("INSERT INTO usuario
     '', '2014-08-14', '2014-08-14', '2014-08-14', 1);")
 ```
 - Inicializa base de datos con:
-```
-bin/rails db:setup sip:indices
+```sh
+$ bin/rails db:setup sip:indices
 ```
 - Pon el logo que deseas ver en la página inicial de la aplicación 
-  en  ```public/images/logo.jpg```
+  en  `public/images/logo.jpg`
 - Lanza tu aplicación
+```sh
+$ bin/rails s 
 ```
-bin/rails s 
-```
-y examinala en el puerto 3000 con tu navegador http://localhost:3000, 
+y examínala en el puerto 3000 con tu navegador <http://localhost:3000>, 
 recuerda que el usuario inicial es sip con clave sip123
