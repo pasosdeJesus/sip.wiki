@@ -141,7 +141,7 @@ class Ability  < Sip::Ability
         end
       end
     end
-  end ·# def initialize
+  end # def initialize
 
 end
 ```
