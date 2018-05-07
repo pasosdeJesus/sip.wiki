@@ -1,6 +1,5 @@
 Para iniciar una aplicación que usará **sip** sugerimos:
 
-- Si hay un no lo tiene instale Ruby, PostgreSQL, node.js y la versión más reciente de Rails, ver por ejemplo <http://pasosdejesus.github.io/usuario_adJ/conf-programas.html#ruby>
 - Crea una aplicación rails  que use PostgreSQL
 ```
 rails new minsip --database=postgresql
