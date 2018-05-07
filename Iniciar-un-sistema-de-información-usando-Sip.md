@@ -2,22 +2,52 @@ Para iniciar una aplicación que usará **sip** sugerimos:
 
 - Crea una aplicación rails  que use PostgreSQL
 ```
-rails new minsip --database=postgresql
-cd minsip
+$ rails new minsip --database=postgresql
+$ cd minsip
+$ mkdir .bundle
+$ cat > .bundle/config <<EOF
+> ---
+> BUNDLE_PATH: "/var/www/bundler"
+> BUNDLE_DISABLE_SHARED_GEMS: "true"
+> EOF
+$ bundle install
 ```
-- Crea el usuario y la base de datos que emplearás. Por ejemplo en adJ sería:
+- Crea el usuario de PostgreSQL que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aqui_la_clave' sería:
 ```
 $ doas su - _postgresql
-$ createuser -h /var/www/var/run/postgresql/ miusuario -s -Upostgres
+$ createuser -h /var/www/var/run/postgresql/ isa5417 -s -Upostgres
 $ psql -h /var/www/var/run/postgresql/ -Upostgres  
-postgres=# alter user isa5417 password 'aqui_la_clave';  
+postgres=# ALTER USER isa5417 WITH PASSWORD 'aqui_la_clave';  
+postgres=# \q
 $ exit
 ```
--  Configura usuario y base de datos que emplearás en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión:
+-  Configura el usuario, su clave, así como los nombres que usarás para las bases de datos de pruebas, desarrollo y producción (no es necesario crearlas antes)  en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión:
 ```
 host: /var/www/var/run/postgresql
 ```
-- Crea la base de datos:
+Un ejemplo de este archivo es:
+```yml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: minsip
+  password: aqui_la_clave
+  host: /var/www/var/run/postgresql
+
+development:
+  <<: *default
+  database: minsip_development
+
+test:
+  <<: *default
+  database: minsip_test
+
+production:
+  <<: *default
+  database: minsip_production
+```
+- Crea la base de datos de desarrollo:
 ```
 $ bin/rails db:create
 ```
