@@ -86,7 +86,7 @@ class Actividad < ActiveRecord::Base
   campofecha_localizado :fecha
   flotante_localizado   :valor
 
-  validate :nombre, presence: true
+  validates :nombre, presence: true
 
   def presenta_nombre
     "#{id} - #{nombre}"
