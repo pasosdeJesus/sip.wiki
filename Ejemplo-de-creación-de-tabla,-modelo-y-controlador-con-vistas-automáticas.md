@@ -74,6 +74,26 @@ es:
 
 # 6. Editar el modelo generado
 
+Indique por ejemplo que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación un guión y el nombre.
+
+```rb
+# encoding: UTF-8
+
+class Actividad < ActiveRecord::Base
+  include Sip::Modelo
+  include Sip::Localizacion
+
+  campofecha_localizado :fecha
+  flotante_localizado   :valor
+
+  validate :nombre, presence: true
+
+  def presenta_nombre
+    "#{id} - #{nombre}"
+  end
+end
+```
+
 # 7. Editar el controlador generado
 
 # 8. Lanzar la aplicación
