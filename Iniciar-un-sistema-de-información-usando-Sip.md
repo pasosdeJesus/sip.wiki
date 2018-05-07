@@ -51,21 +51,21 @@ $ bin/rails db:create
 ```sh
 $ cat >> Gemfile <<EOF
 gem 'sip', github: 'pasosdeJesus/sip'
-gem 'paperclip'
-gem 'simple_form'
-gem 'cancancan'
-gem 'devise'
-gem 'devise-i18n'
-gem 'rails-i18n'
-gem 'will_paginate'
-gem 'twitter-bootstrap-rails'
-gem 'font-awesome-rails'
-gem 'jquery-ui-rails'
-gem 'bootstrap-datepicker-rails'
-gem 'twitter_cldr'
-gem 'chosen-rails'
-gem 'jquery-rails'
-gem 'jquery-ui-rails'
+gem 'paperclip'                  # Anexos
+gem 'simple_form'                # Formularios
+gem 'cancancan'                  # Autorizaciones
+gem 'devise'                     # Autenticación
+gem 'devise-i18n'                # Localización e Internacionalización
+gem 'rails-i18n'                 # Localización e Internacionalización
+gem 'will_paginate'              # Pagina listados
+gem 'twitter-bootstrap-rails'    # Entorno CSS Bootstrap
+gem 'font-awesome-rails'         # Iconos de FontAwesome
+gem 'jquery-ui-rails'            # Usamos jquery
+gem 'bootstrap-datepicker-rails' # Control para elegir fechas
+gem 'twitter_cldr'               # Localiación e internacionalización
+gem 'chosen-rails'               # Campos de selección más funcionales
+gem 'jquery-rails'               # Usamos jquery
+gem 'jquery-ui-rails'            # Usamos jquery
 EOF
 $ bundle install
 ```
