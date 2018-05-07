@@ -173,12 +173,11 @@ class ApplicationController < Sip::ApplicationController
   protect_from_forgery with: :exception
 end
 ```
-- Remplaza `app/assets/javascript/application.js` por
+- Edita `app/assets/javascript/application.js` y antes de `//= require_tree .` agrega:
 ```js
 //= require sip/application
-//= require_tree .
 ```
-- Remplaza `app/assets/stylesheet/application.css` por
+- Edita `app/assets/stylesheet/application.css` para que incluya:
 ```css
 /*
  *= require_tree .
