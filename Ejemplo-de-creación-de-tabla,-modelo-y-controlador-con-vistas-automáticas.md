@@ -2,7 +2,7 @@ Supongamos que en una aplicación que usa sip necesita que los usuarios administ
 
 Si aún no tiene una aplicación que use sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
 
-En la aplicación queremos que los nombres de las actividades se comparen en español, que el valor sea monetario con localización de Colombia (e.g 1.000,4) y que la fecha también esté en el formato de Colombia (e.g 10/Ene/2010).
+Se requiere que la aplicación sea dirigida a usuario en Colombia, por lo que todo debe verse en español, los nombres de las deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también esté en el formato de Colombia (e.g 10/Ene/2010).
 
 # 1. Generación parcial 
 
