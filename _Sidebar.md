@@ -1,6 +1,7 @@
 * Implementación
   * [Requisitos](https://github.com/pasosdeJesus/sip/wiki/Requisitos)
   * [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)
+  * [Ejemplo de creación de tabla, modelo y controlador con vistas automáticas](https://github.com/pasosdeJesus/sip/wiki/Ejemplo-de-creaci%C3%B3n-de-tabla,-modelo-y-controlador-con-vistas-autom%C3%A1ticas)
   * Modelos
     * [Personalización de modelos](https://github.com/pasosdeJesus/sip/wiki/Personalizaci%C3%B3n-de-modelos)
     * [Vistas automáticas con Sip::Modelo y Sip::ModelosController](https://github.com/pasosdeJesus/sip/wiki/Vistas-autom%C3%A1ticas-con-Sip::Modelo-y-Sip::ModelosController)
