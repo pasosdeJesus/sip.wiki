@@ -74,7 +74,7 @@ es:
 
 # 6. Editar el modelo generado
 
-Indique por ejemplo que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación un guión y el nombre.
+En `app/models/actividad.rb` indique que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación un guión y el nombre.
 
 ```rb
 # encoding: UTF-8
@@ -94,6 +94,63 @@ class Actividad < ActiveRecord::Base
 end
 ```
 
-# 7. Editar el controlador generado
+# 7. Edite el controlador generado
 
+En `app/controllers/actividades_controller.rb` complete: 
+1. Los campos por mostrar en las vistas `index` (listado de actividades), `show` (resumen de una actividad) y `form` (formulario) en las funciones `atributos_index`, `atributos_show` y `atributos_form` respectivamente --como en este caso serán iguales (excepto que id no es editable en el formulario)-- basta especificar `atributos_index`
+2. El criterio de ordenamiento para el listado de actividades (por omisión es :id pero para este caso queremos por nombre)
+3. El genero de la palabra actividad (para que el botón "Nuevo" en el listado de actividades sea más bien "Nueva")
+
+Quedará:
+```rb
+# encoding: UTF-8
+
+class ActividadesController < Sip::ModelosController
+  helper ::ApplicationHelper
+
+  before_action :set_actividad,
+    only: [:show, :edit, :update, :destroy]
+  load_and_authorize_resource  class: ::Actividad
+
+  def clase
+    "::Actividad"
+  end
+
+  def atributos_index
+    [
+      "id",
+      "nombre",
+      "fecha_localizada",
+      "valor_localizado"
+    ]
+  end
+
+  def index_reordenar(registros)
+    return registros.reorder(:fecha)
+  end
+
+  def new_modelo_path(o)
+    return new_actividad_path()
+  end
+
+  def genclase
+    return 'F'
+  end
+
+  private
+
+  def set_actividad
+    @registro = @actividad = ::Actividad.find(
+      ::Actividad.connection.quote_string(params[:id]).to_i
+    )
+  end
+
+  # No confiar parametros a Internet, sólo permitir lista blanca
+  def actividad_params
+    params.require(:actividad).permit(*atributos_form)
+  end
+
+end
+```
+ 
 # 8. Lanzar la aplicación
