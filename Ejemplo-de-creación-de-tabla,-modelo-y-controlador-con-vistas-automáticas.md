@@ -4,7 +4,7 @@ Si aún no tiene una aplicación que use Sip, vea primero [Iniciar un sistema de
 
 Como la aplicación se dirige a usuarios de Colombia todo debe verse en español (incluyendo URLs), los nombres de las actividades deben compararse en español, los valores monetarios con localización de Colombia (e.g 1.000,4) y las fechas también deben estar en el formato de Colombia (e.g 10/Ene/2010).
 
-# 1. Generación parcial 
+# 1. Genere parcialmente migración, modelo y controlador
 
 En una aplicación que ya use sip (ver [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip)), puede generar una migración parcial (para crear la tabla), el modelo y controlador con:
 ```sh
@@ -14,7 +14,7 @@ Note que se requiere la forma singular del modelo (i.e actividad) y la plural (i
 
 Tras generar archivos, complete la aplicación siguiendo las instrucciones que el generador da y que detallamos a continuación.
 
-# 2. Modificar la migración generada
+# 2. Modifique la migración generada
 
 Por ejemplo para que quede:
 ```rb
@@ -31,7 +31,7 @@ class CreateActividad < ActiveRecord::Migration[5.2]
 end
 ```
 
-# 3. Establecer Control de Acceso
+# 3. Establezca el control de acceso
 
 Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLANALISTA tendría que:
 1. Agregar `can :manage, ::Actividad` en los casos de Ability::ROLADMIN y Ability::ROLANALISTA de la función initialize.
@@ -50,14 +50,14 @@ ROLES_CA = [
     ]
 ```
 
-# 4. Inflección plural en español
+# 4. Indique la inflección plural en español
 
 Agregue manualmente la inflección no regular (para el inglés) en `config/initializers/inflections.rb` al estilo:
 ```rb
   inflect.irregular 'actividad', 'actividades'
 ```
 
-# 5. Nombres en español
+# 5. Suministre nombres en español para los campos
 
 Agregue el nombre del modelo y sus campos en español en `config/locales/es.yml`, por ejemplo si no tenía otras cadena en este archivo quedaría:
 ```yml
@@ -72,7 +72,7 @@ es:
         valor: Costo
 ```
 
-# 6. Editar el modelo generado
+# 6. Edite el modelo generado
 
 En `app/models/actividad.rb` indique que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación un guión y el nombre.
 
@@ -153,11 +153,20 @@ class ActividadesController < Sip::ModelosController
 end
 ```
 
-# 8. Agregue ruta para las vistas automáticas
+# 8. Agregue una ruta para las vistas automáticas
 
 Editando `config/routes.rb` y agregue `resources :actividades, path_names: { new: 'nueva', edit: 'edita' }` (antes de la declaración de la ruta raiz `root`).
  
-# 8. Lanzar la aplicación
+# 9. Agregue una entrada en el menú de la aplicación
+
+Editando `app/views/layout/application.html.erb`:
+```erb
+    <% if can? :read, ::Actividad %>
+      <%= menu_item "Actividades", main_app.actividades_path %>
+    <% end %>
+```
+
+# 9. Lance la aplicación
 
 Ejecute 
 ```sh
