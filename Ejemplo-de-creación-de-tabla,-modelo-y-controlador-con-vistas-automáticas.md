@@ -66,8 +66,8 @@ es:
   activerecord:
     attributes:
       "actividad":
-        actividad: Actividad
-        actividades: Actividades
+        Actividad: Actividad
+        Actividades: Actividades
         nombre: Nombre de la actividad
         fecha_localizada: Fecha de la actividad
         valor_localizado: Costo
