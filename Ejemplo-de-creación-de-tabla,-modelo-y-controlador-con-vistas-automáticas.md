@@ -34,9 +34,9 @@ end
 
 # 3. Establezca el control de acceso
 
-Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLANALISTA tendría que:
-1. Agregar `can :manage, ::Actividad` en los casos de Ability::ROLADMIN y Ability::ROLANALISTA de la función initialize.
-2. Modificar ROLES_CA para agregar la descripción de este acceso para los roles indicados (si no ha cambiado los ROLES por omisión de SIP, serán 1 para ROLADMIN y 5 para ROLANALISTA), por ejemplo:
+Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLOPERADOR tendría que:
+1. Agregar `can :manage, ::Actividad` en los casos de Ability::ROLADMIN y Ability::ROLOPERADOR de la función initialize.
+2. Modificar ROLES_CA para agregar la descripción de este acceso para los roles indicados (si no ha cambiado los ROLES por omisión de SIP, serán 1 para ROLADMIN y 5 para ROLOPERADOR), por ejemplo:
 ```rb
 ROLES_CA = [
       "Administrar actividades. " +
