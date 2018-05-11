@@ -50,22 +50,53 @@ $ bin/rails db:create
 - Incluye ```sip``` y otras gemas necesarias:
 ```sh
 $ cat >> Gemfile <<EOF
+# Motor SIP
 gem 'sip', github: 'pasosdeJesus/sip'
-gem 'paperclip'                  # Anexos
-gem 'simple_form'                # Formularios
-gem 'cancancan'                  # Control de acceso
-gem 'devise'                     # Autenticación
-gem 'devise-i18n'                # Localización e Internacionalización
-gem 'rails-i18n'                 # Localización e Internacionalización
-gem 'will_paginate'              # Pagina listados
-gem 'twitter-bootstrap-rails'    # Entorno CSS Bootstrap
-gem 'font-awesome-rails'         # Iconos de FontAwesome
-gem 'jquery-ui-rails'            # Usamos jquery
-gem 'bootstrap-datepicker-rails' # Control para elegir fechas
-gem 'twitter_cldr'               # Localiación e internacionalización
-gem 'chosen-rails'               # Campos de selección más funcionales
-gem 'jquery-rails'               # Usamos jquery
-gem 'jquery-ui-rails'            # Usamos jquery
+
+# Anexos
+gem 'paperclip'                  
+
+# Formularios
+gem 'simple_form'  
+              
+# Control de acceso
+gem 'cancancan'                  
+
+# Autenticación
+gem 'devise'   
+
+# Localización e Internacionalización                  
+gem 'devise-i18n'                
+
+# Localización e Internacionalización
+gem 'rails-i18n'                 
+
+# Pagina listados
+gem 'will_paginate'              
+
+# Entorno CSS Bootstrap
+gem 'twitter-bootstrap-rails'    
+
+# Iconos de FontAwesome
+gem 'font-awesome-rails'
+         
+# Usamos jquery
+gem 'jquery-ui-rails'            
+
+# Control para elegir fechas
+gem 'bootstrap-datepicker-rails' 
+
+# Localiación e internacionalización
+gem 'twitter_cldr'               
+
+# Campos de selección más funcionales
+gem 'chosen-rails'               
+
+# Usamos jquery
+gem 'jquery-rails'               
+
+# Usamos jquery
+gem 'jquery-ui-rails'            
 EOF
 $ bundle install
 ```
