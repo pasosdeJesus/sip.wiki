@@ -231,18 +231,20 @@ end
   <%= menu_group :pull => :right do %>
     <%= menu_item "Documentacion", "https://github.com/pasosdeJesus/sip/wiki" %>
     <% if current_usuario %>
-      <%= menu_item "Clave", main_app.editar_registro_usuario_path %>
-      <% if can? :manage, Sip::Respaldo7z %>
-        <%= menu_item "Copia de respaldo cifrada", sip.respaldo7z_path %>
+      <%= drop_down "Administrar" do %>
+        <%= menu_item "Clave", main_app.editar_registro_usuario_path %>
+        <% if can? :manage, Sip::Respaldo7z %>
+          <%= menu_item "Copia de respaldo cifrada", sip.respaldo7z_path %>
+        <% end %>
+        <% if can? :manage, ::Usuario %>
+          <%= menu_item "Usuarios", main_app.usuarios_path %>
+        <% end %>
+        <% if can? :manage, :tablasbasicas %>
+          <%= menu_item "Tablas Básicas", sip.tablasbasicas_path %>
+        <% end %>
+        <%= menu_item "Ayuda CA", sip.ayuda_controldeacceso_path %>
+        <%= menu_item "Salir #{current_usuario.nusuario}", main_app.sign_out_path %>
       <% end %>
-      <% if can? :manage, ::Usuario %>
-        <%= menu_item "Usuarios", main_app.usuarios_path %>
-      <% end %>
-      <% if can? :manage, :tablasbasicas %>
-        <%= menu_item "Tablas Básicas", sip.tablasbasicas_path %>
-      <% end %>
-      <%= menu_item "Ayuda CA", sip.ayuda_controldeacceso_path %>
-      <%= menu_item "Salir #{current_usuario.nusuario}", main_app.sign_out_path %>
     <% else %>
       <%= menu_item "Acerca de", sip.acercade_path %>
       <%= menu_item "Iniciar Sesión", main_app.new_usuario_session_path %> 
