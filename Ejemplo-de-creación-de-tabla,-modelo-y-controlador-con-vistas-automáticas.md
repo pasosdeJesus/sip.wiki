@@ -1,4 +1,5 @@
-Supongamos que en una aplicación que usa sip y que usa los 2 roles por omisión (administradores y operadores) necesita que los ambos roles administren actividades, es decir que puedan ver, crear, editar y eliminar actividades.  Una actividad constará de un nombre, un valor y una fecha.  
+Supongamos que se requiere una aplicación para manejar actividades.  
+Usará sip con sus 2 roles por omisión (administradores y operadores), y ambos roles podrán administrar las actividades, es decir puedan ver, crear, editar y eliminar actividades.  Una actividad constará de un nombre, un valor y una fecha.  
 
 Si aún no tiene una aplicación que use Sip, vea primero [Iniciar un sistema de información usando Sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip).
 
