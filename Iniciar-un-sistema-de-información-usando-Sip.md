@@ -193,7 +193,7 @@ Sip.setup do |config|
       config.titulo = "Aplicación mínima que usa SIP"
 end
 ```
-- Remplaza `app/controller/application_controller` por
+- Remplaza `app/controller/application_controller.rb` por
 ```rb
 # encoding: UTF-8
 
