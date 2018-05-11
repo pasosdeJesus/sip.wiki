@@ -75,7 +75,7 @@ es:
 
 # 6. Edite el modelo generado
 
-En `app/models/actividad.rb` indique que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación un guión y el nombre.
+En `app/models/actividad.rb` indique que la fecha y el valor serán localizados, que el nombre es requerido y que cuando se presente una actividad (por ejemplo en listados) debe presentarse su identificación, un guión y el nombre.
 
 ```rb
 # encoding: UTF-8
