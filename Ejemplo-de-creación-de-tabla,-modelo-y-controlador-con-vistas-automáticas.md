@@ -32,6 +32,11 @@ class CreateActividad < ActiveRecord::Migration[5.2]
 end
 ```
 
+Y ejecutela con 
+```sh
+$ rails db:migrate
+```
+
 # 3. Establezca el control de acceso
 
 Modifique `app/models/ability.rb` agregando el control de acceso y su descripción.  Suponiendo que le quisiera dar acceso para administrar las actividades a los roles ROLADMIN y ROLOPERADOR tendría que:
