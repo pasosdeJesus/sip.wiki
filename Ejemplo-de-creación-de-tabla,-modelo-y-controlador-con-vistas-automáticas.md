@@ -42,7 +42,7 @@ ROLES_CA = [
       "Administrar actividades. " +
       "Crear copias de respaldo cifradas. " +
       "Administrar usuarios. " +
-      "Administrar tablas básicas. " #1,
+      "Administrar tablas básicas. ", #1
       "", #2
       "", #3
       "", #4
