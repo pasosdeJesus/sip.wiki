@@ -156,7 +156,10 @@ end
 
 # 8. Agregue una ruta para las vistas automáticas
 
-Editando `config/routes.rb` y agregue `resources :actividades, path_names: { new: 'nueva', edit: 'edita' }` (antes de la declaración de la ruta raiz `root`).
+Editando `config/routes.rb`  agregue antes de la declaración de la ruta raiz `root`:
+```rb
+resources :actividades, path_names: { new: 'nueva', edit: 'edita' }
+``` 
  
 # 9. Agregue una entrada en el menú de la aplicación
 
