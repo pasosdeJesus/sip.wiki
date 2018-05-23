@@ -207,13 +207,13 @@ scope :filtro_tipomoneda_id, lambda { |t|
 
 Para campos de fecha, enteros y flotantes es fácil que el filtro maneje un rango usando dos `scope`, uno con posfijo `ini` y otro con posfijo `fin`. Por ejemplo para filtrar en un rango de fechas:
 ```ruby
-scope :filtro_fecha_localizadaini, lambda { |f|
-  where('fecha >= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
+scope :filtro_fechaini, lambda { |f|
+  where('fecha >= ?', f)
 }
 
 
-scope :filtro_fecha_localizadafin, lambda { |f|
-  where('fecha <= ?', Sip::FormatoFechaHelper.fecha_local_estandar(f))
+scope :filtro_fechafin, lambda { |f|
+  where('fecha <= ?', f)
 }
 ```
 
@@ -224,6 +224,8 @@ scope :filtro_observaciones, lambda {|o|
 } 
 ```
 Que permite encontrar parte de la cadena, sin tener en cuenta capitalización, ni acentos.
+
+Note que en el caso de fecha, a menos que cambie el control para el filtro, por omisión el control que Sip pone es un campo HTML estándar para fechas.  Este control depende del navegador y siempre retorna la fecha en formato aaaa-mm-dd, por eso el filtro no emplea fecha_localizada (sino fecha) aún cuando la columna especificada en el controlador sea esa.
 
 #### 4.1.2.1 Control para un campo del filtro
 
