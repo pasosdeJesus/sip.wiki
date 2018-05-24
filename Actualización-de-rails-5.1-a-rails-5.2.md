@@ -2,9 +2,10 @@ En general ha sido un proceso sencillo y se nota aumento en la velocidad de arra
 
 Lo que se ha hecho es:
 
-1. En el `Gemfile` cambiar
+1. En el `Gemfile` cambiar la versión de rails por 5.2.1 (cuando salga), pero antes mejor usar una solución sobre 5.2.0 descrita en https://github.com/rails/rails/commit/4887f97bd8a8859294ad02ccea20d83a94ec0812 que resuelve el error `plugin_rails_options.rb uninitialized constant Minitest::Rails::TestUnit` como se describe en https://github.com/blowmage/minitest-rails/issues/209:
+
 ```
-gem "rails", '~> 5.2.0'
+gem "rails", '~> 5.2.0', git: 'https://github.com/rails/rails.git', ref: '4887f97bd8a8859294ad02ccea20d83a94ec0812'
 ```
 y agregar
 ```
@@ -22,5 +23,4 @@ require 'bootsnap/setup'
 Rails.application.config.active_record.belongs_to_required_by_default = false
 ```
 
-4. No debe necesitarse más con la versión 5.2.1, sin embargo con la versión 5.2.0 fallan las pruebas en algunas aplicaciones y motores con el error `plugin_rails_options.rb uninitialized constant Minitest::Rails::TestUnit`, que se discute en https://github.com/blowmage/minitest-rails/issues/209 y se resuelve en  https://github.com/rails/rails/commit/4887f97bd8a8859294ad02ccea20d83a94ec0812 .  
 
