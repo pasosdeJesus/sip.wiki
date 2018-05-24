@@ -18,6 +18,7 @@
   * [Pruebas del sistema con sideex](https://github.com/pasosdeJesus/sip/wiki/Pruebas-del-sistema-con-sideex)
 * Mantenimiento y actualización
   * [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
-  * [Actualizando a rails 5](https://github.com/pasosdeJesus/sip/wiki/Actualizando-a-rails-5)
+  * [Actualizando a Rails 5](https://github.com/pasosdeJesus/sip/wiki/Actualizando-a-rails-5)
+  * [Actualización de Rails 5.1 a Rails 5.2](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-de-rails-5.1-a-rails-5.2)
 * Convenciones
   * [Convenciones respecto al código fuente](https://github.com/pasosdeJesus/sip/wiki/Convenciones-respecto-al-c%C3%B3digo-fuente)
