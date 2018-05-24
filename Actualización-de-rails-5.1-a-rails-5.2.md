@@ -24,3 +24,7 @@ Rails.application.config.active_record.belongs_to_required_by_default = false
 ```
 
 
+4. En sitios de producción cifrar secretos con:
+```sh
+EDITOR=vim rails credentials:edit
+```
