@@ -12,13 +12,14 @@ $ cat > .bundle/config <<EOF
 > EOF
 $ bundle install
 ```
-- Crea el usuario de PostgreSQL que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aquilaclave' sería:
+- Crea el usuario de PostgreSQL y la base de datos de desarrollo que emplearás. Por ejemplo en adJ para crear el usuario 'isa5417' con clave 'aquilaclave' y la base de datos 'minsip_development' sería:
 ```sh
 $ doas su - _postgresql
 $ createuser -h /var/www/var/run/postgresql/ isa5417 -s -Upostgres
 $ psql -h /var/www/var/run/postgresql/ -Upostgres  
 postgres=# ALTER USER isa5417 WITH PASSWORD 'aquilaclave';  
 postgres=# \q
+$ createdb -h/var/www/var/run/postgresql/ -Upostgres -Oisa5417 minsip_development
 $ exit
 ```
 -  Configura el usuario, su clave, así como los nombres que usarás para las bases de datos de pruebas, desarrollo y producción (no es necesario crearlas antes)  en ```config/database.yml```.  Recuerda que en adJ debes incluir para la conexión por omisión `host: /var/www/var/run/postgresql`.  Un ejemplo de este archivo completo es:
@@ -42,10 +43,6 @@ test:
 production:
   <<: *default
   database: minsip_production
-```
-- Crea la base de datos de desarrollo:
-```sh
-$ bin/rails db:create
 ```
 - Incluye ```sip``` y otras gemas necesarias:
 ```sh
