@@ -275,8 +275,9 @@ Un ejemplo puede verse en `cor1440_cinep`, donde los anexos de un efecto se pres
 Un ejemplo está en las fuentes de `sip`en el modelo `usuario` que tiene un campo entero `rol`, cuya representación en cadena no está en tabla alguna sino en la aplicación (se trata de un vector `Ability::ROLES`):
 
 ```ruby
-def presenta(atr)                                                                                                                        
-  if (atr == 'rol')                                                                                                                      
+def presenta(atr)
+  case atr.to_s
+  when 'rol'
     a = Ability::ROLES.select { |v| v[1] = rol }                                                                                         
     a.first[0]                                                                                                                           
   else                                                                                                                                   
