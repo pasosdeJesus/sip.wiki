@@ -181,4 +181,4 @@ Ejecute
 ```sh
 $ bin/rails s
 ```
-y navegue a http://localhost:3000/
+navegue a http://localhost:3000/  ingrese al menú Actividades que presentará el listado paginado, con un botón "Nueva" para crear nuevas actividades y por cada actividad botones para editarla o eliminarla.
