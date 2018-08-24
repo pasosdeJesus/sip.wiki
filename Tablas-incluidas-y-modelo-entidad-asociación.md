@@ -12,8 +12,9 @@ make erd
 ```
 
 Podríamos dividir las tablas en grandes bloques así (tener en cuenta que todas tienen el prefijo ```sip__``` que a continuación se omite):
-- Ubicación geográfica: pais, departamento, municipio, clase, tclase (tipo de clase), ubicacion, tsitio (tipo de sitio). Auxiliar: mundep
+- Ubicación geográfica: pais, departamento, municipio, clase, tclase (tipo de clase), ubicacion, tsitio (tipo de sitio). Vista auxiliar: mundep
 - Personas y relaciones entre personas: sip_persona, trelacion (tipo de relación entre personas), persona_trelacion
+- Grupos de personas, actores sociales y relación de una persona con un actor social: grupoper, actorsocial, sectoractor, actorsocial_sectoractor, perfilactorsocial.
 - Control de Acceso: usuario, grupo, grupo_usuario
 - Anexos: anexo
 - Miscelanea: etiqueta, fuenteprensa y oficina
