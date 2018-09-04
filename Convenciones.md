@@ -1,0 +1,1 @@
+He instalado Sivel2, pero primero configure e instale el Motor Sip, con éste se hizo más fácil la configuración de Sivel2. 
