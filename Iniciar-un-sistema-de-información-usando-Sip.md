@@ -155,12 +155,16 @@ class Ability  < Sip::Ability
     if usuario && usuario.rol then
       case usuario.rol 
       when Ability::ROLANALI
+        can :read, Sip::Actorsocial
+        can :read, Sip::Persona
         can :read, Sip::Ubicacion
         can :new, Sip::Ubicacion
         can [:update, :create, :destroy], Sip::Ubicacion
       when Ability::ROLADMIN
-        can :manage, Sip::Ubicacion
+        can :manage, Sip::Actorsocial
+        can :manage, Sip::Persona
         can :manage, Sip::Respaldo7z
+        can :manage, Sip::Ubicacion
         can :manage, ::Usuario
         can :manage, :tablasbasicas
         self.tablasbasicas.each do |t|
