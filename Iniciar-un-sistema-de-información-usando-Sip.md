@@ -92,8 +92,6 @@ gem 'chosen-rails'
 # Usamos jquery
 gem 'jquery-rails'               
 
-# Usamos jquery
-gem 'jquery-ui-rails'            
 EOF
 $ bundle install
 ```
