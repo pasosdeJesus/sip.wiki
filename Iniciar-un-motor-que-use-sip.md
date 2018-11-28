@@ -53,11 +53,15 @@ class Ability  < Heb412Gen::Ability
   end
 end
 ```
-Inicialice base de datos de ejemplo:
+Suponiendo que ya tiene un usuario 
+miusuariopg que puede crear bases en PostgreSQL, cree  e inicialice base de datos de ejemplo (digamos que haya configurado sipd_des en config/database.yml):
 
+```sh
+createdb -U miusuario -h /var/www/var/run/postgresql sipd_des
 cd test/dummy
 bin/rails db:setup
+```
 
 
-! Referencias
+# Referencias
 {1} https://guides.rubyonrails.org/engines.html
