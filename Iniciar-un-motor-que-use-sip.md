@@ -20,6 +20,43 @@ host: /var/www/var/run/postgresql
 
 Poner username, password y cambiar nombres de bases en devolpment: test: y production:
 
+Cree el archivo app/models/mimotor/ability.rb donde se configurará control de acceso, inicialmente con:
+```ruby
+# encoding: UTF-8
+module Mimotor
+  class Ability  < Sip::Ability
+
+    BASICAS_PROPIAS = []
+
+    def tablasbasicas
+      Sip::Ability::BASICAS_PROPIAS +
+        Mimotor::Ability::BASICAS_PROPIAS
+    end
+  end
+end
+```
+
+Y uselo desde el nuevo archivo de prueba `test/dummy/app/models/ability.rb`:
+
+```ruby
+# encoding: UTF-8
+class Ability  < Heb412Gen::Ability
+
+  # Autorizacion con CanCanCan
+  def initialize(usuario = nil)
+    # Sin autenticación puede consultarse información geográfica 
+
+    can :read, [Sip::Pais, Sip::Departamento, Sip::Municipio, Sip::Clase]
+    if !usuario || usuario.fechadeshabilitacion
+      return
+    end
+  end
+end
+```
+Inicialice base de datos de ejemplo:
+
+cd test/dummy
+bin/rails db:setup
 
 
 ! Referencias
