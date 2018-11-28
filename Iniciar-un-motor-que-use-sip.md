@@ -13,13 +13,6 @@ Edite el archivo `Gemfile` y agregue:
 gem 'sip', git: "https://github.com/pasosdeJesus/sip.git"
 ```
 
-Edite el archivo `test/dummy/config/database.yml  y ponga datos de la base de datos que usara para desarrollar y probar, por ejemplo en default agregar:
-```yaml
-host: /var/www/var/run/postgresql
-```
-
-Establezca username, password y cambiar nombres de bases en devolpment: test: y production:
-
 Cree el archivo app/models/mimotor/ability.rb donde se configurará control de acceso, inicialmente con:
 ```ruby
 # encoding: UTF-8
@@ -36,7 +29,11 @@ module Mimotor
 end
 ```
 
-Y uselo desde el nuevo archivo de prueba `test/dummy/app/models/ability.rb`:
+Antes de comenzar a crear tablas básicas y otras tablas, es conveniente que vea corriendo la aplicación de prueba disponible en test/dummy para eso siga las instrucciones de https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip
+
+En esas instrucciones tener en cuenta:
+
+Usar el nuevo ability.rb desde `test/dummy/app/models/ability.rb`:
 
 ```ruby
 # encoding: UTF-8
@@ -53,19 +50,40 @@ class Ability  < Heb412Gen::Ability
   end
 end
 ```
-Suponiendo que ya tiene un usuario `miusuariopg` que puede crear bases en PostgreSQL y que lo haya configurado en test/dummy/config/database.yml, cree  e inicialice base de datos de ejemplo (digamos que haya configurado sipd_des en config/database.yml):
+
+Tras crear la base de datos es conveniente que la inicialice con la estructura y datos semillas de sip.
+Descargue la estructura de las fuentes de sip directorio test/dummy/db/structure.rb usela así (remplace miusuariopg por el usuario en postgresql que configuró en database.yml y sipd_des por la base de datos de desarrollo):
 
 ```sh
-$ createdb -U miusuariopg -h /var/www/var/run/postgresql sipd_des
 $ cd test/dummy
 $ bin/rails dbconsole
 sipd_des=# \i ~/tmp/sip/test/dummy/db/structure.sql
-sipd_des=# create collation es_co_utf_8 (locale = 'es_CO.UTF-8');
+sipd_des=# create collation es_co_utf_8 (locale = 'es_CO.UTF-8'); --en caso de que tenga problemas con es_co_utf-8 pero remplazando es_CO.UTF-8 con el nombre del locale en su sistema
 sipd_des=# \q
-$ bin/rails db:setup
 ```
 
-Prepare como semillas iniciles para su base de datos las que provienen de sip 
+Prepare como semillas iniciales para su base de datos las que provienen de sip editando:
+`test/dummy/db/seeds.rb`:
+```ruby
+# encoding: UTF-8
+conexion = ActiveRecord::Base.connection();
+
+# De motores
+Sip::carga_semillas_sql(conexion, 'sip', :datos)
+motor = ['sipd', '../..']
+motor.each do |m|
+    Sip::carga_semillas_sql(conexion, m, :cambios)
+    Sip::carga_semillas_sql(conexion, m, :datos)
+end
+
+# Usuario para primer ingreso sip, sip
+conexion.execute("INSERT INTO usuario 
+  (nusuario, email, encrypted_password, password, 
+  fechacreacion, created_at, updated_at, rol) 
+  VALUES ('sip', 'heb412@localhost', 
+  '$2a$10$uPICXBx8K/csSb5q3uNsPOwuU1h.9O5Kj9dyQbaCy8gF.5rrPJgG.',
+  '', '2014-08-14', '2014-08-14', '2014-08-14', 1);")
+```
 
 # Referencias
 {1} https://guides.rubyonrails.org/engines.html
