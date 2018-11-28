@@ -92,6 +92,8 @@ gem 'chosen-rails'
 # Usamos jquery
 gem 'jquery-rails'               
 
+# Seguir enlaces más rápido. Ver: https://github.com/rails/turbolinks
+gem "turbolinks"
 EOF
 $ bundle install
 ```
