@@ -18,7 +18,7 @@ Edite el archivo `test/dummy/config/database.yml  y ponga datos de la base de da
 host: /var/www/var/run/postgresql
 ```
 
-Poner username, password y cambiar nombres de bases en devolpment: test: y production:
+Establezca username, password y cambiar nombres de bases en devolpment: test: y production:
 
 Cree el archivo app/models/mimotor/ability.rb donde se configurará control de acceso, inicialmente con:
 ```ruby
@@ -53,15 +53,19 @@ class Ability  < Heb412Gen::Ability
   end
 end
 ```
-Suponiendo que ya tiene un usuario 
-miusuariopg que puede crear bases en PostgreSQL, cree  e inicialice base de datos de ejemplo (digamos que haya configurado sipd_des en config/database.yml):
+Suponiendo que ya tiene un usuario `miusuariopg` que puede crear bases en PostgreSQL y que lo haya configurado en test/dummy/config/database.yml, cree  e inicialice base de datos de ejemplo (digamos que haya configurado sipd_des en config/database.yml):
 
 ```sh
-createdb -U miusuario -h /var/www/var/run/postgresql sipd_des
-cd test/dummy
-bin/rails db:setup
+$ createdb -U miusuariopg -h /var/www/var/run/postgresql sipd_des
+$ cd test/dummy
+$ bin/rails dbconsole
+sipd_des=# \i ~/tmp/sip/test/dummy/db/structure.sql
+sipd_des=# create collation es_co_utf_8 (locale = 'es_CO.UTF-8');
+sipd_des=# \q
+$ bin/rails db:setup
 ```
 
+Prepare como semillas iniciles para su base de datos las que provienen de sip 
 
 # Referencias
 {1} https://guides.rubyonrails.org/engines.html
