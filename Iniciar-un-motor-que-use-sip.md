@@ -1,3 +1,5 @@
+# Iniciar el motor
+
 Como se explica en {1}
 ```sh
 rails plugin new mimotor --mountable --database=postgresql --skip-keeps
@@ -8,10 +10,7 @@ Pase al directorio mimotor y edite el archivo `mimotor.gemspec` para modificar  
 s.add_dependency "sip"
 ```
 
-Edite el archivo `Gemfile` y agregue:
-```ruby
-gem 'sip', git: "https://github.com/pasosdeJesus/sip.git"
-```
+Edite el archivo `Gemfile` y agregue las mismas gemas que requiere una aplicación que use sip (ver https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip )
 
 Cree el archivo app/models/mimotor/ability.rb donde se configurará control de acceso, inicialmente con:
 ```ruby
