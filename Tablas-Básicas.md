@@ -11,6 +11,8 @@ A nivel de tabla en la base de datos tiene por lo menos:
 - ```id``` (por omisión un entero autoincremental, pero puede ser otro tipo)
 - ```nombre``` (por omisión máximo de 500 caracteres, obligatorio, se recomienda unicidad y mayúsculas),
 - ```observaciones``` (por omisión máximo de 5000 caracteres)
+- ```fechacreacion``` (indispensable)
+- ```fechadeshabilitacion``` que por convención es nil (NULL en SQL) para indicar que el registro puede usarse. Si tiene una fecha significa que el registro no puede asociarse a nuevos datos (no debe aparecer en listados de selección cuando se relaciona con información nueva), pero la información histórica que ya lo tuviera asociado no debe cambiarse.
 
 El modelo en Rails debe incluir el módulo ```Sip::Basica``` que tendrá en cuenta esto y otros detalles.  Si una tabla básica no requiere unicidad de nombres debe definirse la constante ```Nombresunicos=false```  Ver por ejemplo tablas básicas, departamentos, municipios y clases.
 
