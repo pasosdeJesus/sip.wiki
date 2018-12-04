@@ -20,14 +20,14 @@ y que el seguimiento al desarrollo se realiza en un tablero Trello (https://trel
 
 ## 1. Tablero Trello
 
-El tablero Trello suele tener columnas para:
+El tablero Trello suele tener 5 columnas:
 
 - Historias de Usuarios. Así como detalles del proceso de desarrollo o contractuales
 
-- Posibilidades de tareas por implementar. Donde se hace división de las 
-  historias de usuario en tareas estimbales y se estima esfuerzo en horas.
+- Posibilidades. Donde se hace división de las 
+  historias de usuario en tareas estimables y se estima esfuerzo en horas.
 
-- Haciendo. A donde se mueven tarjetas desde posibilidades de acuerdo
+- Haciendo. A donde se mueven tarjetas desde "Posibilidades" de acuerdo
   a prioridades acordadas con el cliente o requeridas por el diseño
 
 - Hecho. Donde quedan tareas completas y fallas resueltas
@@ -35,9 +35,7 @@ El tablero Trello suele tener columnas para:
 - Comprometidas. Donde quedan actividades de mantenimiento, soporte y logístico/administrativas
 
 Solemos estimar que las pruebas del sistema requieren 1/4 del tiempo
-de desarrollo y solemos dejar en el tablero en la columna "Comprometidas"
-una tarjeta con título "P-1 Pruebas" donde se hace parte del seguimiento
-de pruebas.
+de desarrollo.
 
 ## 2. Dinámica desarrollo - pruebas del sistema
 
@@ -53,12 +51,13 @@ con periodicidad semanal (o según el tipo de contrato).
 
 Cada vez que el equipo de desarrollo anuncia cambios, el equipo de pruebas:
 
-- Verifica que siga funcionando lo que ya operaba
-- Prueba las novedades buscando hacer fallar la aplicación
-- Reporta en Trello (a más tardar  5 días después del anuncio
+- Ejecuta las pruebas e regresión para verificar que siga funcionando lo que ya operaba, trascribir resultados a una hoja de cálculo donde se reportan las pruebas que fallan y como comentario el mensaje de error producido por sideex. 
+- De las pruebas que fallan identifica si se trata de un problema en la prueba, un cambio en la aplicación que requiere un cambio en la prueba o una falla o cambio en la aplicación que debe reportarse al equipo de desarrollo.
+- Prueba las novedades buscando hacer fallar la aplicación.  Esto implica entender bien los cambios implementados (o pedir retroalimentacion al equipo de desarrollo hasta entender y poder realizar las pruebas).
+- Reporta en Trello las fallas que encuentre (a más tardar  5 días después del anuncio
   del equipo de desarrollo, si los anuncios de desarrollo son semanales
   o si el tipo de contrato lo requiere hasta un día despueś).
-- Actualiza pruebas del sistema en directorio ```test/sideex``` --el
+- Amplia y actualiza pruebas del sistema en directorio ```test/sideex``` --el
   equipo de pruebas tiene a su cargo mantener al día este directorio
   con pruebas para sideex que puedan reproducirse y funcionar
   (con excepciones que se mantienen en Trello)
@@ -71,11 +70,16 @@ a. Clonar o actualizar el repositorio que se va a probar.
    Esto en particular actualizará el directorio `test/sideex` donde deben 
    estar casos de pruebas para las diversas funcionalidades del sistema
    con títulos que sugieran lo que se prueba en una suit de pruebas 
-   (`pruebas-suit.selenium`) que agrupa todos los  casos de prueba.
+   (`pruebas-suit-1.sideex`) que agrupa todos los  casos de prueba.  
+   Cuando tenga unas 50 pruebas, iniciar `pruebas-suit-2.sideex` y así
+   sucesivamente.
+   Las pruebas como un usuarios de roles diferentes al administrador
+   se nombran con el rol que prueba por ejemplo `pruebas-suit-analista-1.sideex`.
 
 b.  Empleando Chrome con sideex instalado, ingresar a la aplicación en
-    el sitio de desarrollo (o de ensayo) con un usuario y contraseña de administrador 
-    (de prueba),  iniciar sideex, cargar la suit de pruebas y ejecutarla completa.
+    el sitio de desarrollo (o de ensayo) con un usuario y contraseña acorde 
+    al rol que se prueba,  iniciar sideex, cargar la suit de pruebas y ejecutarla completa.
+
 
 c. Por cada falla que se encuentre:
 
