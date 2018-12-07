@@ -65,7 +65,7 @@ Su motor puede tener migraciones, para aplicarlas en aplicaciones que usen el mo
 1. Con una tarea (desde la aplicación tendría que ejecutarse algo como bin/rails mimotor:migraciones)
 2. Que se apliquen automáticamente (desde la aplicación cuando se ejecute bin/rails db:migrate)
 
-Para el segundo caso lo que debe hacer es agregar al archivo `lib/mimotor/engine.rb` las líneas:
+Para el segundo caso lo que debe hacer, como se explica en {2}, es agregar al archivo `lib/mimotor/engine.rb` las líneas:
 
 ```ruby
 initializer :append_migrations do |app|
@@ -80,3 +80,5 @@ end
 
 # Referencias
 {1} https://guides.rubyonrails.org/engines.html
+{2} http://pivotallabs.com/leave-your-migrations-in-your-rails-engines/
+{3} http://dhobsd.pasosdejesus.org/motores_rails.html
