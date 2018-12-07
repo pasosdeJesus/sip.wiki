@@ -27,6 +27,7 @@ module Mimotor
   end
 end
 ```
+# Verificar aplicación de prueba
 
 Antes de comenzar a crear tablas básicas y otras tablas, es conveniente que vea corriendo la aplicación de prueba disponible en test/dummy para eso siga las instrucciones de https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-sistema-de-informaci%C3%B3n-usando-Sip
 
@@ -53,10 +54,29 @@ end
 conexion.execute("INSERT INTO usuario 
   (nusuario, email, encrypted_password, password, 
   fechacreacion, created_at, updated_at, rol) 
-  VALUES ('sip', 'heb412@localhost', 
+  VALUES ('sip', 'sip@localhost', 
   '$2a$10$uPICXBx8K/csSb5q3uNsPOwuU1h.9O5Kj9dyQbaCy8gF.5rrPJgG.',
   '', '2014-08-14', '2014-08-14', '2014-08-14', 1);")
 ```
+
+# Migraciones automáticas
+
+Su motor puede tener migraciones, para aplicarlas en aplicaciones que usen el motor tiene al menos estas dos opciones:
+1. Con una tarea (desde la aplicación tendría que ejecutarse algo como bin/rails mimotor:migraciones)
+2. Que se apliquen automáticamente (desde la aplicación cuando se ejecute bin/rails db:migrate)
+
+Para el segundo caso lo que debe hacer es agregar al archivo `lib/mimotor/engine.rb` las líneas:
+
+```ruby
+initializer :append_migrations do |app|
+  unless app.root.to_s ``` root.to_s
+    config.paths["db/migrate"].expanded.each do |expanded_path|
+      app.config.paths["db/migrate"] << expanded_path
+    end
+  end
+end
+```
+
 
 # Referencias
 {1} https://guides.rubyonrails.org/engines.html
