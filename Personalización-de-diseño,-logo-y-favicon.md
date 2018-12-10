@@ -46,3 +46,13 @@ Desde su aplicación lo usa en ```app/views/layouts/application.html.erb``` que 
 ```
 
 
+Los colores pueden personalizarse creando por ejemplo un archivo  ```app/assets/stylesheets/personaliza.css``` con un contenido como el siguiente:
+
+* Personalización del color de la barra de navegación, degrade de blanco a acre, aunque color acre en navegadores que no lo soportan:
+```css
+.navbar {
+        background-image: linear-gradient(rgb(255, 255, 255), rgb(135, 43, 0));
+        color: #872b00;
+}
+```
+* 
