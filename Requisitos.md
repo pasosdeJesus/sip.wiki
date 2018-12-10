@@ -1,4 +1,4 @@
-* Ruby version >= 2.5.1
+* Ruby version >= 2.5.2
 * Ruby on Rails 5.2.x 
 * PostgreSQL >= 10.5 con extensión ```unaccent``` disponible
 * ```node.js``` y ```coffescript``` instalado globalmente (i.e  ```npm install -g coffee-script```)
