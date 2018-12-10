@@ -1,8 +1,8 @@
 Un diseño (layout) por omisión para todas las páginas se ubica en ```app/views/layouts/sip/application.html.erb```, incluye soporte para:
 * Encabezado fijo, pie de página y espacio para el contenido
 * Una imagen de portada que debe ubicar en ```public/images/logo.jpg```
-* favicons de diversos tamaños. Desde http://faviconit.com/ podrá generar los necesarios a partir de una imagen al menos de 300x300.  Ubiquelos en el directorio ```public/images``` con los nombres dados por esa página.
-* Un titulo que se puede especificar como contenido con nombre ```titulo``` y aparecerá como título de la página y al lado izquierdo de la barra de navegación
+* favicons de diversos tamaños. Podrá generalos desde http://faviconit.com/ a partir de una imagen al menos de 310x310.  Ubiquelos en el directorio ```app/assets/images``` con los nombres dados por esa página.
+* Un titulo que se recomienda especificar en config/initializers/sip.rb y aparecerá como título de la página y al lado izquierdo de la barra de navegación
 * Diseño adaptable (responsive) basado en bootstrap, que reubica menus como desplegables en dispositivos móbiles y escala imagen de portada
 * Un menú que se puede especificar en el contenido con nombre ```menu```
 * Una guía-rastro (breadcrumb) especificable en el contenido con nombre ```breadcrumb```
@@ -44,3 +44,5 @@ Desde su aplicación lo usa en ```app/views/layouts/application.html.erb``` que 
 
 <%= render template: "layouts/sip/application" %>
 ```
+
+
