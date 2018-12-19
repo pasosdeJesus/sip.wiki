@@ -48,7 +48,7 @@ production:
 ```sh
 $ cat >> Gemfile <<EOF
 # Motor SIP
-gem 'sip', github: 'pasosdeJesus/sip'
+gem 'sip', git: "https://github.com/pasosdeJesus/sip.git"
 
 # Anexos
 gem 'paperclip'                  
