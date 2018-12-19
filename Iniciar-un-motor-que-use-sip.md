@@ -79,6 +79,6 @@ end
 
 
 # Referencias
-{1} https://guides.rubyonrails.org/engines.html
-{2} http://pivotallabs.com/leave-your-migrations-in-your-rails-engines/
-{3} http://dhobsd.pasosdejesus.org/motores_rails.html
+* {1} https://guides.rubyonrails.org/engines.html
+* {2} http://pivotallabs.com/leave-your-migrations-in-your-rails-engines/
+* {3} http://dhobsd.pasosdejesus.org/motores_rails.html
