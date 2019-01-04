@@ -39,4 +39,4 @@ Los diversos favicon también deben quedar en app/assets/images pero favicon.ico
 cp app/assets/images/favicon.ico public/
 ```
 
-6. Hemos notado que es más exigente en el uso de `has_many_and_belongs_to` para tablas combinadas entre dos tablas (sin campos adicionales fuera de las dos llaves foraenas).   Si se usan dos relaciones `has_many` y otra `has_many`  con `through:` en estos casos, produce error al intentar crear nuevos registros.   Esto puede evitarse quitando de `config/application.rb` la línea   `config.load_defaults 5.2`.   Pero es mejor transformar las relaciones con tablas combinadas simple a `has_many_and_belongs_to`.
+6. Hemos notado que es más exigente en el uso de `has_and_belongs_to_many` para tablas combinadas entre dos tablas (sin campos adicionales fuera de las dos llaves foranaes).   Si se usan dos relaciones `has_many` y otra `has_many`  con `through:` en estos casos, produce error al intentar crear nuevos registros.   Esto puede evitarse quitando de `config/application.rb` la línea   `config.load_defaults 5.2`.   Pero es mejor transformar las relaciones con tablas combinadas simple a `has_and_belongs_to_many`.
