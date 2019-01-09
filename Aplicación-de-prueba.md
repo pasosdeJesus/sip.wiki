@@ -23,8 +23,12 @@ $ vi config/database.yml
 ```
 En el editor remplaza la clave de ejemplo (```miclave```) por la que hayas asignado al usuario ```sipdes```.
 
-A continuación desde el mismo directorio ```test/dummy``` crea la base de datos
+A continuación  crea la base de datos (sugerimos hacerlo con PostgreSQL pues en ocasiones esta operación no logra ser completada por rails):
+```sh
+createdb -h /var/www/var/run/postgresql -U sipdes sipdes_des
 ```
+Y desde el mismo directorio ```test/dummy``` preparala para operar:
+```sh
 bin/rails db:setup
 bin/rails sip:indices
 ```
@@ -34,5 +38,5 @@ Finalmetne inicia la aplicación, por ejemplo asociándola al puerto 3000 (por o
 bin/rails s -b 192.168.1.3
 ```
 
-Usa la aplicación con un navegador en http://192.168.1.3:3000, puedes ingresar con el usuario ```sip``` y la clave ```sip123```
+Usa la aplicación con un navegador en la URL http://192.168.1.3:3000/sip/, puedes ingresar con el usuario ```sip``` y la clave ```sip```
 
