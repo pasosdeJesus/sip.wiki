@@ -175,7 +175,7 @@ Sideex cuando se enfoca la orden en un caso de prueba.
 * Sideex admite la apertura, edición y ejecución de múltiples 
   suits de prueba en un solo panel. Las suits de prueba se pueden activar y 
   procesar automáticamente de forma secuencial. 
-* Sideex Espera automática para completar la carga de la página.
+* Sideex espera automaticamente para completar la carga de la página.
 * Sideex se ejecuta como una extensión para Chrome y Firefox. 
   Está disponible para descarga y uso gratuitos en  http://sideex.org/
  
