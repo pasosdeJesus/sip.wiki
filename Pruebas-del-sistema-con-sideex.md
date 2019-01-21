@@ -147,9 +147,9 @@ del comando, la segunda para el selector y la tercera para el valor.
 
 Las ayudas que se presentan a continuación son mínimas, se recomienda consultar
 la ayuda de sideex (botón Help o disponible en 
-http://www.seleniumhq.org/docs/02_selenium_ide.jsp ), así como la especificación de 
-cada orden selenese disponible en la pestaña Reference de la interfaz de
-Selenium-IDE cuando se enfoca la orden en un caso de prueba.
+<http://www.sideex.org/>), así como la especificación de 
+cada orden disponible en la pestaña Reference de la interfaz de
+Sideex cuando se enfoca la orden en un caso de prueba.
 
 * En general suponer que ya se ha iniciado sesión en la aplicacioń con la cuenta
   administrativa de prueba y que está en la pantalla incial de la aplicación. 
