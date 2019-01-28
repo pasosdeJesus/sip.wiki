@@ -51,12 +51,12 @@ con periodicidad semanal (o según el tipo de contrato).
 
 Cada vez que el equipo de desarrollo anuncia cambios, el equipo de pruebas:
 
-- Ejecuta las pruebas e regresión para verificar que siga funcionando lo que ya operaba, trascribir resultados a una hoja de cálculo donde se reportan las pruebas que fallan y como comentario el mensaje de error producido por sideex. 
+- Ejecuta las pruebas de regresión para verificar que siga funcionando lo que ya operaba, trascribir resultados a una hoja de cálculo donde se reportan las pruebas que fallan y como comentario el mensaje de error producido por sideex. 
 - De las pruebas que fallan identifica si se trata de un problema en la prueba, un cambio en la aplicación que requiere un cambio en la prueba o una falla o cambio en la aplicación que debe reportarse al equipo de desarrollo.
 - Prueba las novedades buscando hacer fallar la aplicación.  Esto implica entender bien los cambios implementados (o pedir retroalimentacion al equipo de desarrollo hasta entender y poder realizar las pruebas).
 - Reporta en Trello las fallas que encuentre (a más tardar  5 días después del anuncio
   del equipo de desarrollo, si los anuncios de desarrollo son semanales
-  o si el tipo de contrato lo requiere hasta un día despueś).
+  o si el tipo de contrato lo requiere hasta un día después).
 - Amplia y actualiza pruebas del sistema en directorio ```test/sideex``` --el
   equipo de pruebas tiene a su cargo mantener al día este directorio
   con pruebas para sideex que puedan reproducirse y funcionar
@@ -70,9 +70,11 @@ a. Clonar o actualizar el repositorio que se va a probar.
    Esto en particular actualizará el directorio `test/sideex` donde deben 
    estar casos de pruebas para las diversas funcionalidades del sistema
    con títulos que sugieran lo que se prueba en una suit de pruebas 
-   (`pruebas-suit-1.sideex`) que agrupa todos los  casos de prueba.  
-   Cuando tenga unas 50 pruebas, iniciar `pruebas-suit-2.sideex` y así
-   sucesivamente.
+  ** (`pruebas-suit-1.sideex`) que agrupa todos los  casos de prueba.  **
+   **Cuando tenga unas 50 pruebas, iniciar `pruebas-suit-2.sideex` y así**
+   **sucesivamente.**
+    **LAC-⁠administrador-⁠2-⁠tablas-básicas**
+
    Las pruebas como un usuarios de roles diferentes al administrador
    se nombran con el rol que prueba por ejemplo `pruebas-suit-analista-1.sideex`.
 
@@ -86,13 +88,13 @@ c. Por cada falla que se encuentre:
 c.1 Reproducirla manualmente y asegurar que es una falla del sistema 
     (y no de las pruebas o de sideex)
 
-c.2 Si era una falla ya resuleta buscar la tarjeta donde se había reportado
+c.2 Si era una falla ya resuelta buscar la tarjeta donde se había reportado
     y pasarla de la columna "Hecho" del tablero Trello a "Haciendo"
 
 c.3 Si es una falla nueva, crear una nueva tarjeta Trello en la columna
     "Haciendo".  Iniciar el título con un código ```F-n``` donde n es un número
     consecutivo respecto a las demás tarjetas.  Adjuntar a esta tarjeta
-    la prueba de Selenium-IDE que falló, un pantallazo y si es el caso
+    la prueba de Sideex que falló, un pantallazo y si es el caso
     detalles adicionales de como reproducir en comentarios.
 
 c.4. Si se detienen las pruebas pero no por fallas en la aplicación sino en la 
@@ -132,8 +134,8 @@ Por cada novedad o falla resuelta que reporte el equipo de desarrollo:
 
 ### 3.3 Ayudas para crear cada caso de prueba
 
-Un caso de pruebas en sideex consta de una serie de ordenes selenese, 
-cada orden selenese puede tener cero, uno o dos argumentos.  El primer 
+Un caso de pruebas en sideex consta de una serie de ordenes, 
+cada orden puede tener cero, uno o dos argumentos.  El primer 
 argumento cuando existe típicamente es un selector del elemento al que se aplica 
 la orden y el segundo cuando existe es un valor.  Por ejemplo la orden ```clickAt``` 
 utiliza un selector para identificar el elemento sobre el cual realizar una 
@@ -151,16 +153,16 @@ la ayuda de sideex (botón Help o disponible en
 cada orden disponible en la pestaña Reference de la interfaz de
 Sideex cuando se enfoca la orden en un caso de prueba.
 
-* En general suponer que ya se ha iniciado sesión en la aplicacioń con la cuenta
-  administrativa de prueba y que está en la pantalla incial de la aplicación. 
+* En general suponer que ya se ha iniciado sesión en la aplicación con la cuenta
+  administrativa de prueba y que está en la pantalla inicial de la aplicación. 
 * De requerirse crear nuevos elementos pero con nombres que no puedan interferir
   con una aplicación de producción (en caso de ejecutarse sobre una).   Por 
   ejemplo nombres AAAA.
-* En general cada caso de prueba debe eliminar los elementos que cree (excepión 
+* En general cada caso de prueba debe eliminar los elementos que cree (excepción 
   si la suit de pruebas completa elimina con casos de prueba finales lo que 
   crearon los iniciales --digamos un usuario)
-* Es bueno utilizar ordenes selenese assert (el más típico debe ser 
-  ```assertElementPresent```) que verifiquen que en un momento dado de la prueba 
+* Es bueno utilizar ordenes assert (el más típico debe ser 
+  ```assertText```) que verifiquen que en un momento dado de la prueba 
   el estado de la aplicación sea el esperado sin lugar a dudas.
 * Aunque sideex se inspiró en Selenium-IDE, en general no requiere ordenes que 
   esperen la presencia de un element como ```waitForElementPresent```
@@ -175,9 +177,9 @@ Sideex cuando se enfoca la orden en un caso de prueba.
 * Sideex admite la apertura, edición y ejecución de múltiples 
   suits de prueba en un solo panel. Las suits de prueba se pueden activar y 
   procesar automáticamente de forma secuencial. 
-* Sideex espera automaticamente para completar la carga de la página.
+* Sideex espera automáticamente para completar la carga de la página.
 * Sideex se ejecuta como una extensión para Chrome o para Firefox. 
-  Está disponible para descargar y uso gratuito en  http://sideex.org/
+  Está disponible para descargar uso gratuito en  http://sideex.org/
  
   ![1descarga]()
 
@@ -217,7 +219,7 @@ Sideex cuando se enfoca la orden en un caso de prueba.
   de suit de pruebas. 
 * En la parte inferior aparecen las palabras 
  
-  . RUN  que al correr la suit hace conteo de los casos que se corren. 
+  . RUN  que al correr la suit hace conteo de los casos que se corren correctamente. 
   
   . FAILURES que cuenta el numero de casos que fallan.
 
@@ -275,7 +277,7 @@ Sideex cuando se enfoca la orden en un caso de prueba.
 
   ![10flecha2]()
 
-  tiene la opción select (seleccionar) que la puede utilizar para 
+  Tiene la opción select (seleccionar) que la puede utilizar para 
   insertar una linea nueva en medio de un prueba. Haga clic sobre 
   la linea, haga clic en Record, haga clic en select, haga clic en 
   Y también tiene la opción find
