@@ -51,34 +51,3 @@ esté disponible en ```public/images/logo.jpg``` y el mensaje que se deje en la 
 Se recomienda definir ```app/views/sip/hogar/acercade.html.erb```
 
 Para modificar el controlador en otro motor Mimotor se recomienda en ```app/controllers/Mimotor/hogar_controller.rb``` que herede de Sip::HogarController, que modifique lo necesario y que sea referenciado desde ```config/routes.rb``` del motor.
-
-
-## Punto de montaje 
-
-Para que su aplicación quede en un punto de montaje diferente a ```/```, por ejemplo ```/miorg/miap```
-
-1. En ```config/routes.rb``` ponga sus rutas entre:
-<pre>
-scope 'miorg/miap' do
-</pre>
-...
-<pre>
-end
-</pre>
-No incluya entre estos el montaje de las rutas de sip y otros motores
-
-2. Después de cerrar esa sección ```scope```, incluya puntos de montaje de motores como sip asi:
-<pre>
-mount Sip::Engine, at: '/miorg/miap', as: 'sip'
-</pre>
-3. Cree el directorio ```public/miorg/miap``` y mueva alli el contenido de ```public```
-4. Indique el punto de montaje en config/application.rb:
-<pre>
-config.relative_url_root = "/miorg/miap"
-</pre>
-así como en ```config/initializers/punto_montaje.rb``` con algo como:
-<pre>
-MiAp::Application.config.relative_url_root = '/miorg/miap'
-MiAp::Application.config.assets.prefix = '/miorg/miap/assets'
-</pre>
-5. En la aplicación si requiere referirse a ruta y no puede utilizar auxiliares, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
