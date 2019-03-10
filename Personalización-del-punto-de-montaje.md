@@ -24,7 +24,7 @@ config.relative_url_root = "/miorg/miap"
 MiAp::Application.config.relative_url_root = '/miorg/miap'
 MiAp::Application.config.assets.prefix = '/miorg/miap/assets'
 </pre>
-Siendo MiAp el mismo nombre de aplicación que haya configurado en `config/application.rb`
+Siendo `MiAp` el mismo nombre de aplicación que haya configurado en `config/application.rb`
 5. En la aplicación si requiere referirse a una ruta y no puede utilizar auxiliares, ponga como prefijo de la ruta el contenido de ```Rails.configuration.relative_url_root```
 6. En javascript ese punto de montaje quedará disponible en `window.puntomontaje` (por si requiere hacer llamados AJAX  o usar URLs de la aplicación).
 
