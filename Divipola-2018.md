@@ -110,10 +110,11 @@ codmun |    municipio    |      municipio
 ```
 
 Que aún cuando dan 4 diferencia se dejan así:
+```sql
 UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
 UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
 UPDATE sip_municipio SET nombre='COLÓN (GENOVA)' WHERE id='336';
 UPDATE sip_municipio SET nombre='SANTA CRUZ DE MOMPÓX (MOMPÓS)' WHERE id='787';
 UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
 UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
-
+```
