@@ -10,3 +10,32 @@ Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ort
 * Sin espacio antes de paréntesis
 * Punto final sobrante
 * Guion sin espacio
+
+Se modificaron  los
+
+El CSV se importó a sip, donde además se hizo la vista:
+```sql
+CREATE OR REPLACE VIEW divipola_sip AS (SELECT
+  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) AS coddep,
+  sip_departamento.nombre AS departamento,
+  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+  SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) AS codmun,
+  sip_municipio.nombre AS municipio,
+  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+  SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||
+  SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen,
+  sip_clase.nombre AS  centropoblado,
+  sip_clase.id_tclase AS tipocp,
+  sip_clase.id AS sip_idcp
+  FROM
+  sip_departamento
+  JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+  JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+  WHERE
+  sip_departamento.id_pais=170
+  AND sip_clase.fechadeshabilitacion IS NULL
+  ORDER BY 2, 4, 6 );
+```
+
+Esta da una cuenta de 9191 registros.
+
