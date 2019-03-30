@@ -7,13 +7,31 @@ Copia en: http://bit.ly/2Oz2Ta2
 La pestaña Centros Poblados tiene 8018 centros poblados.  Se convierteron a CSV.
 Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
 * Espacio después de paréntesis
+* Consistencia plural. Sin espacio antes de paréntesis
 * Sin espacio antes de paréntesis
 * Punto final sobrante
 * Guion sin espacio
 
-Se modificaron  los
+Se modificaron en el CSV.
 
-El CSV se importó a sip, donde además se hizo la vista:
+El CSV se importó a una base de datos de sip así:
+
+```sql
+CREATE TABLE divipola_oficial_2018 (
+        coddep VARCHAR(2),
+        departamento VARCHAR(512),
+        codmun VARCHAR(5),
+        municipio VARCHAR(512),
+        codcen VARCHAR(8),
+        centropoblado VARCHAR(512),
+        tipocp VARCHAR(6)
+);
+
+COPY divipola_oficial_2018 FROM 'divipola_oficial_2018.csv' DELIMITER ',' CSV HEADER;
+```
+Que da una cuenta de 8018 registros.
+
+Se hizo la vista:
 ```sql
 CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) AS coddep,
