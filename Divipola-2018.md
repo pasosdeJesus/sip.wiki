@@ -17,7 +17,7 @@ Se modificaron en el CSV.
 El CSV se importó a una base de datos de sip así:
 
 ```sql
-CREATE TABLE divipola_oficial_2018 (
+CREATE TABLE divipola_oficial_2018_corregido (
         coddep VARCHAR(2),
         departamento VARCHAR(512),
         codmun VARCHAR(5),
@@ -27,7 +27,7 @@ CREATE TABLE divipola_oficial_2018 (
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2018 FROM 'divipola_oficial_2018.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2018_corregido FROM 'divipola_oficial_2018.csv' DELIMITER ',' CSV HEADER;
 ```
 Que da una cuenta de 8018 registros.
 
@@ -56,4 +56,22 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
 ```
 
 Esta da una cuenta de 9191 registros.
+
+Se compararon departamentos:
+```sql
+SELECT s.coddep FROM divipola_sip AS s 
+  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2018_corregido as d);
+
+SELECT d.coddep FROM divipola_oficial_2018_corregido AS d   
+  WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
+
+SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
+  JOIN divipola_oficial_2018_corregido as d
+  ON s.coddep=d.coddep
+  WHERE s.departamento<>d.departamento
+;
+```
+La única diferencia fue en ortografía errada en DIVIPOLA oficial del departamento del Quindío.
+
+
 
