@@ -5,6 +5,10 @@ Se descargó de:  https://geoportal.dane.gov.co/consultadivipola.html
 Copia en: http://bit.ly/2Oz2Ta2
 
 La pestaña Centros Poblados tiene 8018 centros poblados.  Se convierteron a CSV.
+
+Nos preguntamos diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados.
+Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
+
 Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
 * Espacio después de paréntesis
 * Consistencia plural. Sin espacio antes de paréntesis
@@ -57,7 +61,7 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
 
 Esta da una cuenta de 9191 registros.
 
-Se compararon departamentos:
+Se compararon 33 departamentos:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
   WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2018_corregido as d);
@@ -74,4 +78,42 @@ SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s
 La única diferencia fue en ortografía errada en DIVIPOLA oficial del departamento del Quindío.
 
 
+Respecto a 1122 municipios:
+```sql
+SELECT s.codmun FROM divipola_sip AS s
+  WHERE s.codmun NOT IN (
+        SELECT DISTINCT codmun
+        FROM divipola_oficial_2018_corregido as d
+);
+
+SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
+  WHERE d.codmun NOT IN (
+        SELECT DISTINCT codmun
+        FROM divipola_sip as s
+);
+SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
+  JOIN divipola_oficial_2018_corregido as d
+  ON s.codmun=d.codmun
+  WHERE s.municipio<>d.municipio
+;
+```
+Las dos primera no revelan códigos diferentes, la última muestra diferencia en 6 municipios:
+```
+codmun |    municipio    |      municipio
+--------+-----------------+----------------------
+ 73055  | ARMERO GUAYABAL | ARMERO
+ 97777  | PAPUNAUA        | PAPUNAHUA
+ 52203  | COLON (GENOVA)  | COLÓN
+ 13468  | MOMPÓS          | SANTA CRUZ DE MOMPÓX
+ 19548  | PIENDAMÓ        | PIENDAMÓ - TUNÍA
+ 54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA
+```
+
+Que aún cuando dan 4 diferencia se dejan así:
+UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
+UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
+UPDATE sip_municipio SET nombre='COLÓN (GENOVA)' WHERE id='336';
+UPDATE sip_municipio SET nombre='SANTA CRUZ DE MOMPÓX (MOMPÓS)' WHERE id='787';
+UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
+UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
 
