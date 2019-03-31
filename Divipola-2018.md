@@ -222,7 +222,7 @@ SELECT d.codcen, d.centropoblado FROM divipola_oficial_2018_corregido AS d
 ) ORDER BY codcen;
 ```
 
-De estos identificamos 200 que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2018:
+De estos identificamos 200 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2018:
 ```sql
 SELECT d.codcen, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_corregido AS d
   JOIN (
@@ -258,16 +258,17 @@ SELECT d.codcen, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_co
   ORDER BY d.codcen;
 ```
 comenzando por
-
+```
  05030004 | LA FERREIRA          | LA FERREIRA
-
+```
 y terminando en
-
+```
 99001006 | GUARIPA              | GUARIPA
-
+```
 que se preparan para habilitar con:
 ```sql
-SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL' || 
+SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL,' || 
+  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2018 el 2019-03-31.''' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcen || ' ' || d.centropoblado 
 FROM divipola_oficial_2018_corregido AS d
   JOIN (
@@ -287,11 +288,13 @@ FROM divipola_oficial_2018_corregido AS d
   ORDER BY d.codcen;
 ```
 
-Los otros 69 se verifican y se elije mejor nombre así:
+Los otros 69 se habilitan y se les actualiza nombre después de verificar:
 
 ```sql
-SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || '''' || 
-  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcen || ' antes ' || cd.centropoblado 
+SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || ''', ' || 
+  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2018 el 2019-03-31, nombre anterior: ' ||
+  cd.centropoblado || '.''' ||
+  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcen 
 FROM divipola_oficial_2018_corregido AS d
   JOIN (
     SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
@@ -310,3 +313,22 @@ FROM divipola_oficial_2018_corregido AS d
   ORDER BY d.codcen;
 ```
 
+Finalmente los 1209 restantes deben insertarse:
+```sql
+SELECT 'INSERT INTO sip_clase (id_clalocal, nombre, observaciones, fechacreacion, created_at, updated_at) ' ||
+  'VALUES (' || d.codcen || ', ''' || d.centropoblado  || ''', ''Aparece en DIVIPOLA 2018.'', ' ||
+  '''2019-03-31'', ''2019-03-31'', ''2019-03-31'');' 
+  FROM divipola_oficial_2018_corregido AS d
+  WHERE d.codcen NOT IN (SELECT codcen FROM divipola_sip  UNION
+  SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
+      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen
+    FROM sip_departamento
+      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+    WHERE
+      sip_departamento.id_pais=170
+      AND sip_clase.fechadeshabilitacion IS NOT NULL
+  )
+  ORDER BY d.codcen;
+```
