@@ -162,7 +162,7 @@ UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
 UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
 ```
 
-# 5. Comparación de centros poblados con los de sip
+# 6. Comparación de centros poblados con los de sip
 
 
 - En sip se cuentan 9191
@@ -174,6 +174,8 @@ SELECT COUNT(DISTINCT codcen) FROM divipola_sip;
 ```sql
 SELECT COUNT(DISTINCT codcen) FROM divipola_oficial_2018_corregido ;
 ```
+
+## 6.1 Centros poblados que se sacaron de DIVIPOLA 2018 respecto a los que tenía sip
 
 Ubicamos los que están en sip pero no en DIVIPOLA 2018:
 ```sql
@@ -209,4 +211,102 @@ y termina con
 
 Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
 
+## 6.2 Centros poblados que se agregaron respecto a los conocidos por sip
+
+Son 1409 nuevos o que se volvieron a habilitar
+```sql
+SELECT d.codcen, d.centropoblado FROM divipola_oficial_2018_corregido AS d
+  WHERE d.codcen NOT IN (
+        SELECT DISTINCT codcen
+        FROM divipola_sip as s
+) ORDER BY codcen;
+```
+
+De estos identificamos 200 que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2018:
+```sql
+SELECT d.codcen, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_corregido AS d
+  JOIN (
+    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
+      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen,
+      sip_clase.nombre AS centropoblado
+    FROM sip_departamento
+      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+    WHERE
+      sip_departamento.id_pais=170
+      AND sip_clase.fechadeshabilitacion IS NOT NULL
+  ) AS cd ON d.codcen=cd.codcen ORDER BY d.codcen;
+```
+
+De esos 200 tenían el mismo nombre 131:
+```sql
+SELECT d.codcen, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_corregido AS d
+  JOIN (
+    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
+      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen,
+      sip_clase.nombre AS centropoblado
+    FROM sip_departamento
+      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+    WHERE
+      sip_departamento.id_pais=170
+      AND sip_clase.fechadeshabilitacion IS NOT NULL
+  ) AS cd ON d.codcen=cd.codcen 
+  WHERE d.centropoblado=cd.centropoblado
+  ORDER BY d.codcen;
+```
+comenzando por
+
+ 05030004 | LA FERREIRA          | LA FERREIRA
+
+y terminando en
+
+99001006 | GUARIPA              | GUARIPA
+
+que se preparan para habilitar con:
+```sql
+SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL' || 
+  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcen || ' ' || d.centropoblado 
+FROM divipola_oficial_2018_corregido AS d
+  JOIN (
+    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
+      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen,
+      sip_clase.nombre AS centropoblado,
+      sip_clase.id AS sip_idcp
+    FROM sip_departamento
+      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+    WHERE
+      sip_departamento.id_pais=170
+      AND sip_clase.fechadeshabilitacion IS NOT NULL
+  ) AS cd ON d.codcen=cd.codcen 
+  WHERE d.centropoblado=cd.centropoblado
+  ORDER BY d.codcen;
+```
+
+Los otros 69 se verifican y se elije mejor nombre así:
+
+```sql
+SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || '''' || 
+  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcen || ' antes ' || cd.centropoblado 
+FROM divipola_oficial_2018_corregido AS d
+  JOIN (
+    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
+      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
+      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcen,
+      sip_clase.nombre AS centropoblado,
+      sip_clase.id AS sip_idcp
+    FROM sip_departamento
+      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
+      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
+    WHERE
+      sip_departamento.id_pais=170
+      AND sip_clase.fechadeshabilitacion IS NOT NULL
+  ) AS cd ON d.codcen=cd.codcen 
+  WHERE d.centropoblado<>cd.centropoblado
+  ORDER BY d.codcen;
+```
 
