@@ -133,8 +133,28 @@ SELECT s.codcen, s.centropoblado FROM divipola_sip AS s
 Dan 2582 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
 Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2012.xls o de la copia que se hizo del mismo http://bit.ly/2FNDqac ).
 
-Para actualizar información se saca listado de los 2582 códigos en sip que deben deshabilitarse:
+Para actualizar información se realiza la consulta:
+```sql
 
+SELECT 'UPDATE sip_clase SET observaciones=observaciones || ''  No está en DIVIPOLA 2018.'',' || 
+'  fechadeshabilitacion=''2019-03-31'' ' ||
+'  WHERE id=''' || sip_idcp || '''; -- ' || s.codcen || ' ' || s.centropoblado 
+FROM divipola_sip AS s
+  WHERE s.codcen NOT IN (
+        SELECT DISTINCT codcen
+        FROM divipola_oficial_2018_corregido as d
+) ORDER BY 1;
+
+la cual comienza con:
+```sql
+UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2018.',  fechadeshabilitacion='2019-03-31'   WHERE id='6480'; -- 05001005 PEDREGAL ALTO
+```
+y termina con 
+```sql
+ UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2018.',  fechadeshabilitacion='2019-03-31'   WHERE id='13167'; -- 99773023 WERIMA
+```
+
+Este resultado se envía a un archivo SQL en el sistema de archivo para posteriormente agregarlo a la migración:
 
 Se deshabilitan
 
