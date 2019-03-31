@@ -1,13 +1,20 @@
-Titulo: Codificación de la División Político Administrativa de Colombia - DIVIPOLA. Diciembre 2018
+Describimos como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018
 
-Se descargó de:  https://geoportal.dane.gov.co/consultadivipola.html
+1. Fuente de datos
 
-Copia en: http://bit.ly/2Oz2Ta2
+Se descargó de https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2018.xls 
+el título que tienen estos datos: 
 
-La pestaña Centros Poblados tiene 8018 centros poblados.  Se convierteron a CSV.
+Se hizo copia de lo descargado en: https://danzadoresdejesucristo.onlyoffice.com/products/files/doceditor.aspx?fileid=6068570&action=view&doc=WWNOSk1PeXpYVVpOUWhNaVMxUUJsUk9WTzkwV0NUMWpxWjV1VFpCUlpqUT0_IjYwNjg1NzAi0
+
+Se trata de 8016 centros poblados.
+
+2. Corrección inicial
 
 Nos preguntamos diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados.
 Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
+
+Se convirtieron a CSV
 
 Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
 * Espacio después de paréntesis
@@ -16,7 +23,7 @@ Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ort
 * Punto final sobrante
 * Guion sin espacio
 
-Se modificaron en el CSV.
+Se modificó el CSV.
 
 El CSV se importó a una base de datos de sip así:
 
