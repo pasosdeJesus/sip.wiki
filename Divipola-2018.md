@@ -7,7 +7,14 @@ el título que tienen estos datos:
 
 Se hizo copia de lo descargado en: https://danzadoresdejesucristo.onlyoffice.com/products/files/doceditor.aspx?fileid=6068570&action=view&doc=WWNOSk1PeXpYVVpOUWhNaVMxUUJsUk9WTzkwV0NUMWpxWjV1VFpCUlpqUT0_IjYwNjg1NzAi0
 
-Se trata de 8016 centros poblados.
+Se trata de 8016  centros poblados organizados en columnas:
+- Código del departamento
+- Código del municipio
+- Código del centro poblado
+- Nombre del Departamento (mayúsculas y minúsculas)
+- Nombre del municipio (mayúsculas)
+- Nombre del centro poblado (mayúsculas)
+- Sigla del tipo de centro poblado
 
 2. Corrección inicial
 
@@ -16,7 +23,8 @@ Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio
 
 Se convirtieron a CSV
 
-Se buscaron algunos patrones que revelaron lo que consideramos 33 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
+Se buscaron algunos patrones que revelaron lo que consideramos 34 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
+* Departamento del Quindío sin tilde
 * Espacio después de paréntesis
 * Consistencia plural. Sin espacio antes de paréntesis
 * Sin espacio antes de paréntesis
@@ -30,15 +38,15 @@ El CSV se importó a una base de datos de sip así:
 ```sql
 CREATE TABLE divipola_oficial_2018_corregido (
         coddep VARCHAR(2),
-        departamento VARCHAR(512),
         codmun VARCHAR(5),
-        municipio VARCHAR(512),
         codcen VARCHAR(8),
+        departamento VARCHAR(512),
+        municipio VARCHAR(512),
         centropoblado VARCHAR(512),
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2018_corregido FROM 'divipola_oficial_2018.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2018_corregido FROM 'Listado_2018_corregido.csv' DELIMITER ',' CSV HEADER;
 ```
 Que da una cuenta de 8018 registros.
 
