@@ -315,10 +315,19 @@ FROM divipola_oficial_2018_corregido AS d
 
 Finalmente los 1209 restantes deben insertarse:
 ```sql
-SELECT 'INSERT INTO sip_clase (id_clalocal, nombre, observaciones, fechacreacion, created_at, updated_at) ' ||
-  'VALUES (' || d.codcen || ', ''' || d.centropoblado  || ''', ''Aparece en DIVIPOLA 2018.'', ' ||
+SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
+  'nombre, id_tclase, observaciones, ' || 
+  'fechacreacion, created_at, updated_at) ' ||
+  'VALUES (' || 14000+row_number() over (order by d.codcen) || ', ' || m.id::TEXT || ', ''' || d.codcen || ''', ''' ||
+  d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2018.'', ' ||
   '''2019-03-31'', ''2019-03-31'', ''2019-03-31'');' 
-  FROM divipola_oficial_2018_corregido AS d
+  FROM divipola_oficial_2018_corregido AS d 
+  JOIN sip_departamento AS dep ON
+    d.coddep::numeric = dep.id_deplocal
+    AND id_pais = 170
+  JOIN sip_municipio AS m ON
+    dep.id = m.id_departamento AND (d.coddep ||
+      SUBSTRING(TO_CHAR(m.id_munlocal,'000') FROM 2)) = d.codmun  
   WHERE d.codcen NOT IN (SELECT codcen FROM divipola_sip  UNION
   SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
       SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
@@ -332,3 +341,15 @@ SELECT 'INSERT INTO sip_clase (id_clalocal, nombre, observaciones, fechacreacion
   )
   ORDER BY d.codcen;
 ```
+
+## 6.3 Diferencias en centro poblados con códigos comunes
+
+Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las excepciones son:
+ 91001026 | COMUNIDAD IMDIGENA PUERTO TRIUNFO
+05040002 | LIBERIA                                                                                         | LIBERIA (CHARCON)
+05120010 | PIAMONTE                                                                                        | PIAMONTE (SAN RAFAEL)
+05234004 | SAN JOSÉ DE URAMA                                                                               | SAN JOSÉ DE URAMA (URAMAGRANDE)
+05376005 | SAN NICOLÁS                                                                                     | SAN NICOLÁS (VUELTECITAS)
+05483001 | PUERTO VENUS                                                                                    | PUERTO VENUS (SAMANÁ)
+  
+
