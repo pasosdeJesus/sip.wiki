@@ -344,12 +344,30 @@ SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' ||
 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las excepciones son:
+Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las excepciones siguientes se dejan teniendo en cuenta:
+- Si hay error ortográfico evidente
+- Si el nombre cambia de manera sustancial, pusimos le nombre antiguo entre paréntesis:
+
+05042002 | LAURELES                                                                                        | LAURELES (GUASABRA)
+05129001 | EL CANO                                                                                         | EL CAÑO
+05376005 | SAN NICOLÁS                                                                                     | SAN NICOLÁS (VUELTECITAS)
+05615017 | LA MOSCA                                                                                        | LA MOSCA (LA PLAYA)
+05837009 | BOCAS DEL RIO ATRATO                                                                            | BOCAS DEL RíO ATRATO
+05893000 | YONDÓ                                                                                           | YONDÓ (CASABE)
+13468000 | SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO                        | SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO (MOMPÓS)
  91001026 | COMUNIDAD IMDIGENA PUERTO TRIUNFO
 05040002 | LIBERIA                                                                                         | LIBERIA (CHARCON)
 05120010 | PIAMONTE                                                                                        | PIAMONTE (SAN RAFAEL)
 05234004 | SAN JOSÉ DE URAMA                                                                               | SAN JOSÉ DE URAMA (URAMAGRANDE)
 05376005 | SAN NICOLÁS                                                                                     | SAN NICOLÁS (VUELTECITAS)
 05483001 | PUERTO VENUS                                                                                    | PUERTO VENUS (SAMANÁ)
-  
-
+15232000 | SAN PEDRO DE IGUAQUE                                                                            | SAN PEDRO DE IGUAQUE (CHÍQUIZA)
+15232001 | CHÍQUIZA                                                                                        | CHÍQUIZA (SAN PEDRO DE IGUAQUE)
+ 17013010 | EDEN                                                                                            | EDÉN
+19256029 | FONDAS                                                                                          | FONDAS (VILLA AL MAR)
+ 20570003 | NUEVO COLON                                                                                     | NUEVO COLÓN (PALMARITO)
+ 25126004 | RIO GRANDE                                                                                      | RÍO GRANDE (BARRO BLANCO)
+ 25126006 | LOS SERENEOS                                                                                    | LOS SERENEOS (CHUNTAME)
+25817008 | ANTONIA SANTOS                                                                                  | ANTONIA SATNOS (LA ESTACIÓN)
+27025031 | PUERTO MARTÍNEZ                                                                                 | PUERTO MARTÍNEZ (BAGRERA)
+41551005 | REGUEROS                                                                                        | REGUEROS (PRADOS DEL NORTE)            
