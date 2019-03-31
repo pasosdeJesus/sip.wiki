@@ -118,3 +118,34 @@ UPDATE sip_municipio SET nombre='SANTA CRUZ DE MOMPÓX (MOMPÓS)' WHERE id='787'
 UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
 UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
 ```
+
+Respecto a centros poblados:
+- En sip se cuentan 9191
+- Divipola cuenta 8018
+
+```sql
+SELECT s.codcen, s.centropoblado FROM divipola_sip AS s
+  WHERE s.codcen NOT IN (
+        SELECT DISTINCT codcen
+        FROM divipola_oficial_2018_corregido as d
+) ORDER BY 1;
+```
+Dan 2582 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
+Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2012.xls o de la copia que se hizo del mismo http://bit.ly/2FNDqac ).
+
+Para actualizar información se saca listado de los 2582 códigos en sip que deben deshabilitarse:
+
+
+Se deshabilitan
+
+SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
+  WHERE d.codmun NOT IN (
+        SELECT DISTINCT codmun
+        FROM divipola_sip as s
+);
+SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
+  JOIN divipola_oficial_2018_corregido as d
+  ON s.codmun=d.codmun
+  WHERE s.municipio<>d.municipio
+;
+```
