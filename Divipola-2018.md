@@ -1,6 +1,8 @@
-Describimos como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018
+Describimos como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018,
+mediante la creación de una migración.
 
-1. Fuente de datos
+
+# 1. Fuente de datos
 
 Se descargó de https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2018.xls 
 el título que tienen estos datos: 
@@ -16,7 +18,7 @@ Se trata de 8016  centros poblados organizados en columnas:
 - Nombre del centro poblado (mayúsculas)
 - Sigla del tipo de centro poblado
 
-2. Corrección inicial
+# 2. Corrección inicial
 
 Nos preguntamos diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados.
 Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
@@ -33,6 +35,8 @@ Se buscaron algunos patrones que revelaron lo que consideramos 34 errores de ort
 
 Se modificó el CSV.
 
+# 3. Importación y preparando para comparar
+
 El CSV se importó a una base de datos de sip así:
 
 ```sql
@@ -40,15 +44,16 @@ CREATE TABLE divipola_oficial_2018_corregido (
         coddep VARCHAR(2),
         codmun VARCHAR(5),
         codcen VARCHAR(8),
-        departamento VARCHAR(512),
-        municipio VARCHAR(512),
-        centropoblado VARCHAR(512),
+        departamento VARCHAR(512) COLLATE es_co_utf_8,
+        municipio VARCHAR(512) COLLATE es_co_utf_8,
+        centropoblado VARCHAR(512) COLLATE es_co_utf_8,
         tipocp VARCHAR(6)
 );
 
 COPY divipola_oficial_2018_corregido FROM 'Listado_2018_corregido.csv' DELIMITER ',' CSV HEADER;
 ```
-Que da una cuenta de 8018 registros.
+Que da una cuenta de 8016 registros.
+
 
 Se hizo la vista:
 ```sql
@@ -76,24 +81,43 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
 
 Esta da una cuenta de 9191 registros.
 
-Se compararon 33 departamentos:
+
+# 4. Comparación de departamentos con los de sip
+
+En ambos se contaron 33 departamentos:
+```sql
+SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2018_corregido ;
+SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
+```
+
+Se constató que los códigos son iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
   WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2018_corregido as d);
 
 SELECT d.coddep FROM divipola_oficial_2018_corregido AS d   
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
+```
 
+Se compararon nombres (pasando a mayúsculas):
+```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
   JOIN divipola_oficial_2018_corregido as d
   ON s.coddep=d.coddep
-  WHERE s.departamento<>d.departamento
+  WHERE s.departamento<>UPPER(d.departamento)
 ;
 ```
-La única diferencia fue en ortografía errada en DIVIPOLA oficial del departamento del Quindío.
+La única diferencia con el DIVIPOLA oficial era falta de tilde en este en el departamento  Quindío.
 
+# 5. Comparación de municipios con los de sip
 
-Respecto a 1122 municipios:
+En ambos se cuentan 1122 municipios:
+```sql
+SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2018_corregido ;
+SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
+```
+
+Se constata que no hay diferencia entre los códigos de municipios:
 ```sql
 SELECT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
@@ -106,6 +130,10 @@ SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
         SELECT DISTINCT codmun
         FROM divipola_sip as s
 );
+```
+
+Se encuentran diferencia en el nombre de 6 municipios:
+```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   JOIN divipola_oficial_2018_corregido as d
   ON s.codmun=d.codmun
@@ -124,7 +152,7 @@ codmun |    municipio    |      municipio
  54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA
 ```
 
-Que aún cuando dan 4 diferencia se dejan así:
+Se prepara corrección en sip (que dejará 4 diferencias en todo caso pero preferimos mantenerlas para ubicar a investigadores) y se añade al migración.
 ```sql
 UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
 UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
@@ -134,10 +162,20 @@ UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
 UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
 ```
 
-Respecto a centros poblados:
-- En sip se cuentan 9191
-- Divipola cuenta 8018
+# 5. Comparación de centros poblados con los de sip
 
+
+- En sip se cuentan 9191
+```sql
+SELECT COUNT(DISTINCT codcen) FROM divipola_sip;
+```
+
+- Divipola cuenta 8016
+```sql
+SELECT COUNT(DISTINCT codcen) FROM divipola_oficial_2018_corregido ;
+```
+
+Ubicamos los que están en sip pero no en DIVIPOLA 2018:
 ```sql
 SELECT s.codcen, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcen NOT IN (
@@ -145,12 +183,11 @@ SELECT s.codcen, s.centropoblado FROM divipola_sip AS s
         FROM divipola_oficial_2018_corregido as d
 ) ORDER BY 1;
 ```
-Dan 2582 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
-Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2012.xls o de la copia que se hizo del mismo http://bit.ly/2FNDqac ).
+Dan 2584 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
+Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2012.xls o en la copia que se hizo del mismo http://bit.ly/2FNDqac ).
 
 Para actualizar información se realiza la consulta:
 ```sql
-
 SELECT 'UPDATE sip_clase SET observaciones=observaciones || ''  No está en DIVIPOLA 2018.'',' || 
 '  fechadeshabilitacion=''2019-03-31'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcen || ' ' || s.centropoblado 
@@ -158,7 +195,8 @@ FROM divipola_sip AS s
   WHERE s.codcen NOT IN (
         SELECT DISTINCT codcen
         FROM divipola_oficial_2018_corregido as d
-) ORDER BY 1;
+) ORDER BY s.codcen;
+```
 
 la cual comienza con:
 ```sql
@@ -169,18 +207,6 @@ y termina con
  UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2018.',  fechadeshabilitacion='2019-03-31'   WHERE id='13167'; -- 99773023 WERIMA
 ```
 
-Este resultado se envía a un archivo SQL en el sistema de archivo para posteriormente agregarlo a la migración:
+Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
 
-Se deshabilitan
 
-SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
-  WHERE d.codmun NOT IN (
-        SELECT DISTINCT codmun
-        FROM divipola_sip as s
-);
-SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2018_corregido as d
-  ON s.codmun=d.codmun
-  WHERE s.municipio<>d.municipio
-;
-```
