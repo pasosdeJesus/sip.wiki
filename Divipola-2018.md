@@ -430,7 +430,7 @@ SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones
 
 6.4 Cambio en tipo de centro poblado
 
-Se encuentran 1092 modificaciones:
+Se encuentran 1092 diferencias:
 ```psql
 SELECT s.sip_idcp, s.codcen, s.tipocp, d.tipocp FROM 
   divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
@@ -440,7 +440,7 @@ SELECT s.sip_idcp, s.codcen, s.tipocp, d.tipocp FROM
 ;
 ```
 
-Que se actualizan:
+Que se actualizan en sip:
 ```psql
 SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
   'observaciones=''Tipo de centro cambiado por DIVIPOLA 2018. Antes era ' || s.tipocp || '.'' ' ||
