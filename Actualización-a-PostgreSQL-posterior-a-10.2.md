@@ -36,5 +36,13 @@ Durante la ejecución de ```bin/rails db:seeds``` esta ruta de búsqueda queda e
 Pero durante la ejecución de ```bin/rails db:migrate```
 {"search_path"=>"\"$user\", public"}
 
+Y durante la ejecución de una aplicación:
+```
+(byebug) r=Sip::Grupo.connection.execute('show search_path')
+#<PG::Result:0x00000487d11bf960 status=PGRES_TUPLES_OK ntuples=1 nfields=1 cmd_tuples=0>                                                                       
+(byebug) r[0]
+{"search_path"=>"\"$user\", public"}
+```
 
-Esto podría ir facilitando conversión de las aplicaciones.
+Esto podría ir facilitando conversión de las aplicaciones, comenzando con ```db:seed``` que ahora debe especificar ```public.``` con cada objeto.  En consecuencia así debe ser en tanto en ```db/structure.sql como en ```db/seed.rb```
+Las nuevas migraciones que se hagan se recomienda que usen ```public.``` y ```pg_catalog.``` e ir migrando la aplicación para emplear estos esquemas de forma explicita.
