@@ -420,10 +420,35 @@ Las excepciones siguientes se dejan teniendo en cuenta:
 |94885000	|GALILEA	|GALILEA (LA GUADALUPE)|
 |97777000	|PUERTO SOLANO (PAPUNAHUA)	|PUERTO SOLANO (PAPUNAHUA; MORICHAL)|
 
-
+```sql
 SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones=''Nombre cambiado por DIVIPOLA 2018. Antes era ' || s.centropoblado || '.'' WHERE id=''' || s.sip_idcp || '''; -- ' ||  s.codcen FROM 
   divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
   ON s.codcen=d.codcen
   JOIN sip_clase AS sc ON sc.id=s.sip_idcp WHERE s.centropoblado != d.centropoblado
   AND observaciones is null ORDER BY s.codcen
 ;
+```
+
+6.4 Cambio en tipo de centro poblado
+
+Se encuentran 1092 modificaciones:
+```psql
+SELECT s.sip_idcp, s.codcen, s.tipocp, d.tipocp FROM 
+  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  ON s.codcen=d.codcen
+  WHERE s.tipocp != UPPER(d.tipocp)
+  ORDER BY s.codcen
+;
+```
+
+Que se actualizan:
+```psql
+SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
+  'observaciones=''Tipo de centro cambiado por DIVIPOLA 2018. Antes era ' || s.tipocp || '.'' ' ||
+  ' WHERE id=''' || s.sip_idcp || '''; -- ' || s.codcen || ' ' || s.centropoblado
+  FROM   divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  ON s.codcen=d.codcen
+  WHERE s.tipocp != UPPER(d.tipocp)
+  ORDER BY s.codcen
+;
+```
