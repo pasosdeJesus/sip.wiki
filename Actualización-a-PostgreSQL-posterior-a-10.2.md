@@ -34,3 +34,4 @@ Pero durante la ejecución de ```bin/rails db:migrate```
 {"search_path"=>"\"$user\", public"}
 
 
+Esto podría ir facilitando conversión de las aplicaciones.
