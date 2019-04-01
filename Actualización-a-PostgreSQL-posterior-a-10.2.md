@@ -1,6 +1,9 @@
 Desde PostgreSQL 10.3 se busca evitar usar el esquema ```public``` en el ```search_path``` como medida de seguridad que se explica en https://wiki.postgresql.org/wiki/A_Guide_to_CVE-2018-1058%3A_Protect_Your_Search_Path
 
-Por eso las copias de respaldo por omisión no lo hacen así.
+Por eso las copias de respaldo por omisión ejecutan:
+```sql
+SELECT pg_catalog.set_config('search_path', '', false);
+```
 
 Esto lo hicieron para mitigar que en instalaciones multiusuario un usuario con permiso de escritura en el esquema ```public``` cree allí funciones propias de PostgreSQL que puedan ser troyanos ejecutados por otros usuarios (incluyendo administradores).
 
