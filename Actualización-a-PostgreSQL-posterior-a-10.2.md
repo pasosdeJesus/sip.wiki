@@ -11,3 +11,22 @@ Puede verse la ruta de búsqueda de objetos con:
 ```sql
  show search_path ;
 ```
+
+Al ejecutar bin/rails dbconsole:
+```
+sipdes_des=# show search_path ; 
+   search_path
+-----------------
+ "$user", public
+(1 row) 
+```
+
+Durante la ejecución de bin/rails db:seeds esta ruta de búsqueda queda en blanco:
+```
+(byebug) r=conexion.execute('show search_path')                               
+#<PG::Result:0x00001f76cd4ec8d0 status=PGRES_TUPLES_OK ntuples=1 nfields=1 cmd_
+(byebug) r[0]
+{"search_path"=>""}
+```
+
+Durante la ejecución 
