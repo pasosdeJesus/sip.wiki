@@ -1,6 +1,6 @@
-Desde PostgreSQL 10.3 cambió la forma de hacer copias de respaldo y de operar la ruta ```search_path```.
+Desde PostgreSQL 10.3 se busca evitar usar el esquema ```public``` en el ```search_path```.
 
-Por omisión se evita en el ```search_path``` el esquema ```public```.
+Por eso las copias de respaldo por omisión no lo hacen así.
 
 Esto lo hicieron para mitigar que en instalaciones multiusuario un usuario con permiso de escritura en el esquema ```public``` cree allí funciones propias de PostgreSQL que puedan ser troyanos ejecutados por otros usuarios (incluyendo administradores).
 
