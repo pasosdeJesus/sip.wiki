@@ -1,6 +1,5 @@
 Describimos como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018,
-mediante la creación de una migración.
-
+mediante la creación de una migración (db/migrate/20190331111015_actualiza_divipola_2018)
 
 # 1. Fuente de datos
 
@@ -24,15 +23,15 @@ Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio
 
 Se convirtieron a CSV
 
-Se buscaron algunos patrones que revelaron lo que consideramos 34 errores de ortografía que detallamos en http://bit.ly/2OwFi9M dividos así:
-* Departamento del Quindío sin tilde
-* Espacio después de paréntesis
-* Consistencia plural. Sin espacio antes de paréntesis
-* Sin espacio antes de paréntesis
+Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de digitación que detallamos en http://bit.ly/2OwFi9M dividos así:
+* Espacios faltantes o sobratens antes y después de paréntesis
+* Espacios faltantes o sobratens antes y después de guion
+* Consistencia plural
 * Punto final sobrante
-* Guion sin espacio
+* Confundir letras (N con M y Ñ con N).
+* Tildes (incluyendo departamento Quindío sin tilde).
 
-Se modificó el CSV.
+Algunos se modificaron en el CSV y otros en la migración.
 
 # 3. Importación y preparando para comparar
 
@@ -78,7 +77,7 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   ORDER BY 2, 4, 6 );
 ```
 
-Esta da una cuenta de 9191 registros.
+Esta daba una cuenta de 9191 registros.
 
 
 # 4. Comparación de departamentos con los de sip
@@ -89,7 +88,7 @@ SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2018_corregido ;
 SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
 ```
 
-Se constató que los códigos son iguales:
+Se constató que los códigos eran iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
   WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2018_corregido as d);
@@ -110,13 +109,13 @@ La única diferencia con el DIVIPOLA oficial era falta de tilde en este en el de
 
 # 5. Comparación de municipios con los de sip
 
-En ambos se cuentan 1122 municipios:
+En ambos se contaron 1122 municipios:
 ```sql
 SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2018_corregido ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
 
-Se constata que no hay diferencia entre los códigos de municipios:
+Se constató que no había diferencia entre los códigos de municipios:
 ```sql
 SELECT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
@@ -131,7 +130,7 @@ SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
 );
 ```
 
-Se encuentran diferencia en el nombre de 6 municipios:
+Se encontraron diferencias en el nombre de 6 municipios:
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   JOIN divipola_oficial_2018_corregido as d
@@ -139,19 +138,19 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   WHERE s.municipio<>d.municipio
 ;
 ```
-Que son
+Que eran
 ```
-codmun |    municipio    |      municipio
---------+-----------------+----------------------
- 73055  | ARMERO GUAYABAL | ARMERO
- 97777  | PAPUNAUA        | PAPUNAHUA
- 52203  | COLON (GENOVA)  | COLÓN
- 13468  | MOMPÓS          | SANTA CRUZ DE MOMPÓX
- 19548  | PIENDAMÓ        | PIENDAMÓ - TUNÍA
- 54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA
+|codmun |    sip           |      divipola 2018  |
+|-------|----------------- |---------------------|
+| 73055  | ARMERO GUAYABAL | ARMERO |
+| 97777  | PAPUNAUA        | PAPUNAHUA |
+| 52203  | COLON (GENOVA)  | COLÓN |
+| 13468  | MOMPÓS          | SANTA CRUZ DE MOMPÓX |
+| 19548  | PIENDAMÓ        | PIENDAMÓ - TUNÍA |
+| 54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA |
 ```
 
-Se prepara corrección en sip (que dejará 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a usuarios) y se añade a la migración.
+Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a usuarios) y se añadió a la migración.
 ```sql
 UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
 UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
