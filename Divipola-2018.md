@@ -151,14 +151,14 @@ codmun |    municipio    |      municipio
  54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA
 ```
 
-Se prepara corrección en sip (que dejará 4 diferencias en todo caso pero preferimos mantenerlas para ubicar a investigadores) y se añade al migración.
+Se prepara corrección en sip (que dejará 3 diferencias en todo caso pero preferimos mantenerlas para ubicar a usuarios) y se añade a la migración.
 ```sql
 UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
 UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
 UPDATE sip_municipio SET nombre='COLÓN (GENOVA)' WHERE id='336';
 UPDATE sip_municipio SET nombre='SANTA CRUZ DE MOMPÓX (MOMPÓS)' WHERE id='787';
 UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
-UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA (CÚCUTA)' WHERE id='32';
+UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA' WHERE id='32';
 ```
 
 # 6. Comparación de centros poblados con los de sip
