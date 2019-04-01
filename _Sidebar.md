@@ -22,6 +22,7 @@
   * [Configurar copia de respaldo cifrada](https://github.com/pasosdeJesus/sip/wiki/Configurar-copia-de-respaldo-cifrada)
   * [Actualizando a Rails 5](https://github.com/pasosdeJesus/sip/wiki/Actualizando-a-rails-5)
   * [Actualización de Rails 5.1 a Rails 5.2](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-de-rails-5.1-a-rails-5.2)
+  * [Actualización a DIVIPOLA 2018](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Divipola-2018)
 * Convenciones, modularidad
   * [Convenciones respecto al código fuente](https://github.com/pasosdeJesus/sip/wiki/Convenciones-respecto-al-c%C3%B3digo-fuente)
   * [Iniciar un motor que use sip](https://github.com/pasosdeJesus/sip/wiki/Iniciar-un-motor-que-use-sip)
