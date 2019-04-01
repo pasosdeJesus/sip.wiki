@@ -349,6 +349,7 @@ Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las e
 - Si el nombre cambia de manera sustancial, pusimos le nombre antiguo entre paréntesis:
 
 |Código  	|Nombre DIVIPOLA	|Nuevo nombre SIP|
+|---------------|-----------------------|----------------|
 |05042002	|LAURELES	|LAURELES (GUASABRA)|
 |05129001	|EL CANO	|EL CAÑO|
 |05376005	|SAN NICOLÁS	|SAN NICOLÁS (VUELTECITAS)|
