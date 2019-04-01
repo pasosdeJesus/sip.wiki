@@ -46,3 +46,13 @@ Y durante la ejecución de una aplicación:
 
 Esto podría ir facilitando conversión de las aplicaciones, comenzando con ```db:seed``` que ahora debe especificar ```public.``` con cada objeto.  En consecuencia así debe ser en tanto en ```db/structure.sql como en ```db/seed.rb```
 Las nuevas migraciones que se hagan se recomienda que usen ```public.``` y ```pg_catalog.``` e ir migrando la aplicación para emplear estos esquemas de forma explicita.
+
+Sin embargo es posible que estas diferencia explique la dificultad de ejecutar algunas ordenes en un mismo entorno por ejemplo:
+```
+bin/rails db:drop db:create db:setup db:migrate
+```
+puede generar error mientras que no ocurre al ejecutar:
+```
+bin/rails db:drop db:create db:setup
+bin/rails db:migrate
+```
