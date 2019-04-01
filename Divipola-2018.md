@@ -344,7 +344,19 @@ SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' ||
 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las excepciones siguientes se dejan teniendo en cuenta:
+Se encuentran 370 diferencias que se revisaron y en general se actualizan.  
+
+```sql
+SELECT s.sip_idcp, s.codcen, s.centropoblado, d.centropoblado FROM 
+  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  ON s.codcen=d.codcen
+  WHERE s.centropoblado != d.centropoblado
+  ORDER BY s.codcen
+;
+```
+
+
+Las excepciones siguientes se dejan teniendo en cuenta:
 - Si hay error ortográfico evidente
 - Si el nombre cambia de manera sustancial, pusimos le nombre antiguo entre paréntesis:
 
@@ -407,3 +419,11 @@ Se encuentran 370 diferencias que se revisaron y en general se actulizan.  Las e
 |94001009	|RESGUARDO CACAHUAL RIO ATABAPO	|RESGUARDO CACAHUAL RIO ATABAPO (CHAQUITA)|
 |94885000	|GALILEA	|GALILEA (LA GUADALUPE)|
 |97777000	|PUERTO SOLANO (PAPUNAHUA)	|PUERTO SOLANO (PAPUNAHUA; MORICHAL)|
+
+
+SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones=''Nombre cambiado por DIVIPOLA 2018. Antes era ' || s.centropoblado || '.'' WHERE id=''' || s.sip_idcp || '''; -- ' ||  s.codcen FROM 
+  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  ON s.codcen=d.codcen
+  JOIN sip_clase AS sc ON sc.id=s.sip_idcp WHERE s.centropoblado != d.centropoblado
+  AND observaciones is null ORDER BY s.codcen
+;
