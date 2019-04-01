@@ -5,7 +5,6 @@ mediante la creación de una migración.
 # 1. Fuente de datos
 
 Se descargó de https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2018.xls 
-el título que tienen estos datos: 
  
 Se hizo copia de lo descargado en: https://danzadoresdejesucristo.onlyoffice.com/products/files/doceditor.aspx?fileid=6068570&action=view&doc=WWNOSk1PeXpYVVpOUWhNaVMxUUJsUk9WTzkwV0NUMWpxWjV1VFpCUlpqUT0_IjYwNjg1NzAi0
 
