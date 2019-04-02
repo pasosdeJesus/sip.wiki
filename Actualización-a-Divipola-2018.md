@@ -33,7 +33,7 @@ Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de di
 
 Algunos se modificaron en el CSV y otros en la migración.
 
-# 3. Importación y preparando para comparar
+# 3. Importación y preparación
 
 El CSV se importó a una base de datos de sip así:
 
