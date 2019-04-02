@@ -141,8 +141,8 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
 Que eran
 ```
 |codmun |    sip           |      divipola 2018  |
-|-------|----------------- |---------------------|
-| 73055  | ARMERO GUAYABAL | ARMERO |
+|-------|------------------|---------------------|
+| 73055 | ARMERO GUAYABAL  | ARMERO              |
 | 97777  | PAPUNAUA        | PAPUNAHUA |
 | 52203  | COLON (GENOVA)  | COLÓN |
 | 13468  | MOMPÓS          | SANTA CRUZ DE MOMPÓX |
