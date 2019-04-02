@@ -452,3 +452,9 @@ SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
   ORDER BY s.codcp
 ;
 ```
+
+# 7. Retroalimentación al DANE
+
+Se hizo por twitter en:
+* https://twitter.com/pasosdeJesus/status/1112934788183310336
+* https://twitter.com/pasosdeJesus/status/1112935093671268353 
