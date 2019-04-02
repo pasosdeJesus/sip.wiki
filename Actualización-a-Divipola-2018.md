@@ -139,16 +139,15 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
 ;
 ```
 Que eran
-```
-|codmun |    sip           |      divipola 2018  |
-|-------|------------------|---------------------|
-| 73055 | ARMERO GUAYABAL  | ARMERO              |
-| 97777  | PAPUNAUA        | PAPUNAHUA |
-| 52203  | COLON (GENOVA)  | COLÓN |
-| 13468  | MOMPÓS          | SANTA CRUZ DE MOMPÓX |
-| 19548  | PIENDAMÓ        | PIENDAMÓ - TUNÍA |
-| 54001  | CÚCUTA          | SAN JOSÉ DE CÚCUTA |
-```
+
+|codmun |    sip          |      divipola 2018  |
+|-------|-----------------|---------------------|
+| 73055 | ARMERO GUAYABAL | ARMERO              |
+| 97777 | PAPUNAUA        | PAPUNAHUA           |
+| 52203 | COLON (GENOVA)  | COLÓN               |
+| 13468 | MOMPÓS          | SANTA CRUZ DE MOMPÓX|
+| 19548 | PIENDAMÓ        | PIENDAMÓ - TUNÍA    |
+| 54001 | CÚCUTA          | SAN JOSÉ DE CÚCUTA  |
 
 Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a usuarios) y se añadió a la migración.
 ```sql
