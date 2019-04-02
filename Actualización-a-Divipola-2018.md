@@ -1,5 +1,7 @@
-Describimos como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018,
-mediante la creación de una migración (db/migrate/20190331111015_actualiza_divipola_2018)
+Describimos a nivel técnico como se realizó la actualización de datos de SIP a los del DIVIPOLA 2018,
+mediante la creación de una migración (db/migrate/20190331111015_actualiza_divipola_2018).
+
+Puede consultar un resumen ejecutivo menos técnico: https://github.com/pasosdeJesus/sivel2/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-DIVIPOLA-2018
 
 # 1. Fuente de datos
 
