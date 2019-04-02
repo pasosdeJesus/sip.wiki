@@ -149,15 +149,18 @@ Que eran
 | 19548 | PIENDAMÓ        | PIENDAMÓ - TUNÍA    |
 | 54001 | CÚCUTA          | SAN JOSÉ DE CÚCUTA  |
 
-Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a usuarios) y se añadió a la migración.
-```sql
-UPDATE sip_municipio SET nombre='ARMERO (ARMERO GUAYABAL)' WHERE id='923';
-UPDATE sip_municipio SET nombre='PAPUNAHUA' WHERE id='1250';
-UPDATE sip_municipio SET nombre='COLÓN (GENOVA)' WHERE id='336';
-UPDATE sip_municipio SET nombre='SANTA CRUZ DE MOMPÓX (MOMPÓS)' WHERE id='787';
-UPDATE sip_municipio SET nombre='PIENDAMÓ - TUNÍA' WHERE id='916';
-UPDATE sip_municipio SET nombre='SAN JOSÉ DE CÚCUTA' WHERE id='32';
-```
+Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a 
+ usuarios) y se añadió a la migración para quedar:
+
+|codmun |    sip          |      divipola 2018  | sip 2019 |
+|-------|-----------------|---------------------|----------|
+| 73055 | ARMERO GUAYABAL | ARMERO              | ARMERO (ARMERO GUAYABAL) |
+| 97777 | PAPUNAUA        | PAPUNAHUA           | PAPUNAHUA | 
+| 52203 | COLON (GENOVA)  | COLÓN               | COLÓN |
+| 13468 | MOMPÓS          | SANTA CRUZ DE MOMPÓX| SANTA CRUZ DE MOMPÓX (MOMPÓS) |
+| 19548 | PIENDAMÓ        | PIENDAMÓ - TUNÍA    | PIENDAMÓ - TUNÍA | 
+| 54001 | CÚCUTA          | SAN JOSÉ DE CÚCUTA  | SAN JOSÉ DE CÚCUTA |
+
 
 # 6. Comparación de centros poblados con los de sip
 
