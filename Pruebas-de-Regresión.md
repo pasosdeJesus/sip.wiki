@@ -12,7 +12,7 @@ Se han implementado algunas pruebas con minitest a modelos, controladores y prue
   cd ../..
   bin/rails test
   ```
-* Si necesitas depurar pruebas puedes usar la gema `byebug`. Para eos quita el comentario que está antes de esa gema en el archivo `Gemfile`, ejecuta `bundle install`  y en la prueba donde quieres iniciar la depuración usa `byebug`
+* Si necesitas depurar pruebas puedes usar la gema `byebug`. Quita el comentario que está antes de esa gema en el archivo `Gemfile`, ejecuta `bundle install`  y en la prueba donde quieres iniciar la depuración usa `byebug`
 * Para ejecutar las pruebas de un solo archivo, por ejemplo las de `test/models/usuario_test.rb` usa:
   ```
   bin/rails test test/models/usuario_test.rb
