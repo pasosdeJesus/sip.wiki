@@ -5,11 +5,9 @@ Se han implementado algunas pruebas con minitest a modelos, controladores y prue
 * Crea una base de datos para pruebas:
 ``` sh
   cd test/dummy
-  RAILS_ENV=test rake db:drop
-  RAILS_ENV=test rake db:setup
-  RAILS_ENV=test rake sip:indices
+  RAILS_ENV=test bin/rails db:drop db:setup db:migrate sip:indices
 ```
 * Ejecuta las pruebas desde el directorio del motor con:
 ```sh
-  bundle exec rails test
+  bin/rails test
 ```
