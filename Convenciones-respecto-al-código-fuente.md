@@ -1,3 +1,9 @@
+En general adoptamos las de thoughtbot:
+https://github.com/thoughtbot/guides/tree/master/style
+
+A continuación enfatisamos o cambiamos algunas:
+
+
 # SQL
 
 * Tablas combinadas (Join tables), el nombre debe tener lo principal de las tablas que une, ordenadas alfabéticamente.
