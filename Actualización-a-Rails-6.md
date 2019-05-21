@@ -1,4 +1,18 @@
 
 Hemos notado:
-- que chosen-rails no tiene actividad desde Ago.2018 y no soporta rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Falta que alguien asuma el liderazgo de desarrollo de esta gema (con 118.581 descargas para la versión 1.8.7 https://rubygems.org/gems/chosen-rails/versions/1.8.7 ).  Provisionalmente hemos dejado el arreglo de rails-6 en una rama de una bifuración: https://github.com/vtamara/chosen-rails/tree/several-fixes.  
+- que chosen-rails no tiene actividad desde Ago.2018 y no soporta Rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Provisionalmente usar:
+```
+gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 'several-fixes'
+```
+- Nos parece oportuna la actualización para habilitar webpacker que da modularidad respecto a la tubería de recursos (assets) de rails:
+* Desde el directorio donde puede correr aplicación (/ en aplicaciones y test/dummy en motores) ejecutar:
+```sh
+CXX=c++ rails webpacker:install 
+```
+
+Opcional:
+
 - En aplicaciones donde se requiera más velocidad en generación de assets (a cambio de la estabilidad de sass-rails) podría cambiarse sass-rails por sassc-rails.  De hacerse sassc en adJ se puede compilar con:  CXX=c++ doas gem install --install-dir /var/www/bundler/ruby/2.6 sassc
+
+
+
