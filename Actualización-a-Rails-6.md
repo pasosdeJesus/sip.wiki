@@ -9,7 +9,7 @@ gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 
   2. Agregar en `Gemfile` la línea `gem 'webpacker'` y ejecutar `bundle install`
   3. Desde el directorio donde puede correr aplicación (/ en aplicaciones y test/dummy en motores) ejecutar:
   ```sh
-  CXX=c++ rails webpacker:install 
+  CXX=c++ bin/rails webpacker:install 
   ```
 
 Opcional:
