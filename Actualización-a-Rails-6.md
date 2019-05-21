@@ -5,12 +5,12 @@ Hemos notado:
 gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 'several-fixes'
 ```
 - Nos parece oportuno habilitar `webpacker` que da modularidad respecto a la tubería de recursos (assets) de rails.  Para iniciarlo:
-1. Instalar yarn
-2. Agregar en Gemfile `gem 'webpacker'` y ejecutar `bundle install`
-3. Desde el directorio donde puede correr aplicación (/ en aplicaciones y test/dummy en motores) ejecutar:
-```sh
-CXX=c++ rails webpacker:install 
-```
+  1. Instalar `yarn`
+  2. Agregar en `Gemfile` la línea `gem 'webpacker'` y ejecutar `bundle install`
+  3. Desde el directorio donde puede correr aplicación (/ en aplicaciones y test/dummy en motores) ejecutar:
+  ```sh
+  CXX=c++ rails webpacker:install 
+  ```
 
 Opcional:
 
