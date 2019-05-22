@@ -1,6 +1,6 @@
 
 Hemos notado:
-- La ejecución suele requerir que se establezca config.hosts, por ejemplo en `config/application.rb` agregando:
+- La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
   config.hosts << ENV['CONFIG_HOSTS']
   ```
