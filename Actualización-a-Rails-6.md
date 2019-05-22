@@ -1,7 +1,7 @@
 
 Hemos notado:
 
-- Incompatibilidad de la gema 'minitest-rails-capybara' que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con poltergeist (webdrivers no opera en OpenBSD/adJ), como está bien documentado en https://edgeguides.rubyonrails.org/testing.html
+- Incompatibilidad de la gema `minitest-rails-capybara` que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con `poltergeist` como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD).
 
 - La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
@@ -10,7 +10,7 @@ Hemos notado:
   y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
   `CONFIG_HOSTS=www.example.com bin/rails test`
 
-- Dado que Rails 6 usa `webpacker` como gema por omisión para manejar recursos Javascript, y que también puede manejar de manera modular otros recursos (como imagenes y hojas de estilo) y que facilita separar aplicación de interfaz de aplicación al lado del servidor, nos parece oportuno habilitarla y empezar a usarla:
+- Dado que Rails 6 usa `webpacker` como gema por omisión para manejar recursos Javascript, y que también puede manejar de manera modular otros recursos (como imagenes y hojas de estilo) para facilitar separar aplicación de interfaz de aplicación al lado del servidor, nos parece oportuno habilitarla y empezar a usarla:
   1. Instalar `yarn`
   2. Agregar en `Gemfile` la línea `gem 'webpacker'` y ejecutar `bundle install`
   3. Desde el directorio donde puede correr aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
