@@ -1,5 +1,6 @@
 
 Hemos notado:
+- Incompatibilidad de la gema 'minitest-rails-capybara' que ya no se debe requerir para pruebas, porque en Rails 6 se distinguen mejor pruebas de integración (entre controladores) y pruebas del sistema (interacción de un usuario con navegador), y las pruebas del sistema pueden usar webdrivers o poltergeist, como está bien documentado en https://edgeguides.rubyonrails.org/testing.html
 - La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
   config.hosts << ENV['CONFIG_HOSTS']
