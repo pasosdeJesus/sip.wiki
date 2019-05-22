@@ -1,27 +1,27 @@
 
 Hemos notado:
-- Incompatibilidad de la gema 'minitest-rails-capybara' que ya no se debe requerir para pruebas, porque en Rails 6 se distinguen mejor pruebas de integración (entre controladores) y pruebas del sistema (interacción de un usuario con navegador), y las pruebas del sistema pueden usar webdrivers o poltergeist, como está bien documentado en https://edgeguides.rubyonrails.org/testing.html
+
+- Incompatibilidad de la gema 'minitest-rails-capybara' que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con poltergeist (webdrivers no opera en OpenBSD/adJ), como está bien documentado en https://edgeguides.rubyonrails.org/testing.html
+
 - La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
   config.hosts << ENV['CONFIG_HOSTS']
   ```
   y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
   `CONFIG_HOSTS=www.example.com bin/rails test`
-- La gema `chosen-rails` no tiene actividad desde Ago.2018 y no soporta Rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Provisionalmente usar:
-  ```
-  gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 'several-fixes'
-  ```
-- Nos parece oportuno habilitar `webpacker` que da modularidad respecto a la tubería de recursos (assets) de rails.  Para iniciarlo:
+
+- Dado que Rails 6 usa `webpacker` como gema por omisión para manejar recursos Javascript, y que también puede manejar de manera modular otros recursos (como imagenes y hojas de estilo) y que facilita separar aplicación de interfaz de aplicación al lado del servidor, nos parece oportuno habilitarla y empezar a usarla:
   1. Instalar `yarn`
   2. Agregar en `Gemfile` la línea `gem 'webpacker'` y ejecutar `bundle install`
-  3. Desde el directorio donde puede correr aplicación (/ en aplicaciones y test/dummy en motores) ejecutar:
+  3. Desde el directorio donde puede correr aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
   ```sh
   CXX=c++ bin/rails webpacker:install 
   ```
-
-Opcional:
-
-- En aplicaciones donde se requiera más velocidad en generación de recursos (assets) (a cambio de la estabilidad de sass-rails) podría cambiarse `sass-rails` por `sassc-rails`.  De hacerse `sassc` en adJ se puede compilar con:  CXX=c++ doas gem install --install-dir /var/www/bundler/ruby/2.6 sassc
-
+  4. Agregar lo nuevo al repositorio git (excepto el contenido de node_modules).
+  Tras esto todo debe seguir operando porque el directorio `app/assets/` seguirá siendo manejado por sprockets.  Para realmente usar webpacker puede ir pasando y convirtiendo lo del directorio `/app/assets/javascript` a `app/javascript` (que por omisión es el directorio manejado por `webpacker`) así como ir remplazando gemas que sólo incluían javascript (como rails-jquery) o CSS (como bootstrap o font-awesome) por los paquetes npm manejados por yarn y webpacker.   Si incluso desea separar aún más la aplicación de la interfaz de la aplicación al lado del servidor, puede renombrar app/javascript por app/interfaz e ir pasando hojas de estilo e imágenes.   Ver detalles en  https://medium.com/@coorasse/goodbye-sprockets-welcome-webpacker-3-0-ff877fb8fa79
+- La gema `chosen-rails` no tiene actividad desde Ago.2018 y no soporta Rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Mientras la emplea con webpacker, provisionalmente usar:
+  ```
+  gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 'several-fixes'
+  ```
 
 
