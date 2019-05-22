@@ -20,7 +20,7 @@ Hemos notado:
 
 Opcional:
 
-- En aplicaciones donde se requiera más velocidad en generación de assets (a cambio de la estabilidad de sass-rails) podría cambiarse sass-rails por sassc-rails.  De hacerse sassc en adJ se puede compilar con:  CXX=c++ doas gem install --install-dir /var/www/bundler/ruby/2.6 sassc
+- En aplicaciones donde se requiera más velocidad en generación de recursos (assets) (a cambio de la estabilidad de sass-rails) podría cambiarse `sass-rails` por `sassc-rails`.  De hacerse `sassc` en adJ se puede compilar con:  CXX=c++ doas gem install --install-dir /var/www/bundler/ruby/2.6 sassc
 
 
 
