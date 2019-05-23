@@ -12,7 +12,7 @@
 
 2. Actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como 
    `config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb` y después
-   ejecutar:
+   ejecuta:
    ```sh
    bin/rails app:update
    ```
