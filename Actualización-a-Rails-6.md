@@ -59,7 +59,7 @@
 
 - La gema `minitest-rails-capybara` es incompatible con Rails 6 e innecesaria porque ya operan bien pruebas del sistema con Capybara,  `poltergeist` y PhantomJS como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD). El cambio se resume en https://chriskottom.com/blog/2017/04/full-stack-testing-with-rails-system-tests/.   Los cambios que hemos necesitado han sido pocos:
   1. El archivo `tests/test_helper` basta que sea:
-     ```
+     ```ruby
      # encoding: utf-8
 
      ENV['RAILS_ENV'] ||= 'test'
@@ -79,6 +79,37 @@
        end
      end
      ```
+     2. El archivo `test/application_system_test_case.rb`:
+     ```ruby
+     require "test_helper"
+     require 'capybara/poltergeist'
+     
+     class NilLogger
+         def puts * ; end
+     end
+     
+     class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
+     
+       driven_by :poltergeist, screen_size: [1400, 1400], options: { 
+         js_errors: true,
+         logger: NilLogger.new#,
+     #    phantomjs_logger: STDOUT,
+     #    phantomjs_options: ['--debug=true'],
+     #    debug: true 
+       }
+     
+       def setup
+     #    load "#{Rails.root}/db/seeds.rb"
+       end
+     
+       def teardown
+       end
+     
+     end
+     ```
+     3. En cada prueba del directorio `test/system` remplace `require "test_helper"` por 
+        `require 'application_system_test_case'` y la clase en lugar de descender de `ActionDispatch::IntegrationTest` 
+        debe descender de `ApplicationSystemTestCase`.  Si tiene, elimine `include Capybara::DSL`.
 
 - La gema `chosen-rails` no tiene actividad desde Ago.2018 y no soporta Rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Mientras la emplea con webpacker, provisionalmente usar:
   ```
