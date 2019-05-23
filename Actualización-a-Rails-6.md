@@ -1,7 +1,7 @@
 
 Hemos notado:
 
-- Incompatibilidad de la gema `minitest-rails-capybara` que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con `poltergeist` como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD).
+- Incompatibilidad de la gema `minitest-rails-capybara` que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con `poltergeist` como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD). El cambio se resume en https://chriskottom.com/blog/2017/04/full-stack-testing-with-rails-system-tests/
 
 - La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
