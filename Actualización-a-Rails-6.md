@@ -7,12 +7,13 @@ gem 'rails', '~> 6.0.0.rc1'
 En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica más adelante), cambiar aquellas que soportan rails 6 en algúna rama o repositorio diferente  (por ejemplo `chosen-rails` como se explica más adelante) hasta que funcione bien  `bundle update; bundle install`.
 
 Es recomendable después sacar copia de algunos archivos como (`config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb`) y ejecutar:
-
 ```sh
 bin/rails app:update
 ```
-
 Teniendo cuidado de mezclar los archivos en los que usted haya hechos configuraciones adicionales y remplazando los que no.
+
+Finalmente como en Rails 6 si funcionan bien las pruebas al sistema, si había hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevalas a `test/system` y modifiquelas (como se explica más adelante).
+
 
 Hemos notado:
 
