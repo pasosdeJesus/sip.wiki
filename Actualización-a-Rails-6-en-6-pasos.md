@@ -1,6 +1,4 @@
 
-# En 6 pasos
-
 1. Comienza por cambiar en tu `Gemfile` la versión de `rails` por ejemplo por:
    ```Gemfile
    gem 'rails', '~> 6.0.0.rc1'
