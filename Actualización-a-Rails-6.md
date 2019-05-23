@@ -1,6 +1,8 @@
 
 Comienza por cambiar en su `Gemfile` la versión de rails por ejemplo por:
+```Gemfile
 gem 'rails', '~> 6.0.0.rc1'
+```
 
 En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica más adelante), cambiar aquellas que soportan rails 6 en algúna rama o repositorio diferente  (por ejemplo `chosen-rails` como se explica más adelante) hasta que funcione bien  `bundle update; bundle install`.
 
