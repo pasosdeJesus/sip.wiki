@@ -15,7 +15,7 @@
   Teniendo cuidado de mezclar los archivos en los que hayas hecho configuraciones adicionales y remplazando los 
   que no.
 
-3. Como en Rails 6 si funcionan bien las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist y PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que operen bien:
+3. Como en Rails 6 si funcionan bien las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que operen bien:
   ```sh
   bin/rails test
   bin/rails test:system
