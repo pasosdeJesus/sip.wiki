@@ -5,37 +5,50 @@
    ```Gemfile
    gem 'rails', '~> 6.0.0.rc1'
    ```
-   En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica más adelante), cambiar aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo `chosen-rails` como se explica más adelante) hasta que funcione bien  
+   En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica 
+   más adelante), cambiar aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo 
+   `chosen-rails` como se explica más adelante) hasta que funcione bien  
    ```sh
    bundle update; bundle install
    ```
-2. Actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como `config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb` y después ejecutar:
-  ```sh
-  bin/rails app:update
-  ```
-  Teniendo cuidado de mezclar los archivos en los que hayas hecho configuraciones adicionales y remplazando los 
-  que no.   Si había usado antes `sdiff` puedes facilitarte el proceso de mezclado de cada para de archivos para que queden en `/tmp/s`(y copiar a medida que queden bien) iniciando con ```THOR_MERGE="sdiff -o /tmp/s" bin/rails app:update```
+
+2. Actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como 
+   `config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb` y después
+   ejecutar:
+   ```sh
+   bin/rails app:update
+   ```
+   Teniendo cuidado de mezclar los archivos en los que hayas hecho configuraciones adicionales y remplazando los 
+   que no.   Si había usado antes `sdiff` puedes facilitarte el proceso de mezclado de cada para de archivos para que 
+   queden en `/tmp/s`(y copiar a medida que queden bien) iniciando 
+   con ```THOR_MERGE="sdiff -o /tmp/s" bin/rails app:update```
 
 3. La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
-  ```
-  config.hosts << ENV['CONFIG_HOSTS'] ? ENV['CONFIG_HOSTS'] : '127.0.0.1'
-  ```
-  y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
-  `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema requerirán `CONFIG_HOSTS=www.example.com bin/rails test`).
+   ```
+   config.hosts << ENV['CONFIG_HOSTS'] ? ENV['CONFIG_HOSTS'] : '127.0.0.1'
+   ```
+   y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
+   `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema 
+   requerirán `CONFIG_HOSTS=www.example.com bin/rails test`).
 
-4. Como en Rails funcionan bien de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que operen bien:
-  ```sh
-  bin/rails test
-  bin/rails test:system
-  ```
+4. Como en Rails funcionan bien de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist 
+   y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el 
+   directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que 
+   operen bien:
+   ```sh
+   bin/rails test
+   bin/rails test:system
+   ```
 
-5. Como `webpacker` es la herramienta por omisión para manejar Javascript en Rails 6 es bueno comenzar a configurarla, para eso:
-  * Instala `yarn`
-  * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
-  * Desde el directorio donde puede corre la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
-  ```sh
-  CXX=c++ bin/rails webpacker:install 
-  ```
+5. Como `webpacker` es la herramienta por omisión para manejar Javascript en Rails 6 es bueno comenzar a configurarla, 
+   para eso:
+   * Instala `yarn`
+   * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
+   * Desde el directorio donde puede corre la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
+     ```sh
+     CXX=c++ bin/rails webpacker:install 
+     ```
+
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
 
