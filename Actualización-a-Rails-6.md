@@ -24,7 +24,7 @@
   y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
   `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema requerirán `CONFIG_HOSTS=www.example.com bin/rails test`).
 
-4. Como en Rails 6 si funcionan bien las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que operen bien:
+4. Como en Rails funcionan bien de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que operen bien:
   ```sh
   bin/rails test
   bin/rails test:system
