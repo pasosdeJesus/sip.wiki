@@ -5,8 +5,8 @@
    ```Gemfile
    gem 'rails', '~> 6.0.0.rc1'
    ```
-   En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica 
-   más adelante), cambiar aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo 
+   En el mismo archivo quita gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica 
+   más adelante), cambia aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo 
    `chosen-rails` como se explica más adelante) hasta que funcione bien  
    ```sh
    bundle update; bundle install
@@ -19,7 +19,7 @@
    bin/rails app:update
    ```
    Teniendo cuidado de mezclar los archivos en los que hayas hecho configuraciones adicionales y remplazando los 
-   que no.   Si había usado antes `sdiff` puedes facilitarte el proceso de mezclado de cada para de archivos para que 
+   que no.   Si habías usado antes `sdiff` puedes facilitarte el proceso de mezclado de cada par de archivos para que 
    queden en `/tmp/s`(y copiar a medida que queden bien) iniciando 
    con ```THOR_MERGE="sdiff -o /tmp/s" bin/rails app:update```
 
@@ -31,7 +31,7 @@
    `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema 
    requerirán `CONFIG_HOSTS=www.example.com bin/rails test`).
 
-4. Como en Rails funcionan bien de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist 
+4. Como en Rails 6 funcionan de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist 
    y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el 
    directorio `test/integration` muevelas a `test/system` y modificalas (como se explica más adelante) hasta que 
    operen bien:
