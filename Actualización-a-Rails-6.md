@@ -1,4 +1,6 @@
 
+# En 6 pasos
+
 1. Comienza por cambiar en tu `Gemfile` la versión de `rails` por ejemplo por:
   ```Gemfile
   gem 'rails', '~> 6.0.0.rc1'
@@ -39,12 +41,12 @@
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
 
-Anotaciones:
+# Anotaciones:
 
 - `webpacker` da más modularidad que la tubería de recursos (assets pipeline o sprockets) y no sólo permite manejar javascript sino otros recursos (como imagenes y hojas de estilo).  Esto facilita separar aplicación de interfaz de aplicación al lado del servidor y tener a disposición los paquetes npm al lado de la interfaz (como react, vue y demás) así como las herramientas de javascript para manejarlas (como yarn, babel y demás).  
-  En todo caso la tubería de recursos (assets pipeline) sigue operando en Rails 6 con todo lo que deje en el directorio `app/assets/`.  Para realmente usar webpacker puede ir pasando y convirtiendo lo del directorio `/app/assets/javascript` a `app/javascript` (que por omisión es el directorio manejado por `webpacker`) así como ir remplazando gemas que sólo incluían javascript (como rails-jquery) o CSS (como bootstrap o font-awesome) por los paquetes npm manejados por yarn y webpacker.   Si incluso desea separar aún más la aplicación de la interfaz de la aplicación al lado del servidor, puede renombrar app/javascript por app/interfaz e ir pasando hojas de estilo e imágenes.   Ver detalles en  https://medium.com/@coorasse/goodbye-sprockets-welcome-webpacker-3-0-ff877fb8fa79
+  En todo caso la tubería de recursos (assets pipeline) sigue operando en Rails 6 con todo lo que dejes en el directorio `app/assets/`.  Para realmente usar webpacker puedes ir pasando y convirtiendo lo del directorio `/app/assets/javascript` a `app/javascript` (que por omisión es el directorio manejado por `webpacker`) así como ir remplazando gemas que sólo incluían javascript (como rails-jquery) o CSS (como bootstrap o font-awesome) por los paquetes npm manejados por `yarn` y `webpacker`.   Si incluso deseas separar aún más la aplicación de la interfaz de la aplicación al lado del servidor, puedes renombrar `app/javascript` por ejemplo por `app/interfaz` e ir pasando hojas de estilo e imágenes.   Ver detalles en  https://medium.com/@coorasse/goodbye-sprockets-welcome-webpacker-3-0-ff877fb8fa79
 
-- Incompatibilidad de la gema `minitest-rails-capybara` que ya no se debe requerir para pruebas, porque en Rails 6 operan bien pruebas del sistema con `poltergeist` como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD). El cambio se resume en https://chriskottom.com/blog/2017/04/full-stack-testing-with-rails-system-tests/
+- La gema `minitest-rails-capybara` es incompatible con Rails 6 e innecesaria porque ya operan bien pruebas del sistema con Capybara,  `poltergeist` y PhantomJS como está bien documentado en <https://edgeguides.rubyonrails.org/testing.html> (la gema `webdrivers` inicialmente no tiene soporte para OpenBSD). El cambio se resume en https://chriskottom.com/blog/2017/04/full-stack-testing-with-rails-system-tests/
 
 
 - La gema `chosen-rails` no tiene actividad desde Ago.2018 y no soporta Rails 6 (ver https://github.com/varyonic/chosen-rails/commit/48c457fc9ef1c4c573b4dcdb9dc07034b46ed6b4) y podría tener otros problemas que no están siendo atendidos. Mientras la emplea con webpacker, provisionalmente usar:
