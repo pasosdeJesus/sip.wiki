@@ -35,7 +35,7 @@
    operen bien:
    ```sh
    bin/rails test
-   bin/rails test:system
+   CONFIG_HOSTS=127.0.0.1 bin/rails test:system
    ```
 
 5. Como `webpacker` es la herramienta por omisión para manejar Javascript en Rails 6 es bueno comenzar a configurarla, 
