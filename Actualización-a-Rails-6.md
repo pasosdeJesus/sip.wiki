@@ -5,7 +5,7 @@
   ```
   En el mismo archivo quitar gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica más adelante), cambiar aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo `chosen-rails` como se explica más adelante) hasta que funcione bien  
   ```sh
-  bundle update; bundle install`
+  bundle update; bundle install
   ```
 
 2. Actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como `config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb` y después ejecutar:
