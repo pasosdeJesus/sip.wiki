@@ -5,10 +5,10 @@ Hemos notado:
 
 - La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
   ```
-  config.hosts << ENV['CONFIG_HOSTS']
+  config.hosts << ENV['CONFIG_HOSTS'] ? ENV['CONFIG_HOSTS'] : '127.0.0.1'
   ```
   y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
-  `CONFIG_HOSTS=www.example.com bin/rails test`
+  `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema requerirán (CONFIG_HOSTS=www.example.com bin/rails test`)
 
 - Dado que Rails 6 usa `webpacker` como gema por omisión para manejar recursos Javascript, y que también puede manejar de manera modular otros recursos (como imagenes y hojas de estilo) para facilitar separar aplicación de interfaz de aplicación al lado del servidor, nos parece oportuno habilitarla y empezar a usarla:
   1. Instalar `yarn`
