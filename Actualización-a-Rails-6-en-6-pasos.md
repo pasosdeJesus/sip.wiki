@@ -43,6 +43,7 @@
    * Instala `yarn`: con  
      ```sh
      ftp -o- https://yarnpkg.com/install.sh | bash
+     . $HOME/.profile
      ```
    * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
    * Desde el directorio donde puede corre la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
