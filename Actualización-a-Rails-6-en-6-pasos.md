@@ -40,7 +40,10 @@
 
 5. Como `webpacker` es la herramienta por omisión para manejar Javascript en Rails 6 es bueno comenzar a configurarla, 
    para eso:
-   * Instala `yarn`
+   * Instala `yarn`: con  
+     ```sh
+     ftp -o- https://yarnpkg.com/install.sh | bash
+     ```
    * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
    * Desde el directorio donde puede corre la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
      ```sh
