@@ -23,7 +23,7 @@
 
 3. La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
    ```
-   config.hosts << ENV['CONFIG_HOSTS'] ? ENV['CONFIG_HOSTS'] : '127.0.0.1'
+   config.hosts << ENV['CONFIG_HOSTS'] || '127.0.0.1'
    ```
    y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
    `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema 
