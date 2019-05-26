@@ -10,7 +10,7 @@
    bundle update; bundle install
    ```
 
-2. Actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como 
+2. Desde directorio con aplicación (i.e test/dummy en caso de motores o / en caso de aplicaciones), actualiza binarios y archivos de configuración, aunque antes es recomendable sacar copia de algunos archivos como 
    `config/application.rb`, `config/routes.rb`, `config/environment.rb`, `config/initializers/inflectors.rb` y después
    ejecuta:
    ```sh
