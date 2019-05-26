@@ -55,7 +55,7 @@
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
 
-Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5, puedes emplear la rama rails5 de sip que ha quedado en Rails 5.
+Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5, puedes dejarla temporalmente en Rails 5 empleando la rama rails5 de sip.
 
 
 # Anotaciones:
