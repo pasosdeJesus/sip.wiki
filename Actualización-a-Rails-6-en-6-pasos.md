@@ -42,7 +42,7 @@
    para eso:
    * Instala `yarn`: con  
      ```sh
-     doas gem install bash
+     doas pkg_add install bash
      ftp -o- https://yarnpkg.com/install.sh | bash
      . $HOME/.profile
      ```
