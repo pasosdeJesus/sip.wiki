@@ -55,6 +55,9 @@
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
 
+Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5, puedes emplear la rama rails5 de sip que ha quedado en Rails 5.
+
+
 # Anotaciones:
 
 - `webpacker` da más modularidad que la tubería de recursos (assets pipeline o sprockets) y no sólo permite manejar javascript sino otros recursos (como imagenes y hojas de estilo).  Esto facilita separar aplicación de interfaz de aplicación al lado del servidor y tener a disposición los paquetes npm al lado de la interfaz (como react, vue y demás) así como las herramientas de javascript para manejarlas (como node.js, yarn y demás).  
