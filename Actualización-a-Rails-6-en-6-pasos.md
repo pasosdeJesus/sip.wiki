@@ -1,4 +1,4 @@
-Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos (o incluso menos).
+Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos:
 
 1. Comienza por cambiar en tu `Gemfile` la versión de `rails` por ejemplo por:
    ```Gemfile
@@ -55,6 +55,8 @@ Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos (o inclus
 
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
+
+Revisa otras sugerencias en: <https://guides.rubyonrails.org/upgrading_ruby_on_rails.html>
 
 Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5, puedes dejarla temporalmente en Rails 5 empleando la rama `rails5` de sip.
 
