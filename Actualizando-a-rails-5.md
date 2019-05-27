@@ -23,6 +23,8 @@ por
 require_relative 'boot'
 ```
 
+En el archivo `config/initializers/new_framework_defaults.rb` quedarán varias líneas en false, que debe ir poniendo en true y probando a medida que cambia.
+
 ## Modelos
 De ```config/application.rb``` se ha eliminado
 ```
