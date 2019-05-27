@@ -26,8 +26,8 @@
    config.hosts << ENV['CONFIG_HOSTS'] || '127.0.0.1'
    ```
    y ejecutando servidor de desarrollo con `CONFIG_HOSTS=mi.servidor.org bin/rails s`, pruebas con
-   `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas al sistema 
-   y de integración requerirán `CONFIG_HOSTS=www.example.com bin/rails test`).
+   `CONFIG_HOSTS=127.0.0.1 bin/rails test` (algunas pruebas
+    requieren `CONFIG_HOSTS=www.example.com bin/rails test`).
 
 4. Como en Rails 6 funcionan de manera nativa las pruebas al sistema (en adJ/OpenBSD con el controlador poltergeist 
    y el navegador headless PhantomJS), si habías hecho pruebas con `minitest-rails-capybara` por ejemplo en el 
