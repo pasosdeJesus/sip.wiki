@@ -1,6 +1,6 @@
 Algunas ayudas que nos han facilitado migrar motores y aplicaciones basadas en sip a Rails 5:
 
-##General
+## General
 Antes de modificar ```Gemfile``` con
 
 ```
