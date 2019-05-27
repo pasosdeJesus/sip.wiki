@@ -1,3 +1,4 @@
+Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos (o incluso menos).
 
 1. Comienza por cambiar en tu `Gemfile` la versión de `rails` por ejemplo por:
    ```Gemfile
