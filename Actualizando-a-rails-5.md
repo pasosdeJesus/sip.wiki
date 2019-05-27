@@ -29,6 +29,8 @@ De ```config/application.rb``` se ha eliminado
 config.active_record.raise_in_transactional_callbacks = true
 ```
 
+Tardecito pero notamos que desde Rails 5 las asociaciones belongs_to que pueden ser NULL deben tener optional: true.  Ver https://blog.bigbinary.com/2016/02/15/rails-5-makes-belong-to-association-required-by-default.html
+
 ## Controladores
 ```before_filter``` se puede cambiar directo por ```before_action```
 
