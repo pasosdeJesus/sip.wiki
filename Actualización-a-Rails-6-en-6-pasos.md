@@ -19,7 +19,7 @@
    Teniendo cuidado de mezclar los archivos en los que hayas hecho configuraciones adicionales y remplazando los 
    que no.   Si habías usado antes `sdiff` puedes facilitarte el proceso de mezclado de cada par de archivos para que 
    queden en `/tmp/s`(y copiar a medida que queden bien) iniciando 
-   con ```THOR_MERGE="sdiff -o /tmp/s" bin/rails app:update```
+   con ```THOR_MERGE="sdiff -o /tmp/s" bin/rails app:update```.  Este procedimiento dejará entre otros un archivo `config/initializers/new_framework_defaults_6_0.rb` en el que podrían deshabilitarse algunas características nuevas de Rails 6 --por omisión todas están habilitadas.
 
 3. La ejecución suele requerir que se establezca `config.hosts`, por ejemplo en `config/application.rb` agregando:
    ```
