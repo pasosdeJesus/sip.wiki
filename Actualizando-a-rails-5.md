@@ -87,5 +87,3 @@ Nos ha ido bien empleando puma en lugar de webrick.  Para esto ha bastado
 1. Incluir ```gem 'puma'``` en ```Gemfile```
 2. En directorio de aplicación copiar ```config/puma.rb``` de otra aplicación Rails 5.
 
-
-##Producción
