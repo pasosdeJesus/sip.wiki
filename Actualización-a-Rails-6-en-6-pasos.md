@@ -131,6 +131,13 @@ Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5,
     ```
     $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)   
     ```
+    de hecho ese archivo completo debe ser:
+    ```
+    ENV['BUNDLE_GEMFILE'] ||= File.expand_path('../../../../Gemfile', __FILE__)
+    require 'bundler/setup' 
+    require 'bootsnap/setup'
+    $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)   
+    ```
   - block in load_missing_constant': uninitialized constant .., requiere en `test/dummy/config/application.rb`:
     ```
     require 'sal7711_web'
