@@ -131,8 +131,8 @@ Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5,
     ```
     $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)   
     ```
- - block in load_missing_constant': uninitialized constant .., requiere en `test/dummy/config/application.rb`:
-   ```
-   require 'sal7711_web'
-   ```
+  - block in load_missing_constant': uninitialized constant .., requiere en `test/dummy/config/application.rb`:
+    ```
+    require 'sal7711_web'
+    ```
  
