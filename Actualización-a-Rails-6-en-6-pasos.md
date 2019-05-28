@@ -125,10 +125,14 @@ Si tienes problemas para actualizar tu aplicación que depende de sip a Rails 5,
   gem 'chosen-rails', git: 'https://github.com/vtamara/chosen-rails.git', branch: 'several-fixes'
   ```
 
-- En motores hemos notado que suelen producirse errores de inclusiones como:
-  -  cannot load such file ..., requiere que `test/dummy/config/boot.rb` termine con: 
-```
-$LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)
-```
-- 
-
+- En motores hemos notado que suelen producirse errores tan sólo ejecutando `bin/rails` si faltan algunas líneas
+  en algunos archivos de configuración:
+  - cannot load such file ..., requiere que `test/dummy/config/boot.rb` termine con: 
+    ```
+    $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)   
+    ```
+ - block in load_missing_constant': uninitialized constant .., requiere en `test/dummy/config/application.rb`:
+   ```
+   require 'sal7711_web'
+   ```
+ 
