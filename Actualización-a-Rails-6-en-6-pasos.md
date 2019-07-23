@@ -48,7 +48,7 @@ Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos:
      . $HOME/.profile
      ```
    * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
-   * Desde el directorio donde puede corre la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
+   * Desde el directorio donde puede correr la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
      ```sh
      CXX=c++ bin/rails webpacker:install 
      ```
