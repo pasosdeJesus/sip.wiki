@@ -52,7 +52,15 @@ Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos:
      ```sh
      CXX=c++ bin/rails webpacker:install 
      ```
-
+     Ten en cuenta que al empezar a usar webpacker con regularidad deberás ejecutar:
+     ```sh
+     CXX=c++ yarn upgrade 
+     ```
+     para actualizar dependencias javascript y 
+     ```sh
+     CXX=c++ yarn install 
+     ```
+     para instalar dependencias javascript recientes.
 6. Agrega lo nuevo al repositorio git (excepto el contenido de `node_modules`).
 
 
