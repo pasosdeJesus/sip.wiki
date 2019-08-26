@@ -1,6 +1,6 @@
 La función de webpacker y sprockets es la misma: desplegar junto con el HTML de su aplicación los recursos javascript, CSS e imagenes que esta requiere. 
 
-sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta `webpack`, la cual es más estándar en el mundo Javascript y da más modularidad. Por esto el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker.
+sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) los módulos que una aplicación javascript ES6 puede emplear. Por esto el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker.
 
 webpacker despliega recursos como packs que son módulos, que compila en el directorio `public/packs` a partir de fuentes Javascript, CSS e imagenes disponibles en `app/javascript` y en `node_modules`. 
 `app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
@@ -34,11 +34,12 @@ Que agregará los siguientes directorios y archivos:
 
 * Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
    * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install`
-   * En `app/javascript/packs/application.js` se agregará: 
+   * En `app/javascript/packs/application.js` se agregará código para cargar módulos (en notación ) 
         ```
         require("trix")
         require("@rails/actiontext")
         ```
+  puede ver más sobre el sistema de módulos en ES6 en https://hacks.mozilla.org/2015/08/es6-in-depth-modules/
   * Se creará el archivo `app/assets/stylesheets/actiontext.scss` que permite sobrecargar estilo por omisión de trix.  Que se carga mediante sprockets con:
 ```
 //= require trix/dist/trix
