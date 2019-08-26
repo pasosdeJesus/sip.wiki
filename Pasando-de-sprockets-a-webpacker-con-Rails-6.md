@@ -1,6 +1,16 @@
+La función de webpacker y sprockets es la misma: desplegar junto con la aplicación requerida por el navegador los recursos javascript, CSS e imagenes que esta requiere. 
+
+sprockets y la tubería de recursos es histórica de rails, pero `webpacker` es una gema que usa la herramienta `webpack` que es más estándar en el mundo Javascript y da más modularidad por lo cual Rails y las aplicaciones sobre Rails están migrando a webpacker.
+
+webpacker despliega recursos como packs que son módulos, que compila en el directorio `public/packs` a partir de fuentes Javascript, CSS e imagenes disponibles en `app/javascript` y en `node_modules`. 
+`app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
+ requeridos por sus fuentes y manejados por `yarn`.
+
+
 # Ejemplo mínimo con trix
 
 En rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
+
 * Asegure que webpacker y yarn ya están configurados, ver por ejemplo <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Rails-6-en-6-pasos> para asegurar que puede ejecutar:
   ```
   CXX=c++ bin/rails webpacker:install
