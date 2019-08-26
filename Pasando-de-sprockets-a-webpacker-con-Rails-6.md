@@ -33,7 +33,7 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
   | node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados con `CXX=c++ yarn install` | 
 
 * Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
-   * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install`
+   * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install` que descargará la versión 1.0.0 en `node_modules/trix/`
    * En `app/javascript/packs/application.js` se agregará código para cargar módulos (en notación ) 
         ```
         require("trix")
