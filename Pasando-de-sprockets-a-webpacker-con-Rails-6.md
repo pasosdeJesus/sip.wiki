@@ -6,6 +6,7 @@ En rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
   CXX=c++ bin/rails webpacker:install
   ```
 Que agregará los siguientes directorios y archivos:
+
 | Tables        | Are           | 
 | ------------- |:--------------|
 | config/webpacker.yml | Cofiguración de webpacker |
