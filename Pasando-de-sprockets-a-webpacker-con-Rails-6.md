@@ -48,3 +48,7 @@ Que agregará los siguientes directorios y archivos:
        ```
        Rails.application.config.assets.paths << Rails.root.join('node_modules')
        ```
+* En su archivo de layout, digamos `app/layouts/application.html.erb` de cargar la aplicación y los packs compilados con webpack con:
+```
+<%= javascript_pack_tag 'application' %><%= javascript_pack_tag 'application' %>
+```
