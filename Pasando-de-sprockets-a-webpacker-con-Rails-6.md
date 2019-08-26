@@ -33,13 +33,18 @@ Que agregará los siguientes directorios y archivos:
 | node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados con `CXX=c++ yarn install` | 
 
 * Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
-   * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`
+   * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install`
    * En `app/javascript/packs/application.js` se agregará: 
         ```
         require("trix")
         require("@rails/actiontext")
         ```
-*  En `config/initializers/assets.rb` agregar:
+  * Se creará el archivo `app/assets/stylesheets/actiontext.scss` que permite sobrecargar estilo por omisión de trix.  Que se carga mediante sprockets con:
+```
+//= require trix/dist/trix
+```
+*  Como el CSS por omisión del paquete Javascript trix, se carga con sprockets, es necesario agregar en 
+ `config/initializers/assets.rb`:
        ```
        Rails.application.config.assets.paths << Rails.root.join('node_modules')
        ```
