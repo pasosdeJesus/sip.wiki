@@ -12,6 +12,7 @@ Que agregará los siguientes directorios y archivos:
 | config/webpack/development.js |  Configuración de webpack en sitio de desarrolo | 
 | config/webpack/environment.js | Configuración de webpack común |
 | config/webpack/production.js |  Configuración de webpack en sitio de producción |
+
   | config/webpack/test.js |  Configuración de webpack en sitio de prueba |
   | postcss.config.js |  |
   | babel.config.js |  |
