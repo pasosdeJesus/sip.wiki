@@ -8,16 +8,16 @@ En rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
 Que agregará los siguientes directorios y archivos:
 
   | config/webpacker.yml | Cofiguración de webpacker |
-  | config/webpack/development.js |  | 
-  | config/webpack/environment.js |  |
-  | config/webpack/production.js |  |
-  | config/webpack/test.js |  |
+  | config/webpack/development.js |  Configuración de webpack en sitio de desarrolo | 
+  | config/webpack/environment.js | Configuración de webpack común |
+  | config/webpack/production.js |  Configuración de webpack en sitio de producción |
+  | config/webpack/test.js |  Configuración de webpack en sitio de prueba |
   | postcss.config.js |  |
   | babel.config.js |  |
   | .browserslistrc |  |
   | app/javascript |  |
-  | packages.json | |
-  -------------------
+  | packages.json | Paquete javascript, inicia con paquete webpacker |
+
   
   CXX=c++ yarn install 
   ```
