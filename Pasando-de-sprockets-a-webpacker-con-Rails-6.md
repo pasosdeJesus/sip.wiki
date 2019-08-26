@@ -7,9 +7,9 @@ webpacker despliega recursos como packs que son módulos, que compila en el dire
  requeridos por sus fuentes y manejados por `yarn`.
 
 
-# Ejemplo mínimo con trix
+# Ejemplo mínimo con Action Text
 
-En rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
+En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
 
 * Asegure que webpacker y yarn ya están configurados, ver por ejemplo <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Rails-6-en-6-pasos> para asegurar que puede ejecutar:
   ```
@@ -21,16 +21,19 @@ En rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
   | ------------- |:--------------|
   | config/webpacker.yml | Cofiguración de webpacker |
   | config/webpack/development.js |  Configuración de webpack en sitio de desarrolo | 
-| config/webpack/environment.js | Configuración de webpack común |
-| config/webpack/production.js |  Configuración de webpack en sitio de producción |
-| config/webpack/test.js |  Configuración de webpack en sitio de prueba |
-| postcss.config.js | Configuración del cargador PostCSS |
-| babel.config.js |  Configuración de paquete babel usado para soportar ES-6|
-| .browserslistrc | Lista navegadores objetivo de la aplicación |
-| app/javascript | Directorio donde pueden ubicar su aplicación JS o packs que requiera |
-| app/javascript/packs/application.js | Referencia packs de webpacker por desplegar | 
-| packages.json | Declara paquetes javascript requeridos y versión de cada. Inicia con paquete `webpacker`.  Podrá actualizar versión de todos con CXX=c++ yarn upgrade.  Se agregan paquetes con `yarn add *paquete*` y se eliminan con `yarn remove *paquete*` |
-| node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados con `CXX=c++ yarn install` | 
+  | config/webpack/environment.js | Configuración de webpack común |  
+  | config/webpack/production.js |  Configuración de webpack en sitio de producción |
+  | config/webpack/test.js |  Configuración de webpack en sitio de prueba |  
+  | postcss.config.js | Configuración del cargador PostCSS |
+  | babel.config.js |  Configuración de paquete babel usado para soportar ES-6|
+  | .browserslistrc | Lista navegadores objetivo de la aplicación |
+  | app/javascript | Directorio donde pueden ubicar su aplicación JS o packs que requiera |
+  | app/javascript/packs/application.js | Referencia packs de webpacker por desplegar | 
+  | packages.json | Declara paquetes javascript requeridos y versión de cada. Inicia con paquete 
+  `webpacker`.  Podrá actualizar versión de todos con CXX=c++ yarn upgrade.  Se agregan paquetes con 
+  `yarn add *paquete*` y se eliminan con `yarn remove *paquete*` |
+  | node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados 
+  con `CXX=c++ yarn install` | 
 
 * Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
    * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install`
