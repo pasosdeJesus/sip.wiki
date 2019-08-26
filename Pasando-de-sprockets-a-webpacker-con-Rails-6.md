@@ -1,6 +1,6 @@
-La función de webpacker y sprockets es la misma: desplegar junto con la aplicación requerida por el navegador los recursos javascript, CSS e imagenes que esta requiere. 
+La función de webpacker y sprockets es la misma: desplegar junto con el HTML de su aplicación los recursos javascript, CSS e imagenes que esta requiere. 
 
-sprockets y la tubería de recursos es histórica de rails, pero `webpacker` es una gema que usa la herramienta `webpack` que es más estándar en el mundo Javascript y da más modularidad por lo cual Rails y las aplicaciones sobre Rails están migrando a webpacker.
+sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta `webpack`, la cual es más estándar en el mundo Javascript y da más modularidad. Por esto el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker.
 
 webpacker despliega recursos como packs que son módulos, que compila en el directorio `public/packs` a partir de fuentes Javascript, CSS e imagenes disponibles en `app/javascript` y en `node_modules`. 
 `app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
