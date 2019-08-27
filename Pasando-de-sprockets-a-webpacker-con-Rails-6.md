@@ -11,8 +11,11 @@ webpacker despliega recursos como packs que son módulos, que compila en el dire
 
 En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
 
-* Asegure que webpacker y yarn ya están configurados, ver por ejemplo <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Rails-6-en-6-pasos> para asegurar que puede ejecutar:
+* Asegure que webpacker y yarn operan.  Como se describe en <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Rails-6-en-6-pasos>:
   ```
+  doas pkg_add install bash
+  ftp -o- https://yarnpkg.com/install.sh | bash 
+  . $HOME/.profile
   CXX=c++ bin/rails webpacker:install
   ```
   Que agregará los siguientes directorios y archivos:
