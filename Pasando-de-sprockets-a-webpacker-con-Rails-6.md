@@ -54,5 +54,5 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
        ```
 * En su archivo de layout, digamos `app/layouts/application.html.erb` recuerde cargar la aplicación javascript y los packs compilados con webpack con:
 ```
-<%= javascript_pack_tag 'application' %><%= javascript_pack_tag 'application' %>
+<%= javascript_pack_tag 'application' %>
 ```
