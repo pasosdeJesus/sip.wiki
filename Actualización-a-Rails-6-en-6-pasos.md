@@ -2,7 +2,7 @@ Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos:
 
 1. Comienza por cambiar en tu `Gemfile` la versión de `rails` por ejemplo por:
    ```Gemfile
-   gem 'rails', '~> 6.0.0.rc1'
+   gem 'rails', '~> 6.0.0'
    ```
    En el mismo archivo quita gemas que ya no se necesitan en Rails 6 (como `minitest-rails-capybara` que se explica 
    más adelante), cambia aquellas que soportan Rails 6 en algúna rama o repositorio diferente  (por ejemplo 
