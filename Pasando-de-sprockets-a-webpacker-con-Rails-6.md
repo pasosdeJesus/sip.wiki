@@ -43,11 +43,11 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
         require("@rails/actiontext")
         ```
   puede ver más sobre el sistema de módulos en ES6 en https://hacks.mozilla.org/2015/08/es6-in-depth-modules/ y sobre módulos com CommonJS en https://blog.risingstack.com/node-js-at-scale-module-system-commonjs-require/. 
-  * Se creará el archivo `app/assets/stylesheets/actiontext.scss` que permite sobrecargar estilo por omisión de trix.  Que se carga mediante sprockets con:
+  * Se creará el archivo `app/assets/stylesheets/actiontext.scss` que permite sobrecargar estilo por omisión de `trix`.  Que se carga mediante sprockets con:
 ```
 //= require trix/dist/trix
 ```
-*  Como el CSS por omisión del paquete Javascript trix, se carga con sprockets, es necesario agregar en 
+*  Como el CSS por omisión del paquete Javascript `trix`, se carga con `sprockets`, es necesario agregar en 
  `config/initializers/assets.rb`:
        ```
        Rails.application.config.assets.paths << Rails.root.join('node_modules')
