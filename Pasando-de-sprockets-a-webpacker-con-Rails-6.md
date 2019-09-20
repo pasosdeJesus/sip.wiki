@@ -32,7 +32,7 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
   | .browserslistrc | Lista navegadores objetivo de la aplicación |
   | app/javascript | Directorio donde pueden ubicar su aplicación JS o packs que requiera |
   | app/javascript/packs/application.js | Referencia packs de webpacker por desplegar | 
-  | packages.json | Declara paquetes javascript requeridos y versión de cada. Inicia con paquete `webpacker`.  Podrá actualizar versión de todos con CXX=c++ yarn upgrade.  Se agregan paquetes con `yarn add *paquete*` y se eliminan con `yarn remove *paquete*` |
+  | packages.json | Declara paquetes javascript requeridos y versión de cada. Inicia con paquete `webpacker`.  Podrá actualizar versión de todos con `CXX=c++ yarn upgrade`.  Se agregan paquetes con `yarn add __paquete__` y se eliminan con `yarn remove *paquete*` |
   | node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados con `CXX=c++ yarn install` | 
 
 * Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
