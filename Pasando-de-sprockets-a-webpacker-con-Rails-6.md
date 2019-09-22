@@ -3,7 +3,7 @@ La función de webpacker y sprockets es la misma: desplegar junto con cada pági
 sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) los módulos que una aplicación Javascript pueda emplear, logrando de esta forma implementar el sistema de módulos en Javascript para navegadores. Por esto el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker.
 
 webpacker despliega recursos como *packs* que son módulos, que compila en el directorio `public/packs` a partir de fuentes Javascript, CSS e imagenes disponibles en `app/javascript` y en `node_modules`. 
-`app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
+El directorio `app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
  requeridos por sus fuentes y manejados por `yarn`.
 
 
@@ -35,7 +35,7 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
   | packages.json | Declara paquetes javascript requeridos y versión de cada. Inicia con paquete `webpacker`.  Podrá actualizar versión de todos con `CXX=c++ yarn upgrade`.  Se agregan paquetes con `yarn add paquete` y se eliminan con `yarn remove paquete` |
   | node_modules | Directorio donde quedan los paquetes JS declarados en `packages.json` y descargados con `CXX=c++ yarn install` | 
 
-* Como se explica en las guias de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
+* Como se explica en las guías de rails (https://edgeguides.rubyonrails.org/action_text_overview.html), ejecute: `rails action_text:install` y corra migraciones `bin/rails db:migrate`.  Con esto se realizarán entre otros los siguientes cambios:
    * En `packages.json` al diccionario del atributo `dependencies` se añadirá  `"trix": "^1.0.0"`. Recuerde ejecutar `CXX=c++ yarn install` que descargará la versión 1.0.0 en `node_modules/trix/`
    * En `app/javascript/packs/application.js` se agregará código para cargar módulos (en notación de CommonJS) 
         ```
