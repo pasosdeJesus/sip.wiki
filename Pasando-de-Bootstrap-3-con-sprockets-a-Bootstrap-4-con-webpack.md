@@ -1,8 +1,8 @@
 Es un cambio complejo porque requiere varios niveles de cambio:
+
 1. A nivel de experiencia de usuario, comenzando con tipografía por omisión de 16px (mientras que en bs3 era 14px).
-1. A nivel de forma de despligue para usar webpack.  
-2. A nivel de plantillas ERB pues ya no hay 
-2. A nivel de fuentes HTML y CSS porque varios aspectos de Bootstrap cambiaron
-
-
-, ver https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm
+2. A nivel de temas en sip, pues queremos adoptar más las posibilidades de temas de Bootstrap 4: https://getbootstrap.com/docs/4.3/getting-started/theming/
+3. A nivel de elementos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
+4. A nivel de forma en la que se trasmiten páginas y sus CSS y Javascript, pues aunque hay una gema para bootstrap 4 que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
+5. A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.
+6. A nivel de fuentes HTML y CSS porque varios aspectos de Bootstrap cambiaron
