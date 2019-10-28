@@ -5,3 +5,39 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 3. A nivel de elementos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
 4. A nivel de forma en la que se trasmiten páginas y sus CSS y Javascript, pues aunque hay una gema para bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 5. A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
+
+---
+
+5.1 Menús sin ayudadores
+
+Cambiar
+```erb
+ <%= menu_group do %>
+...
+ <% end %>
+```
+por
+```erb
+  <ul class="navbar-nav mr-auto">
+...
+  </ul>
+```
+Cambiar
+```erb
+ <%= drop_down "Formularios" do %>
+   <%= menu_item "Listado", mr519_gen.formularios_path %>
+...
+  <% end %>
+```
+por
+```erb
+ <li class="nav-item dropdown">
+￼   <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Formularios</a>
+   <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+     <%= link_to 'Contraseña',
+       main_app.editar_registro_usuario_path, 
+       class: 'dropdown-item' %>
+...
+   </div>
+  </li>
+```
