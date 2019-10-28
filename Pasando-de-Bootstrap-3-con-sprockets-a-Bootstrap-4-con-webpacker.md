@@ -26,6 +26,7 @@ Cambiar
 ```erb
  <%= drop_down "Formularios" do %>
    <%= menu_item "Listado", mr519_gen.formularios_path %>
+   <%= menu_item "Nuevo", mr519_gen.new_formulario_path %>
 ...
   <% end %>
 ```
@@ -35,9 +36,25 @@ por
 ￼   <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Formularios</a>
    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
      <%= link_to 'Listado',
-       mr519_gen.formulario_path, 
+       mr519_gen.formularios_path, 
+       class: 'dropdown-item' %>
+     <%= link_to 'Nuevo',
+       mr519_gen.new_formulario_path, 
        class: 'dropdown-item' %>
 ...
    </div>
   </li>
+```
+
+Cambiar
+```erb
+<%= menu_group :pull => :right do %>
+...
+<% end %>
+```
+Por 
+```erb
+<ul class="navbar-nav mr-auto navbar-right">
+...
+</ul>
 ```
