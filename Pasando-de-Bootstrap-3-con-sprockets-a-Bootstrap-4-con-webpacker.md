@@ -34,8 +34,8 @@ por
  <li class="nav-item dropdown">
 ￼   <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Formularios</a>
    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-     <%= link_to 'Contraseña',
-       main_app.editar_registro_usuario_path, 
+     <%= link_to 'Listado',
+       mr519_gen.formulario_path, 
        class: 'dropdown-item' %>
 ...
    </div>
