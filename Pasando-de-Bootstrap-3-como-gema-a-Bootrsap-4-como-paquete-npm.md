@@ -8,11 +8,11 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 ---
 
-4. Transmitir mediante webpacker y sprockets
+# 4. Transmitir mediante webpacker y sprockets
 
 Por el momento preferimos seguir transmitiendo HTML y CSS mediante sprockets.  Pero respecto a Javascript preferimos ir transmitiendo lo nuevo con webpacker y lo legado que está en transito de conversión mediante sprockets.
 
-4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
+## 4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
 De `Gemfile` retire:
 ```
 gem 'bootstrap-datepicker-rails'
@@ -39,7 +39,7 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
 }
 ```
 
-4.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
+## 4.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
 Indicamos a sprockets que emplee como fuente los paquetes npm en `config/initializers/assets.rb`:
 ```ruby
@@ -74,7 +74,8 @@ Y en application.html.erb:
 ...
 </head>
 ```
-5.1 Barra de navegación sin ayudadores
+
+## 5.1 Barra de navegación sin ayudadores
 
 Cambiar
 ```erb
@@ -102,7 +103,7 @@ Por
 </nav>
 ```
 
-5.2 Menús sin ayudadores
+## 5.2 Menús sin ayudadores
 
 Cambiar
 ```erb
@@ -152,7 +153,8 @@ Por
 ...
 </ul>
 ```
-5.3 Cambiar bootstrap_flash
+
+## 5.3 Cambiar bootstrap_flash
 Por algo como:
 ```erb
 <% flash.each do |tipo, mensaje|  %>
