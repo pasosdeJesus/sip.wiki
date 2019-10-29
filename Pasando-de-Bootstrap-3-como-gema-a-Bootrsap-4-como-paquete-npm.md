@@ -10,7 +10,7 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 # 4. Transmitir mediante webpacker y sprockets
 
-Por el momento preferimos seguir transmitiendo HTML y CSS mediante sprockets.  Pero respecto a Javascript preferimos ir transmitiendo lo nuevo con webpacker y lo legado que está en transito de conversión mediante sprockets.
+Por el momento preferimos seguir transmitiendo HTML y CSS mediante sprockets.  Pero lo nuevo de Javascript preferimos transmitirlo con webpacker y lo legado con sprockets (lo que etá en Javascript legado lo vemos como en transito de conversión a webpacker).
 
 ## 4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
 De `Gemfile` retire:
