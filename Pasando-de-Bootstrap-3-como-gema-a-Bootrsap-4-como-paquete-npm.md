@@ -75,6 +75,8 @@ Y en application.html.erb:
 </head>
 ```
 
+# Cambios a plantillas ERB
+
 ## 5.1 Barra de navegación sin ayudadores
 
 Cambiar
