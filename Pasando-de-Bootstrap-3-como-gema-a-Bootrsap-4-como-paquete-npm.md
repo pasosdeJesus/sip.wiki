@@ -152,3 +152,10 @@ Por
 ...
 </ul>
 ```
+5.3 Cambiar bootstrap_flash
+Por algo como:
+```erb
+<% flash.each do |tipo, mensaje|  %>
+  <%= mensaje %>
+<% end %>  
+```
