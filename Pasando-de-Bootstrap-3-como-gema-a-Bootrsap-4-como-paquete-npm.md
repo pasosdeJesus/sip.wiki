@@ -41,7 +41,11 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
 
 4.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
-En `app/assets/stylesheets/application.css` agregar:
+Indicamos a sprockets que emplee como fuente los paquetes npm en `config/initializers/assets.rb`:
+```ruby
+Rails.application.config.assets.paths << Rails.root.join('node_modules')
+```
+Indicamos a sprockets que emplee los CSS listos del paquete npm Bootstrap en `app/assets/stylesheets/application.css` agregando:
 ```css
 *= require bootstrap/dist/css/bootstrap.css
 ```
