@@ -8,10 +8,25 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 ---
 
-4.1 Emplear paquete npm de boostrap 4
-Requiere popper y jquery
 
-Se requiere que `package.json` incluya:
+4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
+De `Gemfile` retire:
+```
+gem 'bootstrap-datepicker-rails'
+gem 'twitter-bootstrap-rails'
+```
+
+Ejecute 
+```sh
+bundle update; bundle install
+```
+
+Como Bootrap4 como paquete npm requiere popper y jquery, ejecute:
+```sh
+yarn add popper jquery bootstrap
+```
+
+Esto último debe modificar el archivo `package.json`, el cual debe incluir algo como:
 ```json
 "dependencies": {
   "@rails/webpacker": "^4.0.7",
