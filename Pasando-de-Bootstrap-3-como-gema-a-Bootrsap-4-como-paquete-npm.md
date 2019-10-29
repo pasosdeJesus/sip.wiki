@@ -8,6 +8,9 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 ---
 
+4. Transmitir mediante webpacker y sprockets
+
+Por el momento preferimos seguir transmitiendo HTML y CSS mediante sprockets.  Pero respecto a Javascript preferimos ir transmitiendo lo nuevo con webpacker y lo legado que está en transito de conversión mediante sprockets.
 
 4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
 De `Gemfile` retire:
@@ -42,16 +45,18 @@ En `app/assets/stylesheets/application.css` agregar:
 ```css
 *= require bootstrap/dist/css/bootstrap.css
 ```
+antes de
+```css
+*= require_self
+```
+
 
 En `app/javascript/packs/application.js` dejar:
 ```js
 var $ = require("jquery");
 import "popper.js"
 import "bootstrap"
-import "bootstrap/js/dist/dropdown"
-
-import "bootstrap"
-import "../stylesheets/application"            
+import "bootstrap/js/dist/dropdown"          
 ```
 
 Y en application.html.erb:
