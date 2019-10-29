@@ -3,10 +3,41 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 1. A nivel de experiencia de usuario, comenzando con tipografía por omisión de 16px (mientras que en bs3 era 14px).
 2. A nivel de temas en sip, pues queremos adoptar más las posibilidades de temas de Bootstrap 4: https://getbootstrap.com/docs/4.3/getting-started/theming/
 3. A nivel de elementos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
-4. A nivel de tansmisión de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
+4. A nivel de transmisión de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 5. A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
 
 ---
+
+4.1 Emplear paquete npm de boostrap 4
+Requiere popper y jquery
+
+Se requiere que `package.json` incluya:
+```json
+"dependencies": {
+  "@rails/webpacker": "^4.0.7",
+  "bootstrap": "^4.3.1",
+  "jquery": "^3.4.1",
+  "popper.js": "^1.15.0"
+}
+```
+
+4.2 Pasando hojas de estilo del paquete npm de Bootrap mediante sprockets pero el javascript de Bootsrap mediante webpack:
+
+En `app/assets/stylesheets/application.css` agregar:
+```css
+*= require bootstrap/scss/bootstrap.scss
+```
+
+En `app/javascript/packs/application.js` dejar:
+```js
+var $ = require("jquery");
+import "popper.js"
+import "bootstrap"
+import "bootstrap/js/dist/dropdown"
+
+import "bootstrap"
+import "../stylesheets/application"            
+```
 
 5.1 Barra de navegación sin ayudadores
 
