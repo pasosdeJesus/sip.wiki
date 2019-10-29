@@ -36,7 +36,7 @@ Por
 </nav>
 ```
 
-5.1 Menús sin ayudadores
+5.2 Menús sin ayudadores
 
 Cambiar
 ```erb
