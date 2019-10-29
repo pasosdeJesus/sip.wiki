@@ -25,7 +25,7 @@ Se requiere que `package.json` incluya:
 
 En `app/assets/stylesheets/application.css` agregar:
 ```css
-*= require bootstrap/scss/bootstrap.scss
+*= require bootstrap/dist/css/bootstrap.css
 ```
 
 En `app/javascript/packs/application.js` dejar:
