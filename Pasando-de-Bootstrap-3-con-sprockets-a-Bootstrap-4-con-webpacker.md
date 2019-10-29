@@ -21,7 +21,7 @@ Se requiere que `package.json` incluya:
 }
 ```
 
-4.2 Pasando hojas de estilo del paquete npm de Bootrap mediante sprockets pero el javascript de Bootsrap mediante webpack:
+4.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
 En `app/assets/stylesheets/application.css` agregar:
 ```css
@@ -39,6 +39,17 @@ import "bootstrap"
 import "../stylesheets/application"            
 ```
 
+Y en application.html.erb:
+```erb
+<head>
+...
+<%= stylesheet_link_tag "application", :media => "all",
+  'data-turbolinks-track': 'reload' %>
+<%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+<%= javascript_include_tag "application" %>
+...
+</head>
+```
 5.1 Barra de navegación sin ayudadores
 
 Cambiar
