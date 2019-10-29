@@ -45,6 +45,11 @@ Indicamos a sprockets que emplee como fuente los paquetes npm en `config/initial
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
+De los diversos archivos de `app/assets/stylesheets` quitamos inclusiones a versión anterior de bootstrap, es decir quitarmos líneas de la forma:
+```css
+=require twitter-bootstrap-static/bootstrap
+```
+
 Indicamos a sprockets que emplee los CSS listos del paquete npm Bootstrap en `app/assets/stylesheets/application.css` agregando:
 ```css
 *= require bootstrap/dist/css/bootstrap.css
