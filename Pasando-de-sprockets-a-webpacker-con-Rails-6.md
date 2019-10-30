@@ -56,3 +56,8 @@ En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es medi
 ```
 <%= javascript_pack_tag 'application' %>
 ```
+* Si está montando la aplicación en una ruta diferente a `/`,  recomendamos que aliste un enlace `packs` en su punto de montaje que apunte a `public/packs`. Por ejemplo si la monta en `miorg/miap` ejecute: 
+```sh
+cd public/miorg/miapp
+ln -s ../../packs .
+```
