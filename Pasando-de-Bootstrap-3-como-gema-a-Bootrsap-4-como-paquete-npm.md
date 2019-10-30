@@ -26,7 +26,7 @@ bundle update; bundle install
 
 Como Bootrap4 como paquete npm requiere popper y jquery, ejecute:
 ```sh
-yarn add popper jquery bootstrap
+yarn add popper.js jquery bootstrap
 ```
 
 Esto último debe modificar el archivo `package.json`, el cual debe incluir algo como:
@@ -35,7 +35,7 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
   "@rails/webpacker": "^4.0.7",
   "bootstrap": "^4.3.1",
   "jquery": "^3.4.1",
-  "popper.js": "^1.15.0"
+  "popper.js": "^1.16.0"
 }
 ```
 
