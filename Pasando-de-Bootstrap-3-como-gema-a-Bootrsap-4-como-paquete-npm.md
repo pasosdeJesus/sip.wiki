@@ -97,9 +97,11 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 ## 1.4 Empleando webpacker de un motor
 
-Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito, ver <https://github.com/rails/webpacker/issues/348> aún cuando ya hay documentación, ver <https://github.com/rails/webpacker/blob/master/docs/engines.md>.
+Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
-Allí se describen un método de servir los recursos webpack del motor mediante Rack:, mejorando ese documento, en `config/application.rb` se pondría:
+De ese escrito diferimos en la sugerencia de emitir recursos compilados simplemente en `../public` porque aunque podría crear un "repositorio" de packs precompilados en /var/www/bundler/ruby/2.6/gems/public, en principio se mezclarían los de distintas versiones de gemas.
+
+Nos parce mejor dejar esos recursos en `public` dentro de la gema y en la aplicación en `config/application.rb` usarlos:
 ```ruby
    config.middleware.use(
       Rack::Static,
@@ -107,8 +109,6 @@ Allí se describen un método de servir los recursos webpack del motor mediante 
         Gem::Specification.find_by_name("mimotor").gem_dir, 'public')
     )
 ```
-
-
 
 Otra posibilidad es modificar en la aplicación `config/webpacker` para incluir la ruta del motor entre las buscadas por ejemplo:
 ``` 
