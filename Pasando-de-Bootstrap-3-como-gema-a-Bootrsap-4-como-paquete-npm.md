@@ -95,6 +95,11 @@ Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, es preferib
 RAILS_ENV=development bin/rails assets:precompile --trace
 ```
 
+## 1.4 Intentando simplificar
+
+Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito, ver <https://github.com/rails/webpacker/issues/348> aún cuando ya hay documentación, ver <https://github.com/rails/webpacker/blob/master/docs/engines.md>.
+
+
 # 2. Cambios a plantillas ERB
 
 A continuación documentamos como remplazar algunas funciones auxiliares de la gema `twitter-bootrap-rails`, aún cuando en sip las hemos definido para usos comunes (en `app/helpers/sip/bootstrap_helpers.rb`). 
