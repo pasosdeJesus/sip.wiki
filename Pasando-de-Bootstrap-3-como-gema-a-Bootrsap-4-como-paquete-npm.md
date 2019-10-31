@@ -6,8 +6,6 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 * A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
 * A nivel de preparación de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 
-Algunas aplicaciones podrína preferir quedarse con sprockets y tal vez emplear: https://rails-assets.org/  que crea automaticamente gemas que siguen usando sprockets a partir de paquetes para bower.
-
 ---
 
  
