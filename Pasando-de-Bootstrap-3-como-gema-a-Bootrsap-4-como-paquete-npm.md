@@ -89,6 +89,9 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 # 5. Cambios a plantillas ERB
 
+A continuación documentamos como remplazar algunas funciones auxiliares de la gema `twitter-bootrap-rails`, aún cuando en sip las hemos definido para usos comunes (en `app/helpers/sip/bootstrap_helpers.rb`). 
+
+
 ## 5.1 Barra de navegación sin ayudadores
 
 Cambiar
