@@ -68,7 +68,7 @@ import "bootstrap"
 import "bootstrap/js/dist/dropdown"          
 ```
 
-Y en application.html.erb:
+Y en `app/views/layouts/application.html.erb`:
 ```erb
 <head>
 ...
