@@ -2,7 +2,7 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 * A nivel de experiencia de usuario, comenzando con tipografía por omisión de 16px (mientras que en bs3 era 14px).
 * A nivel de temas en sip, pues queremos adoptar más las posibilidades de temas de Bootstrap 4: https://getbootstrap.com/docs/4.3/getting-started/theming/
-* A nivel de elementos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
+* A nivel de atributos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
 * A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
 * A nivel de preparación de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 
@@ -180,3 +180,7 @@ Por algo como:
   <%= mensaje %>
 <% end %>  
 ```
+
+3. Cambios en clases y atributos Bootstrap
+
+* Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
