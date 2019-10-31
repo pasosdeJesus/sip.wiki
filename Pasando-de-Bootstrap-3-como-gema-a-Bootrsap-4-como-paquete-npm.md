@@ -95,10 +95,18 @@ Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, es preferib
 RAILS_ENV=development bin/rails assets:precompile --trace
 ```
 
-## 1.4 Intentando simplificar
+## 1.4 Empleando webpacker de un motor (para simplificar lo anterior)
 
 Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito, ver <https://github.com/rails/webpacker/issues/348> aún cuando ya hay documentación, ver <https://github.com/rails/webpacker/blob/master/docs/engines.md>.
 
+Sin embargo en el último documento nos parece mejor en la aplicación que incluye el motor en `config/application.rb`:
+```ruby
+   config.middleware.use(
+      Rack::Static,
+      urls: ["/mimotor-packs"], root: File.join(
+        Gem::Specification.find_by_name("mimotor").gem_dir, 'public')
+    )
+```
 
 # 2. Cambios a plantillas ERB
 
