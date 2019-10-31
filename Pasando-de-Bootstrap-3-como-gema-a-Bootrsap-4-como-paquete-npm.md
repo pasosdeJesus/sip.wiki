@@ -99,7 +99,18 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
-De ese escrito diferimos en la sugerencia de emitir recursos compilados simplemente en `../public` porque aunque podría crear un "repositorio" de packs precompilados en /var/www/bundler/ruby/2.6/gems/public, en principio se mezclarían los de distintas versiones de gemas.
+De ese escrito diferimos en la sugerencia de emitir recursos compilados simplemente en `../public` porque aunque podría crear un "repositorio" de packs precompilados en /var/www/bundler/ruby/2.6/gems/public, en principio se mezclarían los de distintas versiones de gemas.  Por eso nos parece mejor:
+
+```yaml
+default: &default
+  source_path: app/javascript
+  source_entry_path: packs
+  public_root_path: public
+  public_output_path: mimitor-packs
+  cache_path: tmp/cache/webpacker
+  check_yarn_integrity: false
+  webpack_compile_output: false    
+```
 
 Nos parce mejor dejar esos recursos en `public` dentro de la gema y en la aplicación en `config/application.rb` usarlos:
 ```ruby
@@ -109,6 +120,10 @@ Nos parce mejor dejar esos recursos en `public` dentro de la gema y en la aplica
         Gem::Specification.find_by_name("mimotor").gem_dir, 'public')
     )
 ```
+
+Así en la aplicación puede ejecutarse
+bin/rails mimotor:webpacker:compile  
+para compilar recursos a mimotor/public/mimotor-packs
 
 Otra posibilidad es modificar en la aplicación `config/webpacker` para incluir la ruta del motor entre las buscadas por ejemplo:
 ``` 
