@@ -116,7 +116,7 @@ resolved_paths: ['../active_record_migration_ui/public/']
 ```
 Sin embargo este método no es tan conveniente porque requiere poner la ruta de la gema --que puede cambiar ante cambio de versiones-- y no es directo emplear por ejemplo ```Gem::Specification``` porque el YAML de ```webpacker.yaml``` no aceptar ERB.
 
-Ambos métodos dan rutas diferentes para los recursos del motor (i.e /mimotor/packs/) y para la aplicación (/packs). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotr/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`.
+Ambos métodos dan rutas diferentes para los recursos del motor (i.e /mimotor-packs/) y para la aplicación (/packs). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotr/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`, ni tampoco como operaría si se cambia el punto de montaje de la aplicación.
 
 # 2. Cambios a plantillas ERB
 
