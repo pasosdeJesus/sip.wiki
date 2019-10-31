@@ -40,6 +40,12 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
 }
 ```
 
+Y después de esto ejecute:
+
+```sh
+CXX=c++ yarn install
+```
+
 ## 1.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
 Indicamos a sprockets que emplee como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
