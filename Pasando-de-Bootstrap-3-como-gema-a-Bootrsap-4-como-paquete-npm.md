@@ -1,18 +1,19 @@
 Es un cambio complejo porque requiere varios niveles de cambio:
 
-1. A nivel de experiencia de usuario, comenzando con tipografía por omisión de 16px (mientras que en bs3 era 14px).
-2. A nivel de temas en sip, pues queremos adoptar más las posibilidades de temas de Bootstrap 4: https://getbootstrap.com/docs/4.3/getting-started/theming/
+5. A nivel de experiencia de usuario, comenzando con tipografía por omisión de 16px (mientras que en bs3 era 14px).
+4. A nivel de temas en sip, pues queremos adoptar más las posibilidades de temas de Bootstrap 4: https://getbootstrap.com/docs/4.3/getting-started/theming/
 3. A nivel de elementos HTML y CSS pues algunos cambiaron de la versión 3 a la 4 https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm. 
-4. A nivel de preparación de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
-5. A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
+2. A nivel de plantillas ERB pues ya no se cuenta con ayudadores de la gema de Bootstrap 3.  Sin embargo simple-form si tiene buen soporte para Bootstrap 4: http://simple-form-bootstrap.plataformatec.com.br/
+1. A nivel de preparación de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 
 ---
 
-# 4. Transmitir mediante webpacker y sprockets
+ 
+# 1. Preparación de recursos mediante webpacker y sprockets
 
 Por el momento preferimos seguir preparando HTML y CSS mediante sprockets, pero se procurará preparar todo el Javascript que sea posible mediante webpacker (el código Javascript legado de motores y gemas que requiera sprockets se seguirá preparando con sprockets mientras se actualizan gemas y motores).
 
-## 4.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
+## 1.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
 De `Gemfile` retire:
 ```
 gem 'bootstrap-datepicker-rails'
@@ -39,7 +40,7 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
 }
 ```
 
-## 4.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
+## 1.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
 Indicamos a sprockets que emplee como fuente los paquetes npm en `config/initializers/assets.rb`:
 ```ruby
@@ -80,19 +81,19 @@ Y en `app/views/layouts/application.html.erb`:
 </head>
 ```
 
-## 4.3 Arranque de la aplicación
+## 1.3 Arranque de la aplicación
 
 Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, es preferible ejecutar:
 ```sh
 RAILS_ENV=development bin/rails assets:precompile --trace
 ```
 
-# 5. Cambios a plantillas ERB
+# 2. Cambios a plantillas ERB
 
 A continuación documentamos como remplazar algunas funciones auxiliares de la gema `twitter-bootrap-rails`, aún cuando en sip las hemos definido para usos comunes (en `app/helpers/sip/bootstrap_helpers.rb`). 
 
 
-## 5.1 Barra de navegación sin ayudadores
+## 2.1 Barra de navegación sin ayudadores
 
 Cambiar
 ```erb
@@ -120,7 +121,7 @@ Por
 </nav>
 ```
 
-## 5.2 Menús sin ayudadores
+## 2.2 Menús sin ayudadores
 
 Cambiar
 ```erb
@@ -171,7 +172,7 @@ Por
 </ul>
 ```
 
-## 5.3 Cambiar bootstrap_flash
+## 2.3 Cambiar bootstrap_flash
 Por algo como:
 ```erb
 <% flash.each do |tipo, mensaje|  %>
