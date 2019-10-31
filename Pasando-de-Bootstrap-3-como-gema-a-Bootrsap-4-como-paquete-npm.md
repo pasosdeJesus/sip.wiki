@@ -9,9 +9,9 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 ---
 
  
-# 1. Preparación de recursos mediante webpacker y sprockets
+# 1. Preparación de recursos mediante webpack y sprockets
 
-Por el momento preferimos seguir preparando HTML y CSS mediante sprockets, pero se procurará preparar todo el Javascript que sea posible mediante webpacker (el código Javascript legado de motores y gemas que requiera sprockets se seguirá preparando con sprockets mientras se actualizan gemas y motores).
+Por el momento preferimos seguir preparando HTML y CSS mediante sprockets, pero se procurará preparar todo el Javascript que sea posible mediante webpack (el código Javascript legado de motores y gemas que requiera sprockets se seguirá preparando con sprockets mientras se actualizan gemas y motores).
 
 ## 1.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
 De `Gemfile` retire:
