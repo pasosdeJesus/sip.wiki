@@ -80,6 +80,13 @@ Y en `app/views/layouts/application.html.erb`:
 </head>
 ```
 
+## 4.3 Arranque de la aplicación
+
+Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, es preferible ejecutar:
+```sh
+RAILS_ENV=development bin/rails assets:precompile --trace
+```
+
 # 5. Cambios a plantillas ERB
 
 ## 5.1 Barra de navegación sin ayudadores
