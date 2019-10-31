@@ -25,7 +25,7 @@ Ejecute
 bundle update; bundle install
 ```
 
-Como Bootrap4 como paquete npm requiere popper y jquery, ejecute:
+Como Bootrap4 como paquete npm requiere popper.js y jquery, ejecute:
 ```sh
 yarn add popper.js jquery bootstrap
 ```
@@ -42,7 +42,7 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
 
 ## 1.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
 
-Indicamos a sprockets que emplee como fuente los paquetes npm en `config/initializers/assets.rb`:
+Indicamos a sprockets que emplee como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
@@ -61,7 +61,7 @@ antes de
 ```
 
 
-En `app/javascript/packs/application.js` dejar:
+En `app/javascript/packs/application.js` indicamos que Javascript cargar:
 ```js
 var $ = require("jquery");
 import "popper.js"
@@ -69,7 +69,8 @@ import "bootstrap"
 import "bootstrap/js/dist/dropdown"          
 ```
 
-Y en `app/views/layouts/application.html.erb`:
+Y en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
+
 ```erb
 <head>
 ...
