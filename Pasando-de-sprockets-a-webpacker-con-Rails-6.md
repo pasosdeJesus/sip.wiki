@@ -48,6 +48,7 @@ En general los nuevos javascript evitan jQuery y es recomendable ir convirtiendo
 En el transito, para tener disponible jQuery en el ambiente global (cargado con sprockets) y en todo módulo (cargado con webpacker) nos ha funcionado una solución mezclando https://inopinatus.org/2019/09/14/webpacker-jquery-and-jquery-plugins/ con https://github.com/rails/webpacker/blob/master/docs/webpack.md:
 ```sh
 $ yarn add expose-loader
+$ yarn install
 ```
 Y en `config/webpack/environment.js` :
 ```js
@@ -77,7 +78,7 @@ environment.loaders.append('expose', {
 ...
 module.exports = environment
 ```
-```
+
 # 2. ¿Cómo operan webpacker y webpack?
 
 webpack es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera y que genera un archivo con todo incluido apto para transmitir al navegador.   
