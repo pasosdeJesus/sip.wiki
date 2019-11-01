@@ -11,7 +11,7 @@ Para evitar por un tiempo la migración a módulos en Javascript es posible segu
 
 Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015, varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores (aunque no es tan directo experimentar como otras parte de Javascript porque en la consola de los navegadores no pueden usarse módulos).  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que usa (si usa) y cargarlo, inicializarlo y usarlo de la forma correcta.
 
-# 1.1 Módulos estándar o ESM
+## 1.1 Módulos estándar o ESM
 
 Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos van en archivos .mjs que deberían ser del tipo MIME `javascript/esm` y que deberían cargarse con `<script type='module' src='modulo.mjs'>` y mediante un servidor (no puede cargarse directo de un archivo del computador donde correo el navegador).
 
@@ -41,7 +41,44 @@ import('./modules/square.mjs').then((Module) => {
 });
 ```
 
+## 1.3 El caso de jquery
 
+En general los nuevos javascript evitan jQuery y es recomendable ir convirtiendo lo que falte a Javascript plano (también le dice Javascript vainilla).
+
+En el transito, para tener disponible jQuery en el ambiente global (cargado con sprockets) y en todo módulo (cargado con webpacker) nos ha funcionado una solución mezclando https://inopinatus.org/2019/09/14/webpacker-jquery-and-jquery-plugins/ con https://github.com/rails/webpacker/blob/master/docs/webpack.md:
+```sh
+$ yarn add expose-loader
+```
+Y en `config/webpack/environment.js` :
+```js
+const { environment } = require('@rails/webpacker')
+...
+
+const webpack = require('webpack')
+
+// Add an additional plugin of your choosing : ProvidePlugin
+environment.plugins.prepend(
+  'Provide',
+  new webpack.ProvidePlugin({
+   $: 'jquery',
+    jQuery: 'jquery',
+    jquery: 'jquery',
+    Popper: ['popper.js', 'default'],
+  })
+)
+
+environment.loaders.append('expose', {
+    test: require.resolve('jquery'),
+    use: [
+          { loader: 'expose-loader', options: '$' },
+          { loader: 'expose-loader', options: 'jQuery' }
+        ]
+})
+      
+...
+module.exports = environment
+```
+```
 # 2. ¿Cómo operan webpacker y webpack?
 
 webpack es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera y que genera un archivo con todo incluido apto para transmitir al navegador.   
