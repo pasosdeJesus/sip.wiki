@@ -1,19 +1,19 @@
 La función de webpacker y sprockets es la misma: desplegar junto con cada página HTML de su aplicación los recursos javascript, CSS e imagenes que se requieran. 
 
-La necesidad de cambiar sprockets se debe a los cambios en el sistema de módulos de Javascript cuya estandarización es más bien reciente (ver <https://auth0.com/blog/javascript-module-systems-showdown/>).  
+La necesidad de cambiar sprockets se debe a los cambios en el sistema de módulos de Javascript  cuya estandarización es más bien reciente (ver <https://auth0.com/blog/javascript-module-systems-showdown/>) y la alta velocidad en cambios a los paquetes npm que no hacen práctico mantener gemas.  
 
-sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) los módulos que una aplicación Javascript pueda emplear realizando las traducciones que se requieran, logrando de esta forma implementar el sistema de módulos en Javascript para navegadores. 
+sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
 
-Para evitar por un tiempo la migración a módulos en Javascript hay soluciones intermedias como https://rails-assets.org/  que crea automaticamente gemas que siguen usando sprockets a partir de paquetes para bower, y es posible usar en paralelo webpacker y sprockets.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando las partes en Javascript a módulos que se distribuyen vía npm y webpacke y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir sprockets).
+Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay empaquetadores automáticos de algunos paquetes bower en gemas como https://rails-assets.org/.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando las partes en Javascript a módulos que se distribuyen vía npm y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir webpack).
 
 
 # 1. Cómo es el sistema de módulos en Javascript
 
-Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015, varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores (aunque no es tan directo de experimentar como otras parte de Javascript porque en la consola de los navegadores no pueden usarse módulos).  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que usa (si usa) y cargarlo de la forma correcta.
+Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015, varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores (aunque no es tan directo experimentar como otras parte de Javascript porque en la consola de los navegadores no pueden usarse módulos).  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que usa (si usa) y cargarlo de la forma correcta.
 
-Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos van en archivos .mjs que deberían ser del tipo MIME Javascript/EMS y que deberían cargarse con `<script type='module' ...`
+Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos van en archivos .mjs que deberían ser del tipo MIME `javascript/esm` y que deberían cargarse con `<script type='module' src='modulo.mjs'>` y mediante un servidor (no puede cargarse directo de un archivo del computador donde correo el navegador).
 
-Un módulo puede exportar funciones, let, var, const y clases bien cuando se definen o bien posteriormente con
+Un módulo puede exportar funciones, `let`, `var`, `const` y clases bien cuando se definen o bien posteriormente con
 ```mjs
   export {mivar, mifun, miconst, miclase}
 ```
@@ -25,6 +25,8 @@ import {mivar, mifun, miconst, miclase} from './ruta/a/modulo'
 ```
 
 Opcionalmente un módulo puede renombrar lo que exporta o lo que importa.
+
+Son ideales los módulos que exportan una sola clase que encapsula todo lo necesario y que sirve como espacio de nombres.
 
 Aún más reciente es la posibilidad de cargar módulos dinamicamente mediante la función `import`, que retorna una promesa, cuyo uso se ejemplifica a continuación:
 ```mjs
