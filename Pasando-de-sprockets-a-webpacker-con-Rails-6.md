@@ -7,7 +7,7 @@ sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es 
 Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay empaquetadores automáticos de algunos paquetes bower en gemas como https://rails-assets.org/.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando las partes en Javascript a módulos que se distribuyen vía npm y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir webpack).
 
 
-# 1. Cómo es el sistema de módulos en Javascript
+# 1. ¿Cómo es el sistema de módulos en Javascript?
 
 Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015, varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores (aunque no es tan directo experimentar como otras parte de Javascript porque en la consola de los navegadores no pueden usarse módulos).  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que usa (si usa) y cargarlo de la forma correcta.
 
@@ -40,7 +40,7 @@ import('./modules/square.mjs').then((Module) => {
 ```
 
 
-# 2. Cómo operan webpacker y webpack
+# 2. ¿Cómo operan webpacker y webpack?
 
 webpack es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera y que genera un archivo con todo incluido apto para transmitir al navegador.   
 
