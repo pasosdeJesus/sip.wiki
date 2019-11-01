@@ -1,13 +1,44 @@
 La función de webpacker y sprockets es la misma: desplegar junto con cada página HTML de su aplicación los recursos javascript, CSS e imagenes que se requieran. 
 
-La necesidad de cambiar sprockets se debe a los rápidos cambios al lado de Javascript junto con la variedad de sistemas de módulos incluyendo el intento de estandarización de módulos más bien reciente  (ver <https://auth0.com/blog/javascript-module-systems-showdown/>).  
+La necesidad de cambiar sprockets se debe a los cambios en el sistema de módulos de Javascript cuya estandarización es más bien reciente (ver <https://auth0.com/blog/javascript-module-systems-showdown/>).  
 
 sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) los módulos que una aplicación Javascript pueda emplear realizando las traducciones que se requieran, logrando de esta forma implementar el sistema de módulos en Javascript para navegadores. 
 
-Para evitar por un tiempo el cambio de paradigma hay soluciones intermedias como https://rails-assets.org/  que crea automaticamente gemas que siguen usando sprockets a partir de paquetes para bower, y es posible usar en paralelo webpacker y sprockets.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker por lo menos las partes en Javascript y reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir sprockets).
+Para evitar por un tiempo la migración a módulos en Javascript hay soluciones intermedias como https://rails-assets.org/  que crea automaticamente gemas que siguen usando sprockets a partir de paquetes para bower, y es posible usar en paralelo webpacker y sprockets.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando las partes en Javascript a módulos que se distribuyen vía npm y webpacke y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir sprockets).
 
 
-# 1. Cómo operan webpacker y webpack
+# 1. Cómo es el sistema de módulos en Javascript
+
+Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015, varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores (aunque no es tan directo de experimentar como otras parte de Javascript porque en la consola de los navegadores no pueden usarse módulos).  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que usa (si usa) y cargarlo de la forma correcta.
+
+Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos van en archivos .mjs que deberían ser del tipo MIME Javascript/EMS y que deberían cargarse con `<script type='module' ...`
+
+Un módulo puede exportar funciones, let, var, const y clases bien cuando se definen o bien posteriormente con
+```mjs
+  export {mivar, mifun, miconst, miclase}
+```
+Un módulo también puede exportar lo que importa de otros módulos.
+
+Un módulo puede importar de otro módulo mediante
+```mjs
+import {mivar, mifun, miconst, miclase} from './ruta/a/modulo'
+```
+
+Opcionalmente un módulo puede renombrar lo que exporta o lo que importa.
+
+Aún más reciente es la posibilidad de cargar módulos dinamicamente mediante la función `import`, que retorna una promesa, cuyo uso se ejemplifica a continuación:
+```mjs
+import('./modules/square.mjs').then((Module) => {
+    let square1 = new Module.Square(myCanvas.ctx, myCanvas.listId, 50, 50, 100, 'blue');
+    square1.draw();
+    square1.reportArea();
+    square1.reportPerimeter();
+  })
+});
+```
+
+
+# 2. Cómo operan webpacker y webpack
 
 webpack es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera y que genera un archivo con todo incluido apto para transmitir al navegador.   
 
@@ -24,7 +55,7 @@ El directorio `app/javascript` debe tener sus módulos y fuentes Javascript y `n
 El soporte para webpacker en motores es apenas incipiente y el camino que han seguido los desarrolladores de rails, ha sido publicar paquetes npm como `@rails/actioncable`, `@rails/activestorage`, `@rails/ujs` y `@rails/webpacker`, que proceden de las gemas actioncable, activestorage, rails y webpacker respectivamente y por lo mismo cambian de versión de forma simultanea gemas y paquetes npm.
 
 
-# 2. Ejemplo mínimo con Action Text
+# 3. Ejemplo mínimo con Action Text
 
 En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
 
