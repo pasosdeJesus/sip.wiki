@@ -1,10 +1,10 @@
-La función de webpacker y sprockets es la misma: desplegar junto con cada página HTML de su aplicación los recursos javascript, CSS e imagenes que se requieran. 
+La función de webpacker y sprockets es la misma: desplegar junto con cada página HTML de una aplicación los recursos javascript, CSS e imagenes que se requieran. 
 
-La necesidad de cambiar sprockets se debe a los cambios en el sistema de módulos de Javascript  cuya estandarización es más bien reciente (ver <https://auth0.com/blog/javascript-module-systems-showdown/>) y la alta velocidad en cambios a los paquetes npm que no hacen práctico mantener gemas.  
+La necesidad de cambiar de sprockets (o tubería de recursos de Rails) a webpacker en lo que a Javascript respecta se debe a los cambios en el sistema de módulos de Javascript  (cuya estandarización es más bien reciente, ver <https://auth0.com/blog/javascript-module-systems-showdown/>) y a la alta velocidad en cambios a los paquetes npm que no hacen práctico mantener gemas de las mismas.  
 
 sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
 
-Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay empaquetadores automáticos de algunos paquetes bower en gemas como https://rails-assets.org/.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando las partes en Javascript a módulos que se distribuyen vía npm y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir webpack).
+Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay empaquetadores automáticos y en caliente de algunos paquetes bower en gemas como https://rails-assets.org/.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando buena parte de sus Javascript a módulos Javascrit que se distribuyen vía npm y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir webpack).
 
 
 # 1. ¿Cómo es el sistema de módulos en Javascript?
