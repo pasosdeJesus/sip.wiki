@@ -13,11 +13,14 @@ Es un cambio complejo porque requiere varios niveles de cambio:
 
 Por el momento preferimos seguir preparando HTML y CSS mediante sprockets, pero se procurará preparar todo el Javascript que sea posible mediante webpack (el código Javascript legado de motores y gemas que requiera sprockets se seguirá preparando con sprockets mientras se actualizan gemas y motores).
 
-## 1.1 Quitar gema de bootstrap 3 y emplear paquete npm de boostrap 4
+## 1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes npm
+
 De `Gemfile` retire:
 ```
-gem 'bootstrap-datepicker-rails'
 gem 'twitter-bootstrap-rails'
+gem 'jquery'
+gem 'font-awesome'
+
 ```
 
 Ejecute 
