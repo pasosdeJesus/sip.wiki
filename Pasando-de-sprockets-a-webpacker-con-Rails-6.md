@@ -7,13 +7,21 @@ sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es 
 Para evitar por un tiempo el cambio de paradigma hay soluciones intermedias como https://rails-assets.org/  que crea automaticamente gemas que siguen usando sprockets a partir de paquetes para bower, y es posible usar en paralelo webpacker y sprockets.  Sin embargo notamos que el equipo de desarollo de Rails y las aplicaciones sobre Rails están migrando a webpacker por lo menos las partes en Javascript y reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría distribuir sprockets).
 
 
-# 1. Cómo opera webpacker y webpack
+# 1. Cómo operan webpacker y webpack
+
+webpack es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera y que genera un archivo con todo incluido apto para transmitir al navegador.   
+
+webpacker es una gema que maneja la configuración de webpack en una aplicación rails.  Como convención por omisión configura webpack para leer módulos Javascript de app/javascript/packs y de node_modules, y escribe el archivo o archivos resultantes en public/packs/js/  (dejando un archivo de resumen public/packs/manifest.js).
+
+Por omisión webpacker puede manejar ambientes de desarrollo, pruebas y producción y el modo de ejecución lo lee de la variable `NODE_ENV`.
+Provee ayudadores para incluir recursos compilados con webpack en las vistas como javascript_pack_tag, stylesheet_pack_tag, favicon_pack_tag, image_pack_tag, los cuales generaran elementos HTML que referencian rutas de la forma /packs/
+
+Webpacker configura webpack con babel y cargadores de CSS que pueden convertir SASS y otr
 
 webpack despliega recursos como *packs* que son módulos, que compila en el directorio `public/packs` a partir de fuentes Javascript, CSS e imagenes disponibles en `app/javascript` y opcionalmente en `node_modules`. 
-El directorio `app/javascript` debe tener sus fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript 
- requeridos por sus fuentes y manejados por `yarn`.
+El directorio `app/javascript` debe tener sus módulos y fuentes Javascript y `node_modules` tendrá los paquetes (npm) Javascript requeridos por sus fuentes y manejados por `yarn`.
 
-El soporte para webpack en motores es apenas incipiente y el camino que han seguido los desarrolladores de rails, ha sido publicar paquetes npm como `@rails/actioncable`, `@rails/activestorage`, `@rails/ujs` y `@rails/webpacker`, que actualizan con cada versión de actioncable, activestorage, rails y webpacker respectivamente.
+El soporte para webpacker en motores es apenas incipiente y el camino que han seguido los desarrolladores de rails, ha sido publicar paquetes npm como `@rails/actioncable`, `@rails/activestorage`, `@rails/ujs` y `@rails/webpacker`, que proceden de las gemas actioncable, activestorage, rails y webpacker respectivamente y por lo mismo cambian de versión de forma simultanea gemas y paquetes npm.
 
 
 # 2. Ejemplo mínimo con Action Text
