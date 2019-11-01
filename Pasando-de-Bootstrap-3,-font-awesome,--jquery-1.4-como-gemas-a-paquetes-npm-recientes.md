@@ -19,8 +19,8 @@ De `Gemfile` retire:
 ```
 gem 'twitter-bootstrap-rails'
 gem 'jquery'
-gem 'font-awesome'
-
+gem 'font-awesome-rails'
+gem 'turbolinks'
 ```
 
 Ejecute 
@@ -30,7 +30,16 @@ bundle update; bundle install
 
 Como Bootrap4 como paquete npm requiere popper.js y jquery, ejecute:
 ```sh
-yarn add popper.js jquery bootstrap
+yarn add @rails/ujs 
+yarn add turbolinks
+yarn add @rails/activestorage
+yarn add channels
+yarn add jquery
+yarn add expose-loader
+yarn add popper.js
+yarn add bootstrap
+yarn add font-awesome
+CXX=c++ yarn install
 ```
 
 Esto último debe modificar el archivo `package.json`, el cual debe incluir algo como:
@@ -40,6 +49,8 @@ Esto último debe modificar el archivo `package.json`, el cual debe incluir algo
   "bootstrap": "^4.3.1",
   "jquery": "^3.4.1",
   "popper.js": "^1.16.0"
+...
+
 }
 ```
 
@@ -49,7 +60,7 @@ Y después de esto ejecute:
 CXX=c++ yarn install
 ```
 
-## 1.2 Transmitir hojas de estilo del paquete npm de Bootrap mediante sprockets pero los javascript de Bootsrap mediante webpack:
+## 1.2 Transmitir hojas de estilo de los diversos paquetes actualizados mediante sprockets pero los javascript mediante webpack:
 
 Indicamos a sprockets que emplee como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
@@ -60,9 +71,9 @@ De los diversos archivos de `app/assets/stylesheets` quitamos inclusiones a vers
 =require twitter-bootstrap-static/bootstrap
 ```
 
-Indicamos a sprockets que emplee los CSS listos del paquete npm Bootstrap en `app/assets/stylesheets/application.css` agregando:
+Indicamos a sprockets que emplee los CSS listos de los paquetes recientes, aprovechando que sip ya los configura, editando `app/assets/stylesheets/application.css` para asegurar que incluye:
 ```css
-*= require bootstrap/dist/css/bootstrap.css
+*= require sip/application.css
 ```
 antes de
 ```css
@@ -70,16 +81,49 @@ antes de
 ```
 
 
-En `app/javascript/packs/application.js` indicamos que Javascript cargar:
+En `app/javascript/packs/application.js` indicamos que Javascripts cargar:
 ```js
-var $ = require("jquery");
+require("@rails/ujs").start()
+require("turbolinks").start()
+require("@rails/activestorage").start()
+require("channels")
+
+import {$, jQuery} from "jquery";
+
 import "popper.js"
 import "bootstrap"
-import "bootstrap/js/dist/dropdown"          
+import "bootstrap/js/dist/dropdown"         
 ```
+Aseguramos la carga de jQuery de forma global mientras se tenga esa dependencia en javascripts servidos por Sprockets modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
 
+```js
+const { environment } = require('@rails/webpacker')
+...
+
+const webpack = require('webpack')
+
+environment.plugins.prepend(
+  'Provide',
+  new webpack.ProvidePlugin({
+   $: 'jquery',
+    jQuery: 'jquery',
+    jquery: 'jquery',
+    Popper: ['popper.js', 'default'],
+  })
+)
+
+environment.loaders.append('expose', {
+    test: require.resolve('jquery'),
+    use: [
+          { loader: 'expose-loader', options: '$' },
+          { loader: 'expose-loader', options: 'jQuery' }
+        ]
+})
+      
+...
+module.exports = environment
+```
 Y en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
-
 ```erb
 <head>
 ...
