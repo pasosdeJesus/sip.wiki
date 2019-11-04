@@ -8,7 +8,7 @@ Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
 * A nivel de experiencia de usuario por el cambio en Bootstrap 4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 * A nivel de Javascript porque comenzamos a remplazar jQuery por Javascript plano y algunos detalles cambiaron de jQuery 1.4 a jQuery 3.4.
-* A nivel de ERB hemos buscado minimizar el impacto de quitar la gema de bootstrap creando funciones auxiliares basadas en las de la gema `twitter-bootstrap-rails`, con nombres en español pero con alias en inglés iguales a los de esa gema: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`) y `anuncios_bootstrap` (`bootstrap_flash`)
+* A nivel de ERB hemos buscado minimizar el impacto de quitar la gema de bootstrap creando funciones auxiliares basadas en las de la gema `twitter-bootstrap-rails`, con nombres en español pero con alias en inglés iguales a los de esa gema: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`), `barra_navegacion` (`nav_bar`) y `anuncios_bootstrap` (`bootstrap_flash`)
 
 
 Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo bootstrap 3, jquery 1.4 y el uso de sprockets puede apuntar a la rama `r2.0b6`  de `sip`.
@@ -50,9 +50,11 @@ Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `co
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
-De los diversos archivos de `app/assets/stylesheets` retira inclusiones a versión anterior de bootstrap, es decir retira líneas de la forma:
+De los diversos archivos de `app/assets/stylesheets` retira inclusiones a versiones anteriores  bootstrap  y de chosen, es decir retira líneas de la forma:
 ```css
-=require twitter-bootstrap-static/bootstrap
+*=require twitter-bootstrap-static/bootstrap
+*= require chosen
+*= require font-awesome
 ```
 Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes eran gemas:
 ```
