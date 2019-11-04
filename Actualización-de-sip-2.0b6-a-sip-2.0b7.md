@@ -13,6 +13,8 @@ Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 * A nivel de preparación de páginas HTML y sus CSS y Javascript, pues aunque hay una gema para Bootstrap 4 (<https://github.com/twbs/bootstrap-rubygem>) que emplea sprockets, consideramos que emplear webpack con Bootstrap 4 amplia posibilidades al lado de la interfaz. 
 
 
+Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo bootstrap 3, jquery 1.4 y el uso de sprockets puede apuntar a la rama `r2.0b6`  de `sip`.
+
 
 ---
 
