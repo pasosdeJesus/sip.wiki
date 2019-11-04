@@ -46,15 +46,19 @@ CXX=c++ yarn install
 
 ## 1.2 Transmitir hojas de estilo de los diversos paquetes actualizados mediante sprockets pero los javascript mediante webpack:
 
-Indicamos a sprockets que pueda usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
+Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
-De los diversos archivos de `app/assets/stylesheets` quitamos inclusiones a versión anterior de bootstrap, es decir quitamos líneas de la forma:
+De los diversos archivos de `app/assets/stylesheets` retira inclusiones a versión anterior de bootstrap, es decir retira líneas de la forma:
 ```css
 =require twitter-bootstrap-static/bootstrap
 ```
-Indicamos a sprockets que emplee los CSS listos de los paquetes recientes, aprovechando que sip ya los configura, editando `app/assets/stylesheets/application.css` para asegurar que incluye:
+Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes eran gemas:
+```
+//= require chosen-jquery 
+```
+Indica a sprockets que emplee los CSS listos de los paquetes recientes, aprovechando que sip ya los configura, editando `app/assets/stylesheets/application.css` para asegurar que incluye:
 ```css
 *= require sip/application.css
 ```
@@ -64,7 +68,7 @@ antes de
 ```
 
 
-En `app/javascript/packs/application.js` indicamos que Javascripts cargar:
+En `app/javascript/packs/application.js` indica que Javascript cargar con:
 ```js
 require("@rails/ujs").start()
 require("turbolinks").start()
@@ -75,7 +79,7 @@ import "popper.js"
 import "bootstrap"
 import "chosen-js/chosen.jquery"
 ```
-Aseguramos la carga de jQuery de forma global mientras se tenga esa dependencia en javascripts servidos por Sprockets modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
+Asegura la carga de jQuery de forma global (mientras se tenga esa dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
 
 ```js
 const { environment } = require('@rails/webpacker')
@@ -104,7 +108,7 @@ environment.loaders.append('expose', {
 ...
 module.exports = environment
 ```
-Si emplea una maquetación general diferente a la de sip asgurese de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
+Si emplea una maquetación general diferente a la de sip asegurese de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
 ```erb
 <head>
 ...
