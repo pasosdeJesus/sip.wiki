@@ -1,12 +1,12 @@
 Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
-1. La necesidad de actualizar dependencias obsoletas que veniamos empleando a nivel de interfaz y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
+1. La necesidad de actualizar 2 grandes dependencias obsoletas que veniamos empleando y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
-2. La necesidad de usar más webpack que sprockets, pasando más gemas por sprockets a paquetes npm manejados por webpack: font-awesome, chosen y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.
+2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.
 
 Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
-* A nivel de experiencia de usuario por el cambio en HTML y CSS de Bootstrap4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
+* A nivel de experiencia de usuario por el cambio en Bootstrap 4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 * A nivel de Javascript porque comenzamos a remplazar jQuery por Javascript plano y algunos detalles cambiaron de jQuery 1.4 a jQuery 3.4.
 * A nivel de ERB hemos buscado minimizar el impacto de quitar la gema de bootstrap creando funciones auxiliares basadas en las de la gema `twitter-bootstrap-rails`, con nombres en español pero con alias en inglés iguales a los de esa gema: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`) y `anuncios_bootstrap` (`bootstrap_flash`)
 
