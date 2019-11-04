@@ -48,7 +48,6 @@ Si tu aplicación ya está en Rails 5.2.x, bastan los siguientes pasos:
      . $HOME/.profile
      ```
      después de esto sería posible instalar yarn de manera global (`doas yarn global add yarn --prefix /usr/local`) pero no es recomendado según documentación de yarn.  Así que es mejor adaptar scripts de arranque en sitios de producción para que empleen el ambiente del usuario en el que se instaló yarn.
-   * Aunque no es recomendable, puede requerirse (digamos en sitios de producción) que yarn sea ejecutado 
    * Agrega al archivo `Gemfile` la línea `gem 'webpacker'` y ejecuta `bundle install`
    * Desde el directorio donde puede correr la aplicación (`/` en aplicaciones y `test/dummy` en motores) ejecutar:
      ```sh
