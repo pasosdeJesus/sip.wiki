@@ -116,8 +116,18 @@ Si emplea una maquetación general diferente a la de sip asgurese de modificar e
 ...
 </head>
 ```
+## 1.3 Elimine o reduzca dependencia en jQuery
 
-## 1.3 Arranque de la aplicación
+En el archivo `app/assets/javascripts/application.js` remplace:
+```js
+$(document).on("turbolinks:load", function() {
+```
+por
+```js
+document.addEventListener("turbolinks:load", function() {
+```
+
+## 1.4 Arranque de la aplicación
 
 Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
 ```sh
