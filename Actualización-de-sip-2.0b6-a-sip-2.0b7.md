@@ -143,12 +143,13 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 # 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4
 
-* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  
+* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.
+  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
 
 # 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
-* Ya no hay méotod `size()`, use `.length`.
+* Ya no hay méotodo `size()`, use `.length`.
 * `getJSON` ya no emplea `.error` use `.fail`
 
 
