@@ -156,6 +156,7 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 # 4. Posibles cambios futuros
 A futuro deseamos continuar cambios a nivel de interfaz en las siguientes líneas:
+* Cambiar uso de algunas gemas Javascript que quedan: jquery-ui, pick-a-color, tiny-color
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas que se inició en sip recientemente: https://getbootstrap.com/docs/4.3/getting-started/theming/
 * Seguir las líneas generales que notamos a nivel de interfaz en otras aplicaciones rails recientes:
   - Usar módulos y webpack para implementarlo en navegadores
