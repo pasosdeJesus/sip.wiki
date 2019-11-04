@@ -123,101 +123,16 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 
 
-# 2. Cambios a plantillas ERB
+# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4
 
-A continuación documentamos como remplazar algunas funciones auxiliares de la gema `twitter-bootrap-rails`, aún cuando en sip las hemos definido para usos comunes (en `app/helpers/sip/bootstrap_helpers.rb`). 
-
-
-## 2.1 Barra de navegación sin ayudadores
-
-Cambiar
-```erb
-    <%= nav_bar :fixed => :top, 		￼
-￼       :brand => content_for?(:titulo) ? yield(:titulo) : Sip.titulo,		￼
-￼       brand_link: sip.root_url, 		￼     
-￼       :responsive => true do 		￼       
-￼     %>		￼         
-￼       <%= yield :menu %>		￼       
-￼     <% end %>
-```
-
-Por
-```erb
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="<%= main_app.root_url %>">
-    <%= content_for?(:titulo) ? yield(:titulo) : Sip.titulo %>
-  </a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navegation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <%= yield :menu %>
-  </div>
-</nav>
-```
-
-## 2.2 Menús sin ayudadores
-
-Cambiar
-```erb
- <%= menu_group do %>
-...
- <% end %>
-```
-por
-```erb
-  <ul class="navbar-nav mr-auto">
-...
-  </ul>
-```
-Cambiar
-```erb
- <%= drop_down "Formularios" do %>
-   <%= menu_item "Listado", mr519_gen.formularios_path %>
-   <%= menu_item "Nuevo", mr519_gen.new_formulario_path %>
-...
-  <% end %>
-```
-por
-```erb
- <li class="nav-item dropdown">
-￼   <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Formularios</a>
-   <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-     <%= link_to 'Listado',
-       mr519_gen.formularios_path, 
-       class: 'dropdown-item' %>
-     <%= link_to 'Nuevo',
-       mr519_gen.new_formulario_path, 
-       class: 'dropdown-item' %>
-...
-   </div>
-  </li>
-```
-
-Cambiar
-```erb
-<%= menu_group :pull => :right do %>
-...
-<% end %>
-```
-Por 
-```erb
-<ul class="navbar-nav mr-auto navbar-right">
-...
-</ul>
-```
-
-## 2.3 Cambiar bootstrap_flash
-Por algo como:
-```erb
-<% flash.each do |tipo, mensaje|  %>
-  <%= mensaje %>
-<% end %>  
-```
-
-3. Cambios en clases y atributos Bootstrap
-
+* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
+
+# 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
+
+* Ya no hay méotod `size()`, use `.length`.
+* `getJSON` ya no emplea `.error` use `.fail`
+
 
 
 # 4. Posibles cambios futuros
