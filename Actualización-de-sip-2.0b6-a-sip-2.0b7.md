@@ -8,7 +8,7 @@ Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
 * A nivel de experiencia de usuario por el cambio en Bootstrap 4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 * A nivel de Javascript porque comenzamos a remplazar jQuery por Javascript plano y algunos detalles cambiaron de jQuery 1.4 a jQuery 3.4.
-* A nivel de ERB hemos buscado minimizar el impacto de quitar las gemas para bootstrap y font-awesome creando funciones auxiliares basadas en las de la gemas `twitter-bootstrap-rails` y `font-awesome-rails`, con nombres en español pero con alias en inglés iguales a los de las gemas iniciales.  Para boostrap: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`), `barra_navegacion` (`nav_bar`) y `anuncios_bootstrap` (`bootstrap_flash`).  Para font-awesome `icono-fa` (`fa-icon`).
+* A nivel de ERB hemos buscado minimizar el impacto de quitar las gemas para bootstrap y font-awesome creando funciones auxiliares basadas en las de la gemas `twitter-bootstrap-rails` y `font-awesome-rails`, con nombres en español pero con alias en inglés iguales a los de las gemas iniciales.  
 
 
 Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo Bootstrap 3, jquery 1.4 y el uso generalizado de sprockets para transmitir Javascript (y la consecuente imposibilidad de usar módulos en Javascript) puede apuntar a la rama `r2.0b6`  de `sip`.
@@ -111,7 +111,7 @@ environment.loaders.append('expose', {
 ...
 module.exports = environment
 ```
-Si emplea una maquetación general diferente a la de sip asegurese de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
+Si empleas una maquetación general (layout) diferente a la de sip asegurate de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
 ```erb
 <head>
 ...
@@ -123,21 +123,46 @@ Si emplea una maquetación general diferente a la de sip asegurese de modificar 
 </head>
 ```
 
-# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4
+# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4 y cambio en Fontawesome
 
-* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.
-  
+
+* Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
-
+* Opcionalmente puedes cambiar las funciones auxiliares a español:
+  * Boostrap: 
+    * `grupo_menus` (`menu_group`)
+    * `opcion_menu` (`menu_item`)
+    * `despliega_abajo` (`drop_down`)
+    * `barra_navegacion` (`nav_bar`) y 
+    * `anuncios_bootstrap` (`bootstrap_flash`).
+  * Fontawesome:
+    * `icono-fa` (`fa-icon`).
 
 # 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
-* Ya no hay méotodo `size()`, use `.length`.
-* `getJSON` ya no emplea `.error` use `.fail`
+* Ya no hay méotodo `size()`, usa `.length`.
+* `getJSON` ya no emplea `.error`, usa `.fail`
 
-## 3.1 Elimine o reduzca dependencia en jQuery
 
-En el archivo `app/assets/javascripts/application.js` remplace:
+# 4 Arranque de la aplicación
+
+Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
+```sh
+RAILS_ENV=development bin/rails assets:precompile --trace
+```
+
+
+# 5. Otros cambios que podrías considerar
+
+* Cambiar uso de algunas gemas Javascript que quedan: jquery-ui, pick-a-color, tiny-color
+* Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas que se inició en sip recientemente: https://getbootstrap.com/docs/4.3/getting-started/theming/
+* Seguir las líneas generales a nivel de interfaz en otras aplicaciones rails recientes:
+  - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
+  - No emplear jQuery
+
+## 5.1 Reducir o eliminar la dependencia en jQuery
+
+En el archivo `app/assets/javascripts/application.js` remplaza:
 ```js
 $(document).on("turbolinks:load", function() {
 ```
@@ -146,26 +171,10 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-# 4 Arranque de la aplicación
 
-Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
-```sh
-RAILS_ENV=development bin/rails assets:precompile --trace
-```
+## 5.2 Empleando webpacker de un motor
 
-
-# 5. Posibles cambios futuros
-A futuro deseamos continuar cambios a nivel de interfaz en las siguientes líneas:
-* Cambiar uso de algunas gemas Javascript que quedan: jquery-ui, pick-a-color, tiny-color
-* Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas que se inició en sip recientemente: https://getbootstrap.com/docs/4.3/getting-started/theming/
-* Seguir las líneas generales que notamos a nivel de interfaz en otras aplicaciones rails recientes:
-  - Usar módulos y webpack para implementarlo en navegadores
-  - No emplear jQuery
-
-
-## 4.1 Empleando webpacker de un motor
-
-Quisieramos "factorizar" lo posible de los pasos anteriores en sip, sin embargo el soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
+El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
 De ese escrito diferimos en la sugerencia de emitir recursos compilados simplemente en `../public` porque aunque podría crear un "repositorio" de packs precompilados en /var/www/bundler/ruby/2.6/gems/public, en principio se mezclarían los de distintas versiones de gemas.  Por eso nos parece mejor:
 
@@ -199,4 +208,4 @@ resolved_paths: ['../active_record_migration_ui/public/']
 ```
 Sin embargo este método no es tan conveniente porque requiere poner la ruta de la gema --que puede cambiar ante cambio de versiones-- y no es directo emplear por ejemplo ```Gem::Specification``` porque el YAML de ```webpacker.yaml``` no aceptar ERB.
 
-Ambos métodos dan rutas diferentes para los recursos del motor (i.e /mimotor-packs/) y para la aplicación (/packs). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotr/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`, ni tampoco como operaría si se cambia el punto de montaje de la aplicació (parece que cada vez es menos frecuente el escenario de punto de montaje diferente a / por la popularidad de docker que en general deja lo que corre en /).
+Ambos métodos dan rutas diferentes para los recursos del motor (i.e `/mimotor-packs/`) y para la aplicación (`/packs`). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotr/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`, ni tampoco como operaría si se cambia el punto de montaje de la aplicación (parece que cada vez es menos frecuente el escenario de punto de montaje diferente a `/` por la popularidad de docker que en general deja lo que corre en `/`).
