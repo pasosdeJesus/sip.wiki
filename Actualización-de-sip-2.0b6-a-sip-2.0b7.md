@@ -28,6 +28,7 @@ gem 'font-awesome-rails'
 gem 'jquery-rails'
 gem 'turbolinks'
 gem 'twitter-bootstrap-rails'
+gem 'uglifier'
 ```
 Ejecute
 ```sh
