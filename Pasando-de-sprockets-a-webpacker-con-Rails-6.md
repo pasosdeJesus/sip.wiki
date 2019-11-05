@@ -96,8 +96,24 @@ Los paquetes npm deben estar en el directorio `node_modules` y allí los pondrá
 
 El soporte para webpacker en motores es apenas incipiente y el camino que han seguido los desarrolladores de rails, ha sido publicar paquetes npm como `@rails/actioncable`, `@rails/activestorage`, `@rails/ujs` y `@rails/webpacker`, que proceden de las gemas actioncable, activestorage, rails y webpacker respectivamente y por lo mismo cambian de versión de forma simultanea gemas y paquetes npm.
 
+# 3. Consideraciones durante la migración
 
-# 3. Ejemplo mínimo con Action Text
+# 3.1 Arranque de la aplicación
+Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
+```sh
+RAILS_ENV=development bin/rails assets:precompile --trace
+```
+de no hacerse es posible que la aplicación se congele al cargarla en modo desarrollo tipicamente después de presentar:
+```
+bin/rails s ...
+...
+formato_fecha:
+yyyy-mm-dd
+relative_url_root:
+/
+```
+
+# 4. Ejemplo mínimo con Action Text
 
 En Rails 6 la forma por omisión de emplear el editor enriquecido `trix` es mediante webpacker.  A continuación pasos para lograr su operación:
 
