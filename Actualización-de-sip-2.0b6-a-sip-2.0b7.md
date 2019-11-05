@@ -154,8 +154,8 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 
 # 5. Otros cambios que podrías considerar
 
-* Cambiar uso de algunas gemas Javascript que quedan: jquery-ui, pick-a-color, tiny-color
-* Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas que se inició en sip recientemente: https://getbootstrap.com/docs/4.3/getting-started/theming/
+* Cambiar uso de algunas gemas Javascript que quedan: `jquery-ui`, `pick-a-color`, `tiny-color`
+* Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
 * Seguir las líneas generales a nivel de interfaz en otras aplicaciones rails recientes:
   - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
   - No emplear jQuery
@@ -171,8 +171,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-
-## 5.2 Empleando webpacker de un motor
+## 5.2 Empler webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
