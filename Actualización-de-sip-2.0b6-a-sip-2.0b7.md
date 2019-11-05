@@ -1,27 +1,27 @@
 Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
-1. La necesidad de actualizar 2 grandes dependencias obsoletas que veniamos empleando y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
+1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
-2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo que resumimos en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 
 Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
 * A nivel de experiencia de usuario por el cambio en Bootstrap 4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 * A nivel de Javascript porque comenzamos a remplazar jQuery por Javascript plano y algunos detalles cambiaron de jQuery 1.4 a jQuery 3.4.
-* A nivel de ERB hemos buscado minimizar el impacto de quitar la gema de bootstrap creando funciones auxiliares basadas en las de la gema `twitter-bootstrap-rails`, con nombres en español pero con alias en inglés iguales a los de esa gema: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`), `barra_navegacion` (`nav_bar`) y `anuncios_bootstrap` (`bootstrap_flash`)
+* A nivel de ERB hemos buscado minimizar el impacto de quitar las gemas para bootstrap y font-awesome creando funciones auxiliares basadas en las de la gemas `twitter-bootstrap-rails` y `font-awesome-rails`, con nombres en español pero con alias en inglés iguales a los de las gemas iniciales.  Para boostrap: `grupo_menus` (`menu_group`), `opcion_menu` (`menu_item`), `despliega_abajo` (`drop_down`), `barra_navegacion` (`nav_bar`) y `anuncios_bootstrap` (`bootstrap_flash`).  Para font-awesome `icono-fa` (`fa-icon`).
 
 
-Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo bootstrap 3, jquery 1.4 y el uso de sprockets puede apuntar a la rama `r2.0b6`  de `sip`.
+Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo Bootstrap 3, jquery 1.4 y el uso generalizado de sprockets para transmitir Javascript (y la consecuente imposibilidad de usar módulos en Javascript) puede apuntar a la rama `r2.0b6`  de `sip`.
 
 
 ---
 
  
-# 1. Preparación de recursos mediante webpack y sprockets
+# 1. Preparación de recursos mediante `webpack` y `sprockets`
 
-## 1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes npm
+## 1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
 
-De `Gemfile` retire:
+De `Gemfile` retira:
 ```
 gem `chosen-rails`
 gem 'font-awesome-rails'
@@ -30,32 +30,33 @@ gem 'turbolinks'
 gem 'twitter-bootstrap-rails'
 gem 'uglifier'
 ```
-Ejecute
+Y ejecuta:
 ```sh
 bundle update; bundle install
 ```
-Y después pase a paquetes npm con:
+Después descarga los paquetes npm con:
 ```sh
 yarn add @rails/ujs  turbolinks chosen-js jquery expose-loader popper.js bootstrap font-awesome
 ```
 Esto último debe modificar el archivo `package.json`, el cual debe incluir los paquetes mencionados.
-Y después de esto ejecute:
+A continuación ejecuta:
 ```sh
 CXX=c++ yarn install
 ```
 
-## 1.2 Transmitir hojas de estilo de los diversos paquetes actualizados mediante sprockets pero los javascript mediante webpack:
+## 1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
 
 Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
-De los diversos archivos de `app/assets/stylesheets` retira inclusiones a versiones anteriores  bootstrap  y de chosen, es decir retira líneas de la forma:
+De los diversos archivos de `app/assets/stylesheets` retira stylesheets provenientes de versiones anteriores (los de las nuevas ya se incluyen en sip):
 ```css
-*= require twitter-bootstrap-static/bootstrap
 *= require chosen
 *= require font-awesome
+*= require twitter-bootstrap-static/bootstrap
 ```
+
 Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes eran gemas:
 ```
 //= require bootstrap
