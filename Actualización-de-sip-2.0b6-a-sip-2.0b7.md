@@ -122,7 +122,20 @@ Si emplea una maquetación general diferente a la de sip asegurese de modificar 
 ...
 </head>
 ```
-## 1.3 Elimine o reduzca dependencia en jQuery
+
+# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4
+
+* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.
+  
+* Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
+
+
+# 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
+
+* Ya no hay méotodo `size()`, use `.length`.
+* `getJSON` ya no emplea `.error` use `.fail`
+
+## 3.1 Elimine o reduzca dependencia en jQuery
 
 En el archivo `app/assets/javascripts/application.js` remplace:
 ```js
@@ -133,7 +146,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 1.4 Arranque de la aplicación
+# 4 Arranque de la aplicación
 
 Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
 ```sh
@@ -141,21 +154,7 @@ RAILS_ENV=development bin/rails assets:precompile --trace
 ```
 
 
-
-# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4
-
-* Verifique que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.
-  
-* Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
-
-# 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
-
-* Ya no hay méotodo `size()`, use `.length`.
-* `getJSON` ya no emplea `.error` use `.fail`
-
-
-
-# 4. Posibles cambios futuros
+# 5. Posibles cambios futuros
 A futuro deseamos continuar cambios a nivel de interfaz en las siguientes líneas:
 * Cambiar uso de algunas gemas Javascript que quedan: jquery-ui, pick-a-color, tiny-color
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas que se inició en sip recientemente: https://getbootstrap.com/docs/4.3/getting-started/theming/
