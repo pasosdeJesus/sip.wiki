@@ -52,25 +52,25 @@ Rails.application.config.assets.paths << Rails.root.join('node_modules')
 ```
 De los diversos archivos de `app/assets/stylesheets` retira inclusiones a versiones anteriores  bootstrap  y de chosen, es decir retira líneas de la forma:
 ```css
-*=require twitter-bootstrap-static/bootstrap
+*= require twitter-bootstrap-static/bootstrap
 *= require chosen
 *= require font-awesome
 ```
 Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes eran gemas:
 ```
+//= require bootstrap
 //= require chosen-jquery 
+//= require jquery
+//= require turbolinks
 ```
 Indica a sprockets que emplee los CSS listos de los paquetes recientes, aprovechando que sip ya los configura, editando `app/assets/stylesheets/application.css` para asegurar que incluye:
 ```css
 *= require sip/application.css
 ```
-antes de
-```css
-*= require_self
-```
 
 
-En `app/javascript/packs/application.js` indica que Javascript cargar con:
+
+En `app/javascript/packs/application.js` indica los Javascript a cargar con:
 ```js
 require("@rails/ujs").start()
 require("turbolinks").start()
