@@ -25,7 +25,6 @@ De `Gemfile` retire:
 ```
 gem `chosen-rails`
 gem 'font-awesome-rails'
-gem 'jquery-ui-rails'
 gem 'jquery-rails'
 gem 'turbolinks'
 gem 'twitter-bootstrap-rails'
