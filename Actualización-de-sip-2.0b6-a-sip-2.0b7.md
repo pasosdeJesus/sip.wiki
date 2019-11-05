@@ -144,15 +144,9 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
-# 4 Arranque de la aplicación
-
-Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
-```sh
-RAILS_ENV=development bin/rails assets:precompile --trace
-```
 
 
-# 5. Otros cambios que podrías considerar
+# 4. Otros cambios que podrías considerar
 
 * Cambiar uso de algunas gemas Javascript que quedan: `jquery-ui`, `pick-a-color`, `tiny-color`
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
