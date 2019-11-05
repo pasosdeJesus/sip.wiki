@@ -98,7 +98,7 @@ El soporte para webpacker en motores es apenas incipiente y el camino que han se
 
 # 3. Consideraciones durante la migración
 
-# 3.1 Arranque de la aplicación
+## 3.1 Arranque de la aplicación
 Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
 ```sh
 RAILS_ENV=development bin/rails assets:precompile --trace
