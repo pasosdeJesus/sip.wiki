@@ -51,7 +51,7 @@ En general los nuevos Javascript evitan jQuery y es recomendable ir convirtiendo
 En el transito, para tener disponible jQuery en el ambiente global (cargado con sprockets) y en todo módulo (cargado con webpacker) nos ha funcionado una solución que mezcla <https://inopinatus.org/2019/09/14/webpacker-jquery-and-jquery-plugins/> con <https://github.com/rails/webpacker/blob/master/docs/webpack.md>:
 ```sh
 $ yarn add expose-loader
-$ yarn install
+$ CXX=c++ yarn install
 ```
 Y en `config/webpack/environment.js` :
 ```js
