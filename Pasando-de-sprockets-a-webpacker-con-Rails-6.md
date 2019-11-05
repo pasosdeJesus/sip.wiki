@@ -1,8 +1,8 @@
 La función de webpacker y sprockets es la misma: preparar y desplegar junto con cada página HTML de una aplicación los recursos javascript, CSS e imagenes que se requieran. 
 
-La necesidad de cambiar de sprockets (o tubería de recursos de Rails) a webpacker en lo que a Javascript respecta se debe a los cambios en el sistema de módulos de Javascript  (cuya estandarización es más bien reciente, ver <https://auth0.com/blog/javascript-module-systems-showdown/>) y a la alta velocidad en cambios a los paquetes npm que no hacen práctico mantener gemas de las mismas.  
+La necesidad de cambiar de sprockets (o tubería de recursos de Rails) a webpacker, en lo que a Javascript respecta, se debe a los módulos Javascript que no pueden manejarse con sprockets sino con webpack que viene convirtiendose en la solución estándar para implementar módulos en navegadores . 
 
-sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la cual es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
+sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
 
 Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay un servicio gratuito que convierten en línea algunos paquetes para bower a gemas: https://rails-assets.org/.  Sin embargo notamos que el equipo de desarrollo de Rails y en general las aplicaciones sobre Rails están migrando buena parte de sus Javascript a módulos Javascript que se distribuyen vía npm  y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría hacer webpack).
 
@@ -109,8 +109,16 @@ bin/rails s ...
 ...
 formato_fecha:
 yyyy-mm-dd
-relative_url_root:
+ relative_url_root:
 /
+```
+y que no se pueda detener con Control-C sino que deba matarse el proceso con señal 9. Por ejemplo puede buscar la instancia de puma que corre en puerto 2400 con
+```
+ps ax | grep 2400
+```
+y si el número del proceso es 54837 puede matarlo con:
+```
+kill -9 54837
 ```
 
 # 4. Ejemplo mínimo con Action Text
