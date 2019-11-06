@@ -2,7 +2,7 @@ Este cambio de versión representa un amplio cambio a nivel de interfaz motivado
 1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
-2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen, bootstrap-datepicker y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 
 Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
@@ -23,7 +23,8 @@ Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más 
 
 De `Gemfile` retira:
 ```
-gem `chosen-rails`
+gem 'bootstrap-datepicker'
+gem 'chosen-rails'
 gem 'font-awesome-rails'
 gem 'jquery-rails'
 gem 'turbolinks'
@@ -34,9 +35,9 @@ Y ejecuta:
 ```sh
 bundle update; bundle install
 ```
-Después descarga los paquetes npm con:
+Después desde el directorio de la aplicación (i.e / en caso de aplicaciones y test/dummy en caso de motores) descarga los paquetes npm con:
 ```sh
-yarn add @rails/ujs  turbolinks chosen-js jquery expose-loader popper.js bootstrap font-awesome
+yarn add @rails/ujs  turbolinks chosen-js jquery expose-loader popper.js bootstrap font-awesome bootstrap-datepicker
 ```
 Esto último debe modificar el archivo `package.json`, el cual debe incluir los paquetes mencionados.
 A continuación ejecuta:
@@ -55,6 +56,7 @@ De los diversos archivos de `app/assets/stylesheets` retira stylesheets provenie
 *= require chosen
 *= require font-awesome
 *= require twitter-bootstrap-static/bootstrap
+*= require bootstrap-datepicker
 ```
 
 Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes eran gemas:
@@ -63,24 +65,28 @@ Retira de archivos de `app/assets/javascripts` inclusiones de paquetes que antes
 //= require chosen-jquery 
 //= require jquery
 //= require turbolinks
+//= require jquery-ui/widgets/autocomplete
+//= require bootstrap-datepicker
 ```
 Indica a sprockets que emplee los CSS listos de los paquetes recientes, aprovechando que sip ya los configura, editando `app/assets/stylesheets/application.css` para asegurar que incluye:
 ```css
 *= require sip/application.css
 ```
 
-
-
-En `app/javascript/packs/application.js` indica los Javascript a cargar con:
+Desde el directorio de la aplicación en `app/javascript/packs/application.js` indica los Javascript a cargar con:
 ```js
-require("@rails/ujs").start()
-require("turbolinks").start()
+console.log('Hola Mundo desde Webpacker')
 
-import {$, jQuery} from "jquery"
+require('@rails/ujs').start()   // Javascript no intrusivo segun rails
+require('turbolinks').start()   // Acelera carga de paginas
 
-import "popper.js"
-import "bootstrap"
-import "chosen-js/chosen.jquery"
+import {$, jQuery} from 'jquery';
+import 'popper.js'              // Dialogos emergentes usados por bootstrap
+import 'bootstrap'              // Maquetacion y elementos de diseño
+import 'chosen-js/chosen.jquery';       // Cuadros de seleccion potenciados
+import 'bootstrap-datepicker'
+import 'bootstrap-datepicker/dist/locales/bootstrap-datepicker.es.min.js'
+import 'jquery-ui'
 ```
 Asegura la carga de jQuery de forma global (mientras se tenga esa dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
 
