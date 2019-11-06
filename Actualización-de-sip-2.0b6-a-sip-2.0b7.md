@@ -132,7 +132,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 # 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4 y cambio en Fontawesome
 
 
-* Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro que debe ser false.  
+* Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
 * Opcionalmente puedes cambiar las funciones auxiliares a español:
   * Boostrap: 
