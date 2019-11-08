@@ -44,7 +44,8 @@ import('./modules/square.mjs').then((Module) => {
 });
 ```
 
-## 1.3 El caso de `jquery`
+## 1.3 Paquetes que deben estar en el ambiente global
+### 1.3.1 `jquery`
 
 En general los nuevos Javascript evitan jQuery y es recomendable ir convirtiendo lo que falte a Javascript plano (también llamado Javascript vainilla).
 
@@ -82,6 +83,23 @@ environment.loaders.append('expose', {
 module.exports = environment
 ```
 
+### 1.3.2 tinycolors2
+
+Además de agregarlo con `yarn add tinycolor2` exponerlo globalment desde `config/webpack/environment.js`:
+
+```js
+const webpack = require('webpack') 
+
+environment.plugins.prepend( 
+  'Provide',
+  new webpack.ProvidePlugin({ 
+    ...
+    tinycolor: 'tinycolor2'
+  })
+)      
+
+```
+ 
 # 2. ¿Cómo operan `webpacker` y `webpack`?
 
 `webpack` es una aplicación que compila módulos Javascript con las traducciones previas que cada uno requiera (por ejemplo Coffescript o de versiones más recientes de Javascript a unas más clásicas y soportadas) y que genera un archivo con todo incluido apto para transmitir al navegador.   
