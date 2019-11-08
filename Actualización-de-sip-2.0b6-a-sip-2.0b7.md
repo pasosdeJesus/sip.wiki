@@ -154,8 +154,6 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
-
-
 # 4. Otros cambios que podrías considerar
 
 * Cambiar uso de algunas gemas Javascript que quedan: `jquery-ui`, `pick-a-color`, `tiny-color`
@@ -164,7 +162,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
   - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
   - No emplear jQuery
 
-## 5.1 Reducir o eliminar la dependencia en jQuery
+## 4.1 Reducir o eliminar la dependencia en jQuery
 
 En el archivo `app/assets/javascripts/application.js` remplaza:
 ```js
@@ -175,7 +173,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 5.2 Empler webpacker de motores en paralelo a los de la aplicación
+## 4.2 Empler webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
