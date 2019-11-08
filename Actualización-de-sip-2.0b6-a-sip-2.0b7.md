@@ -156,7 +156,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 
 # 4. Otros cambios que podrías considerar
 
-* Cambiar uso de algunas gemas Javascript que quedan: `jquery-ui`, `pick-a-color`, `tiny-color`
+* Cambiar uso de gemas Javascript con sprockets por paquetes npm con webpacker
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
 * Seguir las líneas generales a nivel de interfaz en otras aplicaciones rails recientes:
   - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
