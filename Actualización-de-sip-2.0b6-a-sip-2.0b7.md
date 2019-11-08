@@ -1,7 +1,7 @@
 Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
 1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
-  a. Bootstrap 3 a Bootstrap 4
-  b. Jquery 1.4 a Jquery 3.4.1
+  * Bootstrap 3 a Bootstrap 4
+  * Jquery 1.4 a Jquery 3.4.1
 2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen, bootstrap-datepicker y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 
 Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
