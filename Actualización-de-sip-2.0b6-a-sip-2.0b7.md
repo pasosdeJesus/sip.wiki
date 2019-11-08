@@ -92,11 +92,10 @@ import 'jquery-ui'
 import 'pick-a-color'
 import {tinycolor}  from 'tinycolor2'
 ```
-Asegura la carga de jQuery de forma global (mientras se tenga esa dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
+Asegura la carga de jQuery y tinycolors2 de forma global (mientras se tenga esas dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
 
 ```js
 const { environment } = require('@rails/webpacker')
-...
 
 const webpack = require('webpack')
 
@@ -107,6 +106,7 @@ environment.plugins.prepend(
     jQuery: 'jquery',
     jquery: 'jquery',
     Popper: ['popper.js', 'default'],
+    tinycolor: 'tinycolor2'
   })
 )
 
@@ -114,7 +114,8 @@ environment.loaders.append('expose', {
     test: require.resolve('jquery'),
     use: [
           { loader: 'expose-loader', options: '$' },
-          { loader: 'expose-loader', options: 'jQuery' }
+          { loader: 'expose-loader', options: 'jQuery' },
+          { loader: 'expose-loader', options: 'tinycolor' }
         ]
 })
       
