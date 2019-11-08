@@ -117,7 +117,7 @@ ln -s ../../packs .
 
 Migrar una aplicación o un motor de sprockets a webpacker no es trivial, pues es importante (1) entender la operación de sprockets, de webpacker y de webpack (que a su vez requiere entender módulos de Javascript), (2) debe analizarse de forma particular cada gema con Javascript de la cual dependa la aplicación para realizar el cambio de la misma y (3) debe migrarse el Javascript de la aplicación a módulos.
 
-Ver por ejemplo 
+Ver por ejemplo https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-de-sip-2.0b6-a-sip-2.0b7
 
 ## 4.1 Arranque de la aplicación
 Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
