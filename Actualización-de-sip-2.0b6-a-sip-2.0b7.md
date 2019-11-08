@@ -92,7 +92,7 @@ import 'jquery-ui'
 import 'pick-a-color'
 import {tinycolor}  from 'tinycolor2'
 ```
-Asegura la carga de jQuery y tinycolors2 de forma global (mientras se tenga esas dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
+Asegura la carga de jQuery y tinycolors2 de forma global (mientras se tenga esas dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como:
 
 ```js
 const { environment } = require('@rails/webpacker')
@@ -119,7 +119,6 @@ environment.loaders.append('expose', {
         ]
 })
       
-...
 module.exports = environment
 ```
 Si empleas una maquetación general (layout) diferente a la de sip asegurate de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
