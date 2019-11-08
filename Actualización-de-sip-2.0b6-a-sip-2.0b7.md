@@ -2,7 +2,7 @@ Este cambio de versión representa un amplio cambio a nivel de interfaz motivado
 1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
-2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: font-awesome, chosen, bootstrap-datepicker y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap-datepicker, chosen, font-awesome, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 
 Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 
@@ -11,12 +11,11 @@ Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
 * A nivel de ERB hemos buscado minimizar el impacto de quitar las gemas para bootstrap y font-awesome creando funciones auxiliares basadas en las de la gemas `twitter-bootstrap-rails` y `font-awesome-rails`, con nombres en español pero con alias en inglés iguales a los de las gemas iniciales.  
 
 
-Dada la amplitud del cambio si en alguna aplicación prefiere mantener por más tiempo Bootstrap 3, jquery 1.4 y el uso generalizado de sprockets para transmitir Javascript (y la consecuente imposibilidad de usar módulos en Javascript) puede apuntar a la rama `r2.0b6`  de `sip`.
+Dada la amplitud del cambio si en alguna aplicación prefieres mantener por más tiempo Bootstrap 3, jquery 1.4 y el uso generalizado de sprockets para transmitir Javascript (y la consecuente imposibilidad de usar módulos en Javascript) puedes usar la rama `r2.0b6`  de `sip` (que no tendrá mantenimiento).
 
 
 ---
 
- 
 # 1. Preparación de recursos mediante `webpack` y `sprockets`
 
 ## 1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
@@ -27,6 +26,9 @@ gem 'bootstrap-datepicker'
 gem 'chosen-rails'
 gem 'font-awesome-rails'
 gem 'jquery-rails'
+gem 'jquery-ui-rails'
+gem 'pick-a-color-rails'
+gem 'tiny-color-rails'
 gem 'turbolinks'
 gem 'twitter-bootstrap-rails'
 gem 'uglifier'
@@ -35,9 +37,9 @@ Y ejecuta:
 ```sh
 bundle update; bundle install
 ```
-Después desde el directorio de la aplicación (i.e / en caso de aplicaciones y test/dummy en caso de motores) descarga los paquetes npm con:
+Después desde el directorio de la aplicación (i.e `/` en caso de aplicaciones y `test/dummy` en caso de motores) descarga los paquetes npm con:
 ```sh
-yarn add @rails/ujs  turbolinks chosen-js jquery jquery-ui expose-loader popper.js bootstrap font-awesome bootstrap-datepicker
+yarn add @rails/ujs  bootstrap bootstrap-datepicker chosen-js expose-loader font-awesome jquery jquery-ui pick-a-color popper.js  tinycolor2 turbolinks 
 ```
 Esto último debe modificar el archivo `package.json`, el cual debe incluir los paquetes mencionados.
 A continuación ejecuta:
