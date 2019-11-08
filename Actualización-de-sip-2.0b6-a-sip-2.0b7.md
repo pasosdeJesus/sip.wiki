@@ -89,6 +89,8 @@ import 'chosen-js/chosen.jquery';       // Cuadros de seleccion potenciados
 import 'bootstrap-datepicker'
 import 'bootstrap-datepicker/dist/locales/bootstrap-datepicker.es.min.js'
 import 'jquery-ui'
+import 'pick-a-color'
+import {tinycolor}  from 'tinycolor2'
 ```
 Asegura la carga de jQuery de forma global (mientras se tenga esa dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como lo siguiente (sin puntos suspensivos):
 
