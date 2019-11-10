@@ -1,3 +1,13 @@
+El cambio era requerido para modernizar la interfaz siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4:
+
+* Adaptable
+
+Entre los cambios visibles notará:
+- Ahora el tamaño del tipo de letra base es 16 (antes era 14)
+- Cambio en distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
+
+
+especto a lineamiento de twitter y la li
 Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
 1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
@@ -133,20 +143,29 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 </head>
 ```
 
-# 2. Cambios en HTML y CSS por paso de Bootstrap 3 a Bootstrap 4 y cambio en Fontawesome
-
+# 2. Cambios por actualiazación de dependencias
+## 2.1 Cambios por paso de Bootstrap 3 a Bootstrap 4
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
 * Opcionalmente puedes cambiar las funciones auxiliares a español:
-  * Boostrap: 
     * `grupo_menus` (`menu_group`)
     * `opcion_menu` (`menu_item`)
     * `despliega_abajo` (`drop_down`)
     * `barra_navegacion` (`nav_bar`) y 
     * `anuncios_bootstrap` (`bootstrap_flash`).
-  * Fontawesome:
+
+## 2.2 Fontawesome de 4.7 a 5
+
+* Puedes cambiar las funciones auxiliares a español:
     * `icono-fa` (`fa-icon`).
+* Copiamos las fuentes modificando:
+  ** `config/initializers/assets.rb`:
+```rb
+
+```
+* Usamos la versión SASS que facilita establecer ruta de las fuentes.
+
 
 # 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
