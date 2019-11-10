@@ -1,3 +1,5 @@
+# 1. Cambios en experiencia de usuario
+
 El cambio era requerido para modernizar la interfaz siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4:
 
 * Adaptable
@@ -6,6 +8,7 @@ Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16 (antes era 14)
 - Cambio en distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
 
+# 2. Cambios para desarrolladores que usan sip en motores o aplicaciones.
 
 especto a lineamiento de twitter y la li
 Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
