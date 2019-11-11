@@ -140,6 +140,14 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 </head>
 ```
 
+### 2.1.3 Pruebe el cambio
+
+Desde el directorio de la aplicación debería operar:
+```sh
+bin/rails assets:precompile --trace
+```
+Que debería crear diversos recursos en `public.../assets`
+
 ## 2.2 Cambios por paso de Bootstrap 3 a Bootstrap 4
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
