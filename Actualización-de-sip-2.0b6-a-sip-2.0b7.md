@@ -177,7 +177,7 @@ Rails.application.config.assets.precompile += %w( webfonts/fa-solid-900.eot webf
   - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
   - No emplear jQuery
 
-## 4.1 Reducir o eliminar la dependencia en jQuery
+## 3.1 Reducir o eliminar la dependencia en jQuery
 
 En el archivo `app/assets/javascripts/application.js` remplaza:
 ```js
@@ -188,7 +188,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 4.2 Empler webpacker de motores en paralelo a los de la aplicación
+## 3.2 Empler webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
