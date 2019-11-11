@@ -45,7 +45,7 @@ bundle update; bundle install
 ```
 Después desde el directorio de la aplicación (i.e `/` en caso de aplicaciones y `test/dummy` en caso de motores) descarga los paquetes npm con:
 ```sh
-yarn add @rails/ujs  bootstrap bootstrap-datepicker chosen-js expose-loader font-awesome jquery jquery-ui pick-a-color popper.js  tinycolor2 turbolinks 
+yarn add @rails/ujs  bootstrap bootstrap-datepicker chosen-js expose-loader @fortawesome/fontawesome-free jquery jquery-ui pick-a-color popper.js  tinycolor2 turbolinks 
 ```
 Esto último debe modificar el archivo `package.json`, el cual debe incluir los paquetes mencionados.
 A continuación ejecuta:
