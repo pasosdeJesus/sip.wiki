@@ -58,11 +58,10 @@ CXX=c++ yarn install
 
 ### 2.1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
 
-Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
-```ruby
-Rails.application.config.assets.paths << Rails.root.join('node_modules')
-Rails.application.config.assets.precompile += %w( webfonts/fa-solid-900.eot webfonts/fa-solid-900.svg webfonts/fa-solid-900.ttf )
-```
+El archivo  `config/initializers/assets.rb`  de sip ya incluye lo necesario para que:
+* sprockets cargue recursos de `node_modules`
+* copiar fuentes de fontawesome y gráfico de chosen-js en directorio de recursos.
+
 De los diversos archivos de `app/assets/stylesheets` retira stylesheets provenientes de versiones anteriores (los de las nuevas ya se incluyen en sip):
 ```css
 *= require chosen
@@ -84,6 +83,8 @@ Indica a sprockets que emplee los CSS listos de los paquetes recientes, aprovech
 ```css
 *= require sip/application.css
 ```
+o que incluya otra hoja que a su vez incluya esa.
+
 
 Desde el directorio de la aplicación en `app/javascript/packs/application.js` indica los Javascript a cargar con:
 ```js
