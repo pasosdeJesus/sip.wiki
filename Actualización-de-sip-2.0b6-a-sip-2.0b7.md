@@ -6,32 +6,27 @@ El cambio era requerido para modernizar la interfaz siguiendo lineamientos de di
 
 Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16 (antes era 14)
-- Cambio en distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
+- Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
 
 # 2. Cambios para desarrolladores que usan sip en motores o aplicaciones.
 
-especto a lineamiento de twitter y la li
-Este cambio de versión representa un amplio cambio a nivel de interfaz motivado por:
-1. La necesidad de actualizar 2 grandes dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
+El cambio fue motivado por:
+1. La necesidad de actualizar varias dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
-2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap-datepicker, chosen, font-awesome, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+  * Fontawesome 4.7 a 5.0
+2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+3. Usar la gem sassc-rails en lugar de sass-rails pues sassc-rails es más veloz.
 
-Desde el punto de vista funcional y de desarrollo, son muchos los cambios:
-
-* A nivel de experiencia de usuario por el cambio en Bootstrap 4 que por ejemplo emplea tipografía por omisión de 16px (mientras que con bootstrap 3 era 14px).  El espaciado de varios elementos también ha cambiado y la forma de desplegar dialogos emergentes es nueva.   Puede ver una referencia de los cambios en  https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
-* A nivel de Javascript porque comenzamos a remplazar jQuery por Javascript plano y algunos detalles cambiaron de jQuery 1.4 a jQuery 3.4.
-* A nivel de ERB hemos buscado minimizar el impacto de quitar las gemas para bootstrap y font-awesome creando funciones auxiliares basadas en las de la gemas `twitter-bootstrap-rails` y `font-awesome-rails`, con nombres en español pero con alias en inglés iguales a los de las gemas iniciales.  
-
+Hemos implementado varias funciones auxiliares que antes proveían las gemas de Bootstrap y de Fontawesome.
 
 Dada la amplitud del cambio si en alguna aplicación prefieres mantener por más tiempo Bootstrap 3, jquery 1.4 y el uso generalizado de sprockets para transmitir Javascript (y la consecuente imposibilidad de usar módulos en Javascript) puedes usar la rama `r2.0b6`  de `sip` (que no tendrá mantenimiento).
 
 
----
 
-# 1. Preparación de recursos mediante `webpack` y `sprockets`
+## 2.1 Preparación de recursos mediante `webpack` y `sprockets`
 
-## 1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
+### 2.1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
 
 De `Gemfile` retira:
 ```
@@ -60,7 +55,7 @@ A continuación ejecuta:
 CXX=c++ yarn install
 ```
 
-## 1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
+### 2.1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
 
 Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
@@ -146,8 +141,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 </head>
 ```
 
-# 2. Cambios por actualiazación de dependencias
-## 2.1 Cambios por paso de Bootstrap 3 a Bootstrap 4
+## 2.2 Cambios por paso de Bootstrap 3 a Bootstrap 4
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
@@ -157,8 +151,9 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
     * `despliega_abajo` (`drop_down`)
     * `barra_navegacion` (`nav_bar`) y 
     * `anuncios_bootstrap` (`bootstrap_flash`).
+* Puede ver un resumen de cambios que nos parece completo en: https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 
-## 2.2 Fontawesome de 4.7 a 5
+## 2.3 Fontawesome de 4.7 a 5
 
 * Puedes cambiar las funciones auxiliares a español:
     * `icono-fa` (`fa-icon`).
@@ -170,13 +165,13 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 * Usamos la versión SASS que facilita establecer ruta de las fuentes.
 
 
-# 3. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
+## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
 * Ya no hay méotodo `size()`, usa `.length`.
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
-# 4. Otros cambios que podrías considerar
+# 3. Otros cambios que podrías considerar
 
 * Cambiar uso de gemas Javascript con sprockets por paquetes npm con webpacker
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
