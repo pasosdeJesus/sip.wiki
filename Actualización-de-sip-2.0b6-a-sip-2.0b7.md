@@ -58,6 +58,7 @@ CXX=c++ yarn install
 Indica a sprockets que puede usar como fuente los paquetes npm añadiendo en `config/initializers/assets.rb`:
 ```ruby
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
+Rails.application.config.assets.precompile += %w( webfonts/fa-solid-900.eot webfonts/fa-solid-900.svg webfonts/fa-solid-900.ttf )
 ```
 De los diversos archivos de `app/assets/stylesheets` retira stylesheets provenientes de versiones anteriores (los de las nuevas ya se incluyen en sip):
 ```css
