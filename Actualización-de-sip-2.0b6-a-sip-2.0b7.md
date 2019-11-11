@@ -157,13 +157,13 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 
 * Puedes cambiar las funciones auxiliares a español:
     * `icono-fa` (`fa-icon`).
-* Copiamos las fuentes modificando:
-  ** `config/initializers/assets.rb`:
+* El paquete @fortawesome/fontawesome-free 
+* Las fuentes se copian en `public.../@fortawesome/fontawesome-free/webfonts/`, debe modificarse
+ `config/initializers/assets.rb`:
 ```rb
-
+Rails.application.config.assets.precompile += %w( webfonts/fa-solid-900.eot webfonts/fa-solid-900.svg webfonts/fa-solid-900.ttf )
 ```
-* Usamos la versión SASS que facilita establecer ruta de las fuentes.
-
+* Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path`
 
 ## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
