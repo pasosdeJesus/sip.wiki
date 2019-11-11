@@ -3,7 +3,7 @@
 El cambio era requerido para modernizar la interfaz y hacerla más adaptable a dispositivos de diversos tamaños siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4.
 
 Entre los cambios visibles notará:
-- Ahora el tamaño del tipo de letra base es 16 (antes era 14)
+- Ahora el tamaño del tipo de letra base es 16px (antes era 14px)
 - Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
 
 # 2. Cambios para desarrolladores que usan sip en motores o aplicaciones.
