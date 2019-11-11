@@ -1,8 +1,6 @@
 # 1. Cambios en experiencia de usuario
 
-El cambio era requerido para modernizar la interfaz siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4:
-
-* Adaptable
+El cambio era requerido para modernizar la interfaz y hacerla más adaptable a dispositivos de diversos tamaños siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4.
 
 Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16 (antes era 14)
