@@ -4,9 +4,12 @@ El cambio era requerido para modernizar la interfaz y hacerla más adaptable a d
 
 Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16px (antes era 14px)
-- Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones. Por ejemplo el navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
+- Se procura que los contenidos requieran desplazamiento vertical pero no tanto horizontal.
+- Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones:
+  - El navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
+  - Tamaño de los botones de acciones
 
-# 2. Cambios para desarrolladores que usan sip en motores o aplicaciones.
+# 2. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
 El cambio fue motivado por:
 1. La necesidad de actualizar varias dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
@@ -152,6 +155,7 @@ Que debería crear diversos recursos en `public.../assets`
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
+* Los botones ya no pueden tener clase `.btn-xs`, el más pequeños es `.btn-sm`.
 * Opcionalmente puedes cambiar las funciones auxiliares a español:
     * `grupo_menus` (`menu_group`)
     * `opcion_menu` (`menu_item`)
