@@ -42,6 +42,8 @@ gem 'turbolinks'
 gem 'twitter-bootstrap-rails'
 gem 'uglifier'
 ```
+Remplaza `sass`, `sass-rails` y `sassc` por `sassc-rails`.
+
 Y ejecuta:
 ```sh
 bundle update; bundle install
