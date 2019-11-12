@@ -161,6 +161,11 @@ Que debería crear diversos recursos en `public.../assets`
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
 * Los botones ya no pueden tener clase `.btn-xs`, el más pequeños es `.btn-sm`.
+* El navegador de páginas requiere que cada enlace tenga la clase `page-link`, por ejemplo:
+```rb
+<%= will_paginate @informes, { param_name: :pagina, 
+  class: 'page-link' }  %>  
+```
 * Opcionalmente puedes cambiar las funciones auxiliares a español:
     * `grupo_menus` (`menu_group`)
     * `opcion_menu` (`menu_item`)
