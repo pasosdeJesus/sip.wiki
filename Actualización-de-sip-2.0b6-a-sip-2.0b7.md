@@ -163,6 +163,7 @@ Que debería crear diversos recursos en `public.../assets`
 * Los botones ya no pueden tener clase `.btn-xs`, el más pequeños es `.btn-sm` (en general ya no se usa `-xs`).
 * La grilla ya no emplea `col-medio-offset-num` sino `offset-medio-num`.
 * En bootstrap 4 ya no hay paneles (panel), ahora deben usarse tarjetas (cards).
+* Cambio la forma de especificar un panel con pestañas, ahora cada elemento `li` debe tener clase `nav-item` y cada elemento `a` debe tener clase `nav-link`.
 * El navegador de páginas requiere que cada enlace tenga la clase `page-link`, por ejemplo:
 ```rb
 <%= will_paginate @informes, { param_name: :pagina, 
