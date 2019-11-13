@@ -142,8 +142,13 @@ y si el número del proceso es 54837 puede matarlo con:
 kill -9 54837
 ```
 
-## 1.3 Paquetes que deben estar en el ambiente global
-### 1.3.1 `jquery`
+## 4.2 Ambiente en navegador
+De lo que hemos experimentando notamos que si javascript/packs/application.js usa import de ES6 la aplicación corre en el ambiente de ese archivo.   Los script de los HTML se cargan en el mismo ambiente, así como los recursos servidors por sprockets.
+
+Si se hace otro archivo javascript/packs/modulo2.js por lo visto se carga en un ambiente diferente.
+ 
+## 4.3 Paquetes que deben estar en el ambiente global
+### 4.3.1 `jquery`
 
 En general los nuevos Javascript evitan jQuery y es recomendable ir convirtiendo lo que falte a Javascript plano (también llamado Javascript vainilla).
 
@@ -181,7 +186,7 @@ environment.loaders.append('expose', {
 module.exports = environment
 ```
 
-### 1.3.2 tinycolors2
+### 4.3.2 tinycolors2
 
 Además de agregarlo con `yarn add tinycolor2` exponerlo globalment desde `config/webpack/environment.js`:
 
