@@ -160,11 +160,11 @@ Que debería crear diversos recursos en `public.../assets`
 ## 2.2 Cambios por paso de Bootstrap 3 a Bootstrap 4
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
-* Las imagenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
+* Las imágenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
 * Los botones ya no pueden tener clase `.btn-xs`, el más pequeños es `.btn-sm` (en general ya no se usa `-xs`).
 * La grilla ya no emplea `col-medio-offset-num` sino `offset-medio-num`.
-* En bootstrap 4 ya no hay paneles (panel), ahora deben usarse tarjetas (cards).
-* Cambio la forma de especificar un panel con pestañas: ahora cada elemento `li` debe tener clase `nav-item` y cada elemento `a` debe tener clase `nav-link`.  El `li` de la pestaña que debe comenzar activa debe tener enlace con clase `active` y atributo `aria-selected="true"`. El `tab-pane` activo debe tener clases `active show` Cada panel de contenido con clase `tab-pane` es más "chévere" con la clase `fade`.
+* En bootstrap 4 ya no hay paneles (`panel`), ahora deben usarse tarjetas (`card`).
+* Cambio la forma de especificar un panel con pestañas: ahora cada elemento `li` debe tener clase `nav-item` y cada elemento `a` debe tener clase `nav-link`.  El `li` de la pestaña que debe comenzar activa debe tener enlace con clase `active` y atributo `aria-selected="true"`. El `tab-pane` inicialmente activo debe tener clases `active show`. Cada panel de contenido con clase `tab-pane` es más "chévere" con la clase `fade`.
 * El navegador de páginas requiere que cada enlace tenga la clase `page-link`, por ejemplo:
 ```rb
 <%= will_paginate @informes, { param_name: :pagina, 
@@ -176,18 +176,14 @@ Que debería crear diversos recursos en `public.../assets`
     * `despliega_abajo` (`drop_down`)
     * `barra_navegacion` (`nav_bar`) y 
     * `anuncios_bootstrap` (`bootstrap_flash`).
-* Puede ver un resumen de cambios que nos parece completo en: https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
+* Puedes ver un resumen de cambios que nos parece completo en: https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 
 ## 2.3 Fontawesome de 4.7 a 5
 
 * Puedes cambiar las funciones auxiliares a español:
     * `icono-fa` (`fa-icon`).
-* El paquete @fortawesome/fontawesome-free 
-* Las fuentes se copian en `public.../@fortawesome/fontawesome-free/webfonts/`, debe modificarse
- `config/initializers/assets.rb`:
-```rb
-Rails.application.config.assets.precompile += %w( webfonts/fa-solid-900.eot webfonts/fa-solid-900.svg webfonts/fa-solid-900.ttf )
-```
+* Ahora usamos el paquete npm `@fortawesome/fontawesome-free`
+* Las fuentes se copian automáticamente en `public.../@fortawesome/fontawesome-free/webfonts/`, porque modificamos en sip el archivo global `config/initializers/assets.rb`:
 * Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path`
 
 ## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
