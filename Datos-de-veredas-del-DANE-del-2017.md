@@ -13,3 +13,4 @@ Se encuentran los siguientes errores:
 - 2779 registros son veredas con nombre SIN DEFINIR (podría agregatseles el código de la vereda para diferenciarlos).
 
 El detalle de los errores se deja en la hoja de cálculo:
+https://github.com/pasosdeJesus/sip/raw/datos/geografia/problemas_CRVeredas_2017_Dane.ods
