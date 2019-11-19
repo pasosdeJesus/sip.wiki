@@ -5,6 +5,8 @@ Describimos el procesamiento que se hizo a datos veredales del 2017 obtenidos de
 
 A 18.Nov.2019 desde el sitio del DANE http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-nivel-de-referencia-de-veredas/ se elige 2017 y en el enlace que dice SHP se descarga una capa con veredas de Colombia en 2017 según el DANE.
 
+Según https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/ esta información tiene licenciamiento Creative Commons que sólo exige crédito.
+
 Del comprimido se extrae CRVeredas_2017.dbf que se abre con LibreOffice Calc, se guarda como CSV y se deja una copia en https://github.com/pasosdeJesus/sip/blob/datos/CRVeredas_2017.csv
 
 # 2. Pruebas de consistencia con DIVIPOLA 2018
@@ -35,18 +37,12 @@ Encontramos 112 veredas cuya vigencia dice `ESRI` (aún cuando las demás tienen
 # 4. Correcciones 
 - Se corrigieron los 73 departamentos y los 183 municipios que eran diferentes en DIVIPOLA 2018 privilegiando los del DIVIPOLA 2018.
 - De las veredas repetidas se detectaron 70 que tenían el mismo código (aunque diferente área), las cuales se eliminaron 
-  - 34264,15001,15001005,BOYACÁ,TUNJA,PIRGUA,2012,CATASTRO IGAC,NULL,1,"169,137616447",15,
-  - 34307,85440,85440010,CASANARE,VILLANUEVA,EL TRIUNFO,INDF,CORPORINOQUIA REVISIÓN EOT 2010,NULL,1,"645,469041258",85,
-  -  34320,63690,63690017,QUINDÍO,SALENTO,EL ROBLE,2017,POT SALENTO,CON CENTRO POBLADO,1,"637,072989831",63,
-  - 34322,63470,63470011,QUINDÍO,MONTENEGRO,LA CABAÑA,2017,POT MONTENEGRO,NULL,1,"24,2093589042",63,
-  - 34326,63001,63001041,QUINDÍO,ARMENIA,VEREDA SANTA ANA,2017,POT 2017,NULL,1,"59,1269185651",63,
-  - 34375,17001,17001052,CALDAS,MANIZALES,MORROGACHO PARTE,2009,DANE - ESRI,NULL,1,"140,926840678",17,
-  - 34428,50001,50001021,META,VILLAVICENCIO,LA CECILIA,2009,POT,NULL,1,"362,963873637",50,
-  - 34461,05129,05129008,ANTIOQUIA,CALDAS,LA CORRALA,2000,POT MUNICIPIO DE CALDAS,NULL,1,"2455,401088",05,
-  -34463,05001,05001032,ANTIOQUIA,MEDELLÍN,LAS PALMAS,2006,ALCALDIA MUNICIPAL,NULL,1,"1225,52626878",05,
-  - 34496,23660,23660006,CÓRDOBA,SAHAGÚN,CABECERA,2011,POT,CAMBIO DE CODIGO Y NOMBRE DE MPIO,1,"513,89223375",23,
-  - 34508,08001,08001002,ATLÁNTICO,BARRANQUILLA,JUAN MINA (2 veces)
-  - 34543,47245,47245008,MAGDALENA,EL BANCO,PUERTO ESTRELLA,INDF,DEFENSORIA,NULL,1,"22873,4467108",47,
-  - 19807040,CAUCA,TIMBÍO,TIMBIO (repetido 2 veces)
-  - 76364014,VALLE DEL CAUCA,JAMUNDÍ,SAN ISIDRO,2010,PBOT JAMUNDI (repetido 1 vez)
-  
+- De las veredas repetidas 138 tenían un nombre que no era 'SIN DEFINIR' ni 'SD'
+- A todas las veredas de nombre repetido se les agregó el código de la vereda al final entre paréntesis
+
+
+# 5. Reporte al DANE
+
+Para el caso del DIVIPOLA 2018 fue efectiva la comunicación por Twitter, porque en una revisión posterior se encontraron corregidos los errores reportados (ver https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Divipola-2018).  Sin embargo no obtuvimos respuesta alguna. 
+
+Se hace un derecho de petición referenciando lo que se encontró, se publica en ... y se 
