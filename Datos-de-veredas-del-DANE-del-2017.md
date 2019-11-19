@@ -16,8 +16,8 @@ https://danzadoresdejesucristo.onlyoffice.com/products/files/doceditor.aspx?file
 Se encuentran los siguientes errores:
 - En 73 registros el departamento no es correcto
 - En 183 registros el municipio no es correcto
-- 2930 registros corresponden a veredas con nombre repetido en el mismo municipio (en algunos casos con el mismo código de vereda).
-- 2779 registros son veredas con nombre SIN DEFINIR (podría agregarseles el código de la vereda para diferenciarlos).
+- 2930 registros corresponden a veredas con nombre repetido en el mismo municipio (en 70 registros con el mismo código de vereda).
+- 2779 registros son veredas con nombre SIN DEFINIR y 3 con nombre SD (podría agregarseles el código de la vereda para diferenciarlos).
 
 El detalle de los errores se deja en una hoja de cálculo:
 https://github.com/pasosdeJesus/sip/raw/datos/geografia/problemas_CRVeredas_2017_Dane.ods
@@ -34,8 +34,7 @@ Encontramos 112 veredas cuya vigencia dice `ESRI` (aún cuando las demás tienen
 
 # 4. Correcciones 
 - Se corrigieron los 73 departamentos y los 183 municipios que eran diferentes en DIVIPOLA 2018 privilegiando los del DIVIPOLA 2018.
-- De las veredas repetidas se detectaron que tenían el mismo código (aunque diferente área):
-  - 
+- De las veredas repetidas se detectaron 70 que tenían el mismo código (aunque diferente área), las cuales se eliminaron 
   - 34264,15001,15001005,BOYACÁ,TUNJA,PIRGUA,2012,CATASTRO IGAC,NULL,1,"169,137616447",15,
   - 34307,85440,85440010,CASANARE,VILLANUEVA,EL TRIUNFO,INDF,CORPORINOQUIA REVISIÓN EOT 2010,NULL,1,"645,469041258",85,
   -  34320,63690,63690017,QUINDÍO,SALENTO,EL ROBLE,2017,POT SALENTO,CON CENTRO POBLADO,1,"637,072989831",63,
