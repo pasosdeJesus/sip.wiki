@@ -1,4 +1,4 @@
-A 18.Nov.2019 desde http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-nivel-de-referencia-de-veredas/ se elige 2017 y en el enlace que dice SHP se descarga una capa con veredas de Colombia en 2017 según el DANE.
+A 18.Nov.2019 desde el sitio del DANE http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-nivel-de-referencia-de-veredas/ se elige 2017 y en el enlace que dice SHP se descarga una capa con veredas de Colombia en 2017 según el DANE.
 
 Del comprimido se extrae CRVeredas_2017.dbf que se abre con LibreOffice Calc, se guarda como CSV y se deja una copia en https://github.com/pasosdeJesus/sip/blob/datos/CRVeredas_2017.csv
 
