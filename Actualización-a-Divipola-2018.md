@@ -6,7 +6,7 @@ Puede consultar un resumen ejecutivo menos técnico en https://github.com/pasosd
 # 1. Fuente de datos
 
 Se descargó de https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2018.xls 
- 
+  
 Se hizo copia de lo descargado en: https://danzadoresdejesucristo.onlyoffice.com/products/files/doceditor.aspx?fileid=6068570&action=view&doc=WWNOSk1PeXpYVVpOUWhNaVMxUUJsUk9WTzkwV0NUMWpxWjV1VFpCUlpqUT0_IjYwNjg1NzAi0
 
 Se trata de 8016  centros poblados organizados en columnas:
@@ -460,3 +460,5 @@ SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
 Se hizo por twitter en:
 * https://twitter.com/pasosdeJesus/status/1112934788183310336
 * https://twitter.com/pasosdeJesus/status/1112935093671268353 
+
+No hubo respuesta por Twitter pero el 18.Nov.2019 en un muestreo al DIVIPOLA más recientes se encontraron correjidos todos los errores reportados.
