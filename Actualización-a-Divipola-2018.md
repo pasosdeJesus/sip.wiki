@@ -26,8 +26,8 @@ Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio
 Se convirtieron a CSV
 
 Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de digitación que detallamos en http://bit.ly/2OwFi9M dividos así:
-* Espacios faltantes o sobratens antes y después de paréntesis
-* Espacios faltantes o sobratens antes y después de guion
+* Espacios faltantes o sobrantes antes y después de paréntesis
+* Espacios faltantes o sobrantes antes y después de guion
 * Consistencia plural
 * Punto final sobrante
 * Confundir letras (N con M y Ñ con N).
