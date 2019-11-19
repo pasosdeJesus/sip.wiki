@@ -9,3 +9,5 @@ Se encuentran los siguientes errores:
 - En 183 registro el municipio no es correcto
 - 2930 registros corresponden a veredas con nombre repetido en el mismo municipio (en algunos casos con el mismo código de vereda).
 - 2779 registros son veredas con nombre SIN DEFINIR (podría agregatseles el código de la vereda para diferenciarlos).
+
+El detalle de los errores se deja en la hoja de cálculo:
