@@ -20,6 +20,7 @@ Se encuentran los siguientes errores:
 - En 183 registros el municipio no es correcto
 - 2930 registros corresponden a veredas con nombre repetido en el mismo municipio (en 70 registros con el mismo código de vereda).
 - 2779 registros son veredas con nombre SIN DEFINIR y 3 con nombre SD (podría agregarseles el código de la vereda para diferenciarlos).
+- 93 registros emplean guión, paréntesis o punto de manera errada.
 
 El detalle de los errores se deja en una hoja de cálculo:
 https://github.com/pasosdeJesus/sip/raw/datos/geografia/problemas_CRVeredas_2017_Dane.ods
