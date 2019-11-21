@@ -1,3 +1,4 @@
+* [Actualización-de-sip-2.0b6-a-sip-2.0b7](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-de-sip-2.0b6-a-sip-2.0b7)
 * [Pasando de sprockets a webpacker con Rails 6](https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6)
 * [Actualización a Rails 6 en 6 pasos](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Rails-6-en-6-pasos)
 * [Actualización a DIVIPOLA 2018](https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Divipola-2018)
