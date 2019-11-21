@@ -1,23 +1,23 @@
 # 1. Cambios en experiencia de usuario
 
-El cambio era requerido para modernizar la interfaz y hacerla más adaptable a dispositivos de diversos tamaños siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4.
+El cambio era requerido para modernizar la interfaz y hacerla más adaptable a dispositivos móviles siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4.
 
 Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16px (antes era 14px)
 - Se procura que los contenidos requieran desplazamiento vertical pero no tanto horizontal.
 - Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones:
   - El navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
-  - Tamaño de los botones de acciones
+  - Tamaño de los botones (en particular de acciones), que ahora son más grandes
 
 # 2. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
-El cambio fue motivado por:
-1. La necesidad de actualizar varias dependencias obsoletas que empleabamos y facilitar que aplicaciones que usen sip empleen paquetes npm más modernos y modulares para desarrollar interfaces:
+Los dos cambios mayores son:
+1. Actualizar varias dependencias obsoletas y facilitar que aplicaciones que usen `sip` empleen paquetes `npm` más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
   * Fontawesome 4.7 a 5.0
-2. La necesidad de usar más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases conceptuales estamos procurando resumir en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
-3. Usar la gem sassc-rails en lugar de sass-rails pues sassc-rails es más veloz.
+2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+3. Usar la gem `sassc-rails` que es más rápida para procesa SCSS que `sass-rails`.
 
 Hemos implementado varias funciones auxiliares que antes proveían las gemas de Bootstrap y de Fontawesome.
 
@@ -64,9 +64,10 @@ El archivo  `config/initializers/assets.rb`  de sip ya incluye lo necesario para
 * Sprockets cargue recursos de `node_modules`
 * Emplear versión SASS de bootstrap y de fontawesome
 * Copiar fuentes de fontawesome y gráfico de chosen-js en directorio de recursos.
-Así que no es necesario que repita esto en las fuentes de la aplicación.
 
-De los diversos archivos de `app/assets/stylesheets` retira stylesheets provenientes de versiones anteriores (los de las nuevas ya se incluyen en sip):
+Así que no es necesario que repitas esto en las fuentes de la aplicación.
+
+De los diversos archivos de `app/assets/stylesheets` retira hojas de estilo provenientes de versiones anteriores (los de las nuevas ya se incluyen en sip):
 ```css
 *= require chosen
 *= require font-awesome
@@ -137,7 +138,7 @@ environment.loaders.append('expose', {
       
 module.exports = environment
 ```
-Si empleas una maquetación general (layout) diferente a la de sip asegurate de modificar en `app/views/layouts/application.html.erb` el orden entre lo preparado por sprockets y lo preparado por webpack:
+Si empleas una maquetación general (layout) diferente a la de sip asegurate de modificar en `app/views/layouts/application.html.erb` el orden entre los javascript preparados por `sprockets` y los preparado por `webpack`:
 ```erb
 <head>
 ...
@@ -149,7 +150,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 </head>
 ```
 
-### 2.1.3 Pruebe el cambio
+### 2.1.3 Prueba el cambio
 
 Desde el directorio de la aplicación debería operar:
 ```sh
@@ -188,17 +189,20 @@ Que debería crear diversos recursos en `public.../assets`
 
 ## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
-* Ya no hay méotodo `size()`, usa `.length`.
+* Ya no hay método `size()`, usa `.length`.
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
 # 3. Otros cambios que podrías considerar
 
-* Cambiar uso de gemas Javascript con sprockets por paquetes npm con webpacker
+* Cambiar uso de otras gemas Javascript con sprockets por paquetes npm con webpacker
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
 * Seguir las líneas generales a nivel de interfaz en otras aplicaciones rails recientes:
   - Modificar el Javascript de tu aplicación para usar módulos y webpack para implementarlo en navegadores
   - No emplear jQuery
+* Usar webpack de motores
+ 
+En el resto de esta sección exploramos algunas de estas posibilidades.
 
 ## 3.1 Reducir o eliminar la dependencia en jQuery
 
@@ -238,7 +242,9 @@ Nos parce mejor dejar esos recursos en `public` dentro de la gema y en la aplica
 ```
 
 Así en la aplicación puede ejecutarse
+```
 bin/rails mimotor:webpacker:compile  
+```
 para compilar recursos a mimotor/public/mimotor-packs
 
 Otra posibilidad es modificar en la aplicación `config/webpacker` para incluir la ruta del motor entre las buscadas por ejemplo:
@@ -247,4 +253,4 @@ resolved_paths: ['../active_record_migration_ui/public/']
 ```
 Sin embargo este método no es tan conveniente porque requiere poner la ruta de la gema --que puede cambiar ante cambio de versiones-- y no es directo emplear por ejemplo ```Gem::Specification``` porque el YAML de ```webpacker.yaml``` no aceptar ERB.
 
-Ambos métodos dan rutas diferentes para los recursos del motor (i.e `/mimotor-packs/`) y para la aplicación (`/packs`). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotr/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`, ni tampoco como operaría si se cambia el punto de montaje de la aplicación (parece que cada vez es menos frecuente el escenario de punto de montaje diferente a `/` por la popularidad de docker que en general deja lo que corre en `/`).
+Ambos métodos dan rutas diferentes para los recursos del motor (i.e `/mimotor-packs/`) y para la aplicación (`/packs`). En modo de desarrollo esos espacios de nombres son servidos  por rack, pero no es tan claro en modo producción donde nginx tipicamente sirve `/packs` como hacerlo servir `/mimotor/packs` de una forma general ante cambio de versiones y ubicación de las fuentes de `mimotor`, ni tampoco como operaría si se cambia el punto de montaje de la aplicación (parece que cada vez es menos frecuente el escenario de punto de montaje diferente a `/` por la popularidad de docker que en general deja lo que corre en `/`).
