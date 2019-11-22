@@ -2,7 +2,7 @@ La función de webpacker y sprockets es la misma: preparar y desplegar junto con
 
 La necesidad de cambiar de sprockets (o tubería de recursos de Rails) a webpacker, en lo que a Javascript respecta, se debe a los módulos Javascript que no pueden manejarse con sprockets sino con webpack que viene convirtiendose en la solución estándar para implementar módulos en navegadores . 
 
-sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, la es más estándar en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
+sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es una gema que usa la herramienta Javascript `webpack`, que es muy común en el mundo Javascript por optimizar en tiempo de despliegue (o compilación) las diversas fuentes y módulos Javascript que requiera una aplicación y que realiza las traducciones necesarias. 
 
 Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay un servicio gratuito que convierten en línea algunos paquetes para bower a gemas: https://rails-assets.org/.  Sin embargo notamos que el equipo de desarrollo de Rails y en general las aplicaciones sobre Rails están migrando buena parte de sus Javascript a módulos Javascript que se distribuyen vía npm  y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría hacer webpack).
 
@@ -11,7 +11,7 @@ Para evitar por un tiempo la migración a módulos en Javascript es posible segu
 
 Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015 (CommonJS y APM), varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores.  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que emplea (si emplea alguno) y cargarlo, inicializarlo y usarlo de la forma correcta.
 
-Además de esas dificultades, los navegadores han implementado el sistema de módulos separado del ambiente global de ejecución Javascript, por lo que (1) no se puede experimentar con modulos desde la consola y (2) no es posible depurar desde la consola. 
+Además de esas dificultades, los navegadores han implementado el sistema de módulos separado del ambiente global de ejecución Javascript, por lo que (1) no se puede experimentar con modulos desde la consola y (2) es dificil depurar desde la consola. 
 
 ## 1.1 Módulos estándar o ESM
 
@@ -143,9 +143,9 @@ kill -9 54837
 ```
 
 ## 4.2 Ambiente en navegador
-De lo que hemos experimentando notamos que si javascript/packs/application.js usa import de ES6 la aplicación corre en el ambiente de ese archivo.   Los script de los HTML se cargan en el mismo ambiente, así como los recursos servidors por sprockets.
+De lo que hemos experimentando notamos que si `javascript/packs/application.js` usa `import` de ES6 la aplicación corre en el ambiente de ese archivo.   Los script de los HTML se cargan en el mismo ambiente, así como los recursos servidos por sprockets.
 
-Si se hace otro archivo javascript/packs/modulo2.js por lo visto se carga en un ambiente diferente.
+Si se hace otro archivo `javascript/packs/modulo2.js` por lo visto se carga en un ambiente diferente.
  
 ## 4.3 Paquetes que deben estar en el ambiente global
 ### 4.3.1 `jquery`
