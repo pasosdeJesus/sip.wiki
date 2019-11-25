@@ -185,7 +185,8 @@ Que debería crear diversos recursos en `public.../assets`
     * `icono-fa` (`fa-icon`).
 * Ahora usamos el paquete npm `@fortawesome/fontawesome-free`
 * Las fuentes se copian automáticamente en `public.../@fortawesome/fontawesome-free/webfonts/`, porque modificamos en sip el archivo global `config/initializers/assets.rb`:
-* Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path`
+* Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path
+* Fontawesome 5 ahora tiene una versión libre (que es la que usamos) y una pro o por pago.  Varios íconos que había en la versión 4.7 pasaron a la versión Pro.  Sin embargo la versión libre suele tener iconos alternativos, por ejemplo `fa-cloud-download` ahora está disponible en la version Pro, pero buscando entre los disponibles en la versión libre encontramos `fa-cloud-download-alt`.
 
 ## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
@@ -215,7 +216,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 3.2 Empler webpacker de motores en paralelo a los de la aplicación
+## 3.2 Emplear webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
