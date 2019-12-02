@@ -60,10 +60,10 @@ CXX=c++ yarn install
 
 ### 2.1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
 
-El archivo  `config/initializers/assets.rb`  de sip ya incluye lo necesario para que:
+El archivo  `config/initializers/assets.rb`  de `sip` ya incluye lo necesario para que:
 * Sprockets cargue recursos de `node_modules`
 * Emplear versión SASS de bootstrap y de fontawesome
-* Copiar fuentes de fontawesome y gráfico de chosen-js en directorio de recursos.
+* En modo de desarrollo emplear fuentes de fontawesome y gráfico de chosen-js de `node_modules` y al precompilar copiarlos con huellas (sha256) en directorio público de recursos (esto último no basta con chosen y fontawesome que originalmente no emplean huellas sino recursos como chosen-sprite.png, fontawesome.
 
 Así que no es necesario que repitas esto en las fuentes de la aplicación.
 
