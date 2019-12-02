@@ -12,7 +12,7 @@ Entre los cambios visibles notará:
 # 2. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
 Los dos cambios mayores son:
-1. Actualizar varias dependencias obsoletas y facilitar que aplicaciones que usen `sip` empleen paquetes `npm` más modernos y modulares para desarrollar interfaces:
+1. Actualizar varias dependencias obsoletas y facilitar que las aplicaciones que usen `sip` empleen paquetes `npm` más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
   * Fontawesome 4.7 a 5.0
