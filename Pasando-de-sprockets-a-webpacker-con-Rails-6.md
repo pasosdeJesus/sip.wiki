@@ -11,13 +11,13 @@ Para evitar por un tiempo la migración a módulos en Javascript es posible segu
 
 Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015 (CommonJS y APM), varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores.  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que emplea (si emplea alguno) y cargarlo, inicializarlo y usarlo de la forma correcta.
 
-Además de esas dificultades, los navegadores han implementado el sistema de módulos separado del ambiente global de ejecución Javascript, por lo que (1) no se puede experimentar con modulos desde la consola y (2) es dificil depurar desde la consola. 
+Además de esas dificultades, los navegadores han implementado el sistema de módulos estándar separado del ambiente global de ejecución Javascript, por lo que (1) no se puede experimentar con modulos desde la consola y (2) en ocasiones es difícil depurar desde la consola. 
 
 ## 1.1 Módulos estándar o ESM
 
 Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos deberían estar en archivos con extensión `.mjs` que deberían ser del tipo MIME `javascript/esm` y que deberían cargarse con `<script type='module' src='modulo.mjs'>` y mediante un servidor (no pueden cargarse directo de un archivo del computador donde correo el navegador).
 
-Un módulo puede exportar funciones asi como variables (`let` y `var`), constantes (`const`) y clases (`class`) bien cuando se definen o bien posteriormente con
+Un módulo puede exportar funciones así como variables (`let` y `var`), constantes (`const`) y clases (`class`) bien cuando se definen o bien posteriormente con
 ```mjs
   export {mivar, mifun, miconst, miclase}
 ```
@@ -42,6 +42,250 @@ import('./modules/square.mjs').then((Module) => {
     square1.reportPerimeter();
   })
 });
+```
+
+## 1.2 CommonJS
+
+Como se explica en <https://www.freecodecamp.org/news/javascript-modules-a-beginner-s-guide-783f7d7a5fcc/> es el sistema empleado por node.js, donde los módulo se cargan de forma sincróna.
+
+Un ejemplo de módulo tomado de allí es:
+```js
+function myModule() {
+  this.hello = function() {
+    return 'hello!';
+  }
+
+  this.goodbye = function() {
+    return 'goodbye!';
+  }
+}
+
+module.exports = myModule;
+```
+
+En otro archivo se usaría así:
+```js
+var myModule = require('myModule');
+
+var myModuleInstance = new myModule();
+myModuleInstance.hello(); // 'hello!'
+myModuleInstance.goodbye(); // 'goodbye!'
+```
+
+## 1.3 AMD
+
+Los módulos se cargan de manera asincrona como es más típico en navegadores.
+Un ejemplo de una definición de un módulo:
+```js
+define([], function() {
+
+  return {
+    hello: function() {
+      console.log('hello');
+    },
+    goodbye: function() {
+      console.log('goodbye');
+    }
+  };
+});
+```
+Y de su uso:
+```
+define(['myModule', 'myOtherModule'], function(myModule, myOtherModule) {
+  console.log(myModule.hello());
+});
+```
+
+## 1.4 UMD
+Permite definir módulos que se usen como CommonJS o como AMD para operar en clientes y en servidores.
+
+Un ejemplo
+```js 
+(function (root, factory) {
+  if (typeof define === 'function' && define.amd) {
+      // AMD
+    define(['myModule', 'myOtherModule'], factory);
+  } else if (typeof exports === 'object') {
+      // CommonJS
+    module.exports = factory(require('myModule'), require('myOtherModule'));
+  } else {
+    // Browser globals (Note: root is window)
+    root.returnExports = factory(root.myModule, root.myOtherModule);
+  }
+}(this, function (myModule, myOtherModule) {
+  // Methods
+  function notHelloOrGoodbye(){}; // A private method
+  function hello(){}; // A public method because it's returned (see below)
+  function goodbye(){}; // A public method because it's returned (see below)
+
+  // Exposed public methods
+  return {
+      hello: hello,
+      goodbye: goodbye
+  }
+}));
+```
+
+## 1.5 El patrón módulo
+
+### 1.5.1 Clausura anonima
+function () {
+  // We keep these variables private inside this closure scope
+  
+  var myGrades = [93, 95, 88, 0, 55, 91];
+  
+  var average = function() {
+    var total = myGrades.reduce(function(accumulator, item) {
+      return accumulator + item}, 0);
+    
+      return 'Your average grade is ' + total / myGrades.length + '.';
+  }
+
+  var failing = function(){
+    var failingGrades = myGrades.filter(function(item) {
+      return item < 70;});
+      
+    return 'You failed ' + failingGrades.length + ' times.';
+  }
+
+  console.log(failing());
+
+}());
+
+// ‘You failed 2 times.’
+
+### 1.5.2  Importando un global
+
+```js
+(function (globalVariable) {
+
+  // Keep this variables private inside this closure scope
+  var privateFunction = function() {
+    console.log('Shhhh, this is private!');
+  }
+
+  // Expose the below methods via the globalVariable interface while
+  // hiding the implementation of the method within the 
+  // function() block
+
+  globalVariable.each = function(collection, iterator) {
+    if (Array.isArray(collection)) {
+      for (var i = 0; i < collection.length; i++) {
+        iterator(collection[i], i, collection);
+      }
+    } else {
+      for (var key in collection) {
+        iterator(collection[key], key, collection);
+      }
+    }
+  };
+
+  globalVariable.filter = function(collection, test) {
+    var filtered = [];
+    globalVariable.each(collection, function(item) {
+      if (test(item)) {
+        filtered.push(item);
+      }
+    });
+    return filtered;
+  };
+
+  globalVariable.map = function(collection, iterator) {
+    var mapped = [];
+    globalUtils.each(collection, function(value, key, collection) {
+      mapped.push(iterator(value));
+    });
+    return mapped;
+  };
+
+  globalVariable.reduce = function(collection, iterator, accumulator) {
+    var startingValueMissing = accumulator === undefined;
+
+    globalVariable.each(collection, function(item) {
+      if(startingValueMissing) {
+        accumulator = item;
+        startingValueMissing = false;
+      } else {
+        accumulator = iterator(accumulator, item);
+      }
+    });
+
+    return accumulator;
+
+  };
+
+ }(globalVariable));
+```
+
+### 1.5.3  Interfaz a un objeto
+
+```js
+var myGradesCalculate = (function () {
+    
+  // Keep this variable private inside this closure scope
+  var myGrades = [93, 95, 88, 0, 55, 91];
+
+  // Expose these functions via an interface while hiding
+  // the implementation of the module within the function() block
+
+  return {
+    average: function() {
+      var total = myGrades.reduce(function(accumulator, item) {
+        return accumulator + item;
+        }, 0);
+        
+      return'Your average grade is ' + total / myGrades.length + '.';
+    },
+
+    failing: function() {
+      var failingGrades = myGrades.filter(function(item) {
+          return item < 70;
+        });
+
+      return 'You failed ' + failingGrades.length + ' times.';
+    }
+  }
+})();
+
+myGradesCalculate.failing(); // 'You failed 2 times.' 
+myGradesCalculate.average(); // 'Your average grade is 70.33333333333333.'
+```
+
+1.5.4 Patrón de módulo que revela
+
+```js
+var myGradesCalculate = (function () {
+    
+  // Keep this variable private inside this closure scope
+  var myGrades = [93, 95, 88, 0, 55, 91];
+  
+  var average = function() {
+    var total = myGrades.reduce(function(accumulator, item) {
+      return accumulator + item;
+      }, 0);
+      
+    return'Your average grade is ' + total / myGrades.length + '.';
+  };
+
+  var failing = function() {
+    var failingGrades = myGrades.filter(function(item) {
+        return item < 70;
+      });
+
+    return 'You failed ' + failingGrades.length + ' times.';
+  };
+
+  // Explicitly reveal public pointers to the private functions 
+  // that we want to reveal publicly
+
+  return {
+    average: average,
+    failing: failing
+  }
+})();
+
+myGradesCalculate.failing(); // 'You failed 2 times.' 
+myGradesCalculate.average(); // 'Your average grade is 70.33333333333333.'
 ```
 
 # 2. ¿Cómo operan `webpacker` y `webpack`?
