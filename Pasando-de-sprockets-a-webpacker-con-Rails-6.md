@@ -129,6 +129,7 @@ Un ejemplo
 ## 1.5 El patrón módulo
 
 ### 1.5.1 Clausura anonima
+```js
 function () {
   // We keep these variables private inside this closure scope
   
@@ -153,6 +154,7 @@ function () {
 }());
 
 // ‘You failed 2 times.’
+```
 
 ### 1.5.2  Importando un global
 
@@ -251,7 +253,7 @@ myGradesCalculate.failing(); // 'You failed 2 times.'
 myGradesCalculate.average(); // 'Your average grade is 70.33333333333333.'
 ```
 
-1.5.4 Patrón de módulo que revela
+### 1.5.4 Patrón de módulo que revela
 
 ```js
 var myGradesCalculate = (function () {
