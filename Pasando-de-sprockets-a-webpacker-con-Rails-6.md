@@ -126,7 +126,9 @@ Un ejemplo
 }));
 ```
 
-## 1.5 El patrón módulo
+## 1.5 Patrones de módulos usando el alcance limitado de una función como espacio de nombres
+
+Permiten definir cómo módulos en el sentido de que aislan el espacio de nombres empleando el alcance local de una función.
 
 ### 1.5.1 Clausura anonima
 ```js
