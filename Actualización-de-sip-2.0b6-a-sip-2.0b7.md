@@ -222,7 +222,8 @@ Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaci
 El concepto de tema de colores de bootstrap se base en variables CSS para 8 clases (Primary, Secondary,
 Success, Danger, Warning, Info, Light y Dark) que usan nombres de colores de un paleta de la menos 10 (e.g blue, red, etc), es posible modificar ambos.
 
-Esas 8 clases de colores se usan por ejemplo en alertas, pero no en todos los elementos visuales como barra de navegación, menús desplegables, fondo y letra.
+Esas 8 clases de colores se usan por ejemplo en alertas, pero no en todos los elementos visuales como barra de navegación, menús desplegables, botones, fondo y letra.  En los cuales deben modificarse directamente las propiedades background-color y color.
+
 ![Ejemplo alertas](https://cdn.imgpaste.net/2019/12/06/z5iKe.png)
 
 
