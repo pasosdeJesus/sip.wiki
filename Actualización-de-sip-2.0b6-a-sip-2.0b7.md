@@ -215,6 +215,8 @@ Que debería crear diversos recursos en `public.../assets`
 
 # 4. Cambios en temas
 
+* Ahora en la tabla tema no se almacena el color en hexadecimal sino en un valor valido CSS (lo que antes era 'ffffff' ahora es '#ffffff'.
+
 Por el momento en sip el tema consta sólo de colores de algunos elementos de la interfaz.
 
 Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaciado de elementos, tamaño de fuentes y efectos.
@@ -236,10 +238,10 @@ Nos gustaría un concepto de tema de colores más completo pero que pudiera simp
 * Tema de 5 colores como fomenta: https://color.adobe.com/es/create
 * Que por omisión se usen esos 5 (o versiones un poco más oscuras o más claras en degrades por omisión).
 * Que se pueda especificar: 
-* Degrade de barra de navegación, color de fondo de menús desplegables.
-* Color de letra en menús desplegables y en barra de navegación.
-* Color de fondo (y primero para tablas alternantes)
-* Color de letra principal
+  * Color de fondo (y primero para tablas alternantes, fondo en campos de entrada)
+  * Color de letra principal (opuesto al de fondo)
+  * Degrade de barra de navegación, color de fondo de menús desplegables.
+  * Color de letra en menús desplegables y en barra de navegación.
 * Segundo color para tablas alternantes
 * Color de parte superior e inferior para degrade de botones primary como Nuevo
 * Color de partes superior e inferior para degrade en botonoes danger como Eliminar
