@@ -9,7 +9,25 @@ Entre los cambios visibles notará:
   - El navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
   - Tamaño de los botones (en particular de acciones), que ahora son más grandes
 
-# 2. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
+# 3. Cambios para sitios en producción con unicorn y nginx
+
+Si su aplicación se monta sobre una ruta que no sea /, digamos `miorg/misitio` es importante que en `public/miorg/misitio` cree un enlace a `public/packs` por ejemplo:
+```sh
+cd public/miorg/misitio
+ln -s ../../packs .
+```
+
+Simultaneamente debe cambiar la configuración de nginx para que sirva estáticamente el contenido de packs, es decir en la sección para su sitio en producción agregar algo como:
+```nginx
+    location ^~ /packs/ {
+        gzip_static on;
+        add_header Cache-Control public;
+        root /var/www/htdocs/miorg/misitio/public/;
+    }
+```
+
+
+# 3. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
 Los dos cambios mayores son:
 1. Actualizar varias dependencias obsoletas y facilitar que las aplicaciones que usen `sip` empleen paquetes `npm` más modernos y modulares para desarrollar interfaces:
@@ -25,9 +43,9 @@ Dada la amplitud del cambio si en alguna aplicación prefieres mantener por más
 
 
 
-## 2.1 Preparación de recursos mediante `webpack` y `sprockets`
+## 3.1 Preparación de recursos mediante `webpack` y `sprockets`
 
-### 2.1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
+### 3.1.1 Quitar algunas gemas obsoletas y remplazarlas por paquetes `npm`
 
 De `Gemfile` retira:
 ```
@@ -58,7 +76,7 @@ A continuación ejecuta:
 CXX=c++ yarn install
 ```
 
-### 2.1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
+### 3.1.2 Transmitir hojas de estilo mediante sprockets pero Javascript preferentemente con webpack:
 
 El archivo  `config/initializers/assets.rb`  de `sip` ya incluye lo necesario para que:
 * Sprockets cargue recursos de `node_modules`
@@ -151,7 +169,7 @@ Si empleas una maquetación general (layout) diferente a la de sip asegurate de 
 </head>
 ```
 
-### 2.1.3 Prueba el cambio
+### 3.1.3 Prueba el cambio
 
 Desde el directorio de la aplicación debería operar:
 ```sh
@@ -180,7 +198,7 @@ Que debería crear diversos recursos en `public.../assets`
     * `anuncios_bootstrap` (`bootstrap_flash`).
 * Puedes ver un resumen de cambios que nos parece completo en: https://www.quackit.com/bootstrap/bootstrap_4/differences_between_bootstrap_3_and_bootstrap_4.cfm.
 
-## 2.3 Fontawesome de 4.7 a 5
+## 3.2.3 Fontawesome de 4.7 a 5
 
 * Puedes cambiar las funciones auxiliares a español:
     * `icono-fa` (`fa-icon`).
@@ -189,13 +207,13 @@ Que debería crear diversos recursos en `public.../assets`
 * Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path
 * Fontawesome 5 ahora tiene una versión libre (que es la que usamos) y una pro o por pago.  Varios íconos que había en la versión 4.7 pasaron a la versión Pro.  Sin embargo la versión libre suele tener iconos alternativos, por ejemplo `fa-cloud-download` ahora está disponible en la version Pro, pero buscando entre los disponibles en la versión libre encontramos `fa-cloud-download-alt`.
 
-## 2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
+## 3.2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
 
 * Ya no hay método `size()`, usa `.length`.
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
-# 3. Otros cambios que podrías considerar
+# 4. Otros cambios que podrías considerar
 
 * Cambiar uso de otras gemas Javascript con sprockets por paquetes npm con webpacker
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
@@ -206,7 +224,7 @@ Que debería crear diversos recursos en `public.../assets`
  
 En el resto de esta sección exploramos algunas de estas posibilidades.
 
-## 3.1 Reducir o eliminar la dependencia en jQuery
+## 4.1 Reducir o eliminar la dependencia en jQuery
 
 En el archivo `app/assets/javascripts/application.js` remplaza:
 ```js
@@ -217,7 +235,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 3.2 Emplear webpacker de motores en paralelo a los de la aplicación
+## 4.2 Emplear webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
