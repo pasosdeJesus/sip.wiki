@@ -9,7 +9,7 @@ Entre los cambios visibles notará:
   - El navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
   - Tamaño de los botones (en particular de acciones), que ahora son más grandes
 
-# 3. Cambios para sitios en producción con unicorn y nginx
+# 2. Cambios para sitios en producción con unicorn y nginx
 
 Si su aplicación se monta sobre una ruta que no sea /, digamos `miorg/misitio` es importante que en `public/miorg/misitio` cree un enlace a `public/packs` por ejemplo:
 ```sh
