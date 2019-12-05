@@ -213,7 +213,27 @@ Que debería crear diversos recursos en `public.../assets`
 * `getJSON` ya no emplea `.error`, usa `.fail`
 
 
-# 4. Otros cambios que podrías considerar
+# 4. Cambios en temas
+
+Por el momento en sip el tema consta sólo de colores de algunos elementos de la interfaz.
+
+Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaciado de elementos, tamaño de fuentes y efectos.
+
+El concepto de colores de bootstrap se base en variables CSS con nombres de colores (e.g blue, red, etc), que es posible modificar para modificar su uso en diversos componentes de bootstrap.
+
+No nos parece muy conveniente ese esquema por lo que sip 2.0b7 no emplea esas posibilidad de bootstrap sino que asocia colores a algunas clases de algunos componentes:
+* Color de fondo de las partes superior e inferior de la barra de navegación que se presenta en degrade entre estos.  Los menús desplegables desde la barra de navegación emplean como color de fondo el de la parte inferior.
+* Color de la letra de la barra de navegación y de los menús desplegables.
+* Segundo color en tablas alternantes
+
+A futuro quisiéramos soportar:
+* El concepto de tema de colores con 5 colores como fomenta: https://color.adobe.com/es/create
+* Color para las alertas: ![Ejemplo alertas](https://cdn.imgpaste.net/2019/12/06/z5iKe.png)
+* Color del fondo
+* Color del tipo de letra principal
+
+
+# 5. Otros cambios que podrías considerar
 
 * Cambiar uso de otras gemas Javascript con sprockets por paquetes npm con webpacker
 * Explorar más posibilidades con temas de Bootstrap 4 y mezclarlas con el concepto de temas de  sip: <https://getbootstrap.com/docs/4.3/getting-started/theming/>
@@ -224,7 +244,7 @@ Que debería crear diversos recursos en `public.../assets`
  
 En el resto de esta sección exploramos algunas de estas posibilidades.
 
-## 4.1 Reducir o eliminar la dependencia en jQuery
+## 5.1 Reducir o eliminar la dependencia en jQuery
 
 En el archivo `app/assets/javascripts/application.js` remplaza:
 ```js
@@ -235,7 +255,7 @@ por
 document.addEventListener("turbolinks:load", function() {
 ```
 
-## 4.2 Emplear webpacker de motores en paralelo a los de la aplicación
+## 5.2 Emplear webpacker de motores en paralelo a los de la aplicación
 
 El soporte para motores de webpacker está apenas comenzando al momento de este escrito (ver <https://github.com/rails/webpacker/issues/348>) aún cuando ya hay documentación inicial: <https://github.com/rails/webpacker/blob/master/docs/engines.md>. Allí se describen un método de servir los recursos webpack del motor mediante Rack.
 
