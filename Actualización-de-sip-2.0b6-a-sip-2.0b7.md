@@ -222,16 +222,29 @@ Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaci
 El concepto de tema de colores de bootstrap se base en variables CSS para 8 clases (Primary, Secondary,
 Success, Danger, Warning, Info, Light y Dark) que usan nombres de colores de un paleta de la menos 10 (e.g blue, red, etc), es posible modificar ambos.
 
+Esas 8 clases de colores se usan por ejemplo en alertas, pero no en todos los elementos visuales como barra de navegación, menús desplegables, fondo y letra.
+![Ejemplo alertas](https://cdn.imgpaste.net/2019/12/06/z5iKe.png)
+
+
 En sip2.0b6 el concepto de tema permitía establecer:
 * Color de fondo de las partes superior e inferior de la barra de navegación que se presenta en degrade entre estos.  Los menús desplegables desde la barra de navegación emplean como color de fondo el de la parte inferior.
 * Color de la letra de la barra de navegación y de los menús desplegables.
 * Segundo color en tablas alternantes
 
-A futuro quisiéramos soportar:
-* El concepto de tema de colores con 5 colores como fomenta: https://color.adobe.com/es/create
-* Color para las alertas: ![Ejemplo alertas](https://cdn.imgpaste.net/2019/12/06/z5iKe.png)
-* Color del fondo
-* Color del tipo de letra principal
+Nos gustaría un concepto de tema de colores más completo pero que pudiera simplificarse por ejemplo con:
+* Tema de 5 colores como fomenta: https://color.adobe.com/es/create
+* Que por omisión se usen esos 5 (o versiones un poco más oscuras o más claras en degrades por omisión).
+* Que se pueda especificar: 
+* Degrade de barra de navegación, color de fondo de menús desplegables.
+* Color de letra en menús desplegables y en barra de navegación.
+* Color de fondo (y primero para tablas alternantes)
+* Color de letra principal
+* Segundo color para tablas alternantes
+* Color de parte superior e inferior para degrade de botones primary como Nuevo
+* Color de partes superior e inferior para degrade en botonoes danger como Eliminar
+* Color de partes superior e inferior para degrade en botones de otras acciones como Editar
+* Color de alerta de exito (como logró ingresar)
+* Color de alerta de error (como cuando no pasa validación).
 
 
 # 5. Otros cambios que podrías considerar
