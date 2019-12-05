@@ -219,9 +219,10 @@ Por el momento en sip el tema consta sólo de colores de algunos elementos de la
 
 Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaciado de elementos, tamaño de fuentes y efectos.
 
-El concepto de colores de bootstrap se base en variables CSS con nombres de colores (e.g blue, red, etc), que es posible modificar para modificar su uso en diversos componentes de bootstrap.
+El concepto de tema de colores de bootstrap se base en variables CSS para 8 clases (Primary, Secondary,
+Success, Danger, Warning, Info, Light y Dark) que usan nombres de colores de un paleta de la menos 10 (e.g blue, red, etc), es posible modificar ambos.
 
-No nos parece muy conveniente ese esquema por lo que sip 2.0b7 no emplea esas posibilidad de bootstrap sino que asocia colores a algunas clases de algunos componentes:
+En sip2.0b6 el concepto de tema permitía establecer:
 * Color de fondo de las partes superior e inferior de la barra de navegación que se presenta en degrade entre estos.  Los menús desplegables desde la barra de navegación emplean como color de fondo el de la parte inferior.
 * Color de la letra de la barra de navegación y de los menús desplegables.
 * Segundo color en tablas alternantes
