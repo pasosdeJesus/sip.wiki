@@ -29,13 +29,14 @@ Simultaneamente debe cambiar la configuración de nginx para que sirva estática
 
 # 3. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
-Los dos cambios mayores son:
+Los cambios mayores son:
 1. Actualizar varias dependencias obsoletas y facilitar que las aplicaciones que usen `sip` empleen paquetes `npm` más modernos y modulares para desarrollar interfaces:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
   * Fontawesome 4.7 a 5.0
-2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui,  pick-a-color, tinycolors y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 3. Usar la gem `sassc-rails` que es más rápida para procesa SCSS que `sass-rails`.
+4. Ampliamos el concepto de tema y simplificamos la implementación.
 
 Hemos implementado varias funciones auxiliares que antes proveían las gemas de Bootstrap y de Fontawesome.
 
@@ -68,7 +69,7 @@ bundle update; bundle install
 ```
 Después desde el directorio de la aplicación (i.e `/` en caso de aplicaciones y `test/dummy` en caso de motores) descarga los paquetes npm con:
 ```sh
-yarn add @rails/ujs  bootstrap bootstrap-datepicker chosen-js expose-loader @fortawesome/fontawesome-free jquery jquery-ui pick-a-color popper.js  tinycolor2 turbolinks 
+yarn add @rails/ujs  bootstrap bootstrap-datepicker chosen-js expose-loader @fortawesome/fontawesome-free jquery jquery-ui popper.js turbolinks 
 ```
 Esto último debe modificar el archivo `package.json`, el cual debe incluir los paquetes mencionados.
 A continuación ejecuta:
@@ -124,10 +125,8 @@ import 'bootstrap-datepicker'
 import 'bootstrap-datepicker/dist/locales/bootstrap-datepicker.es.min.js'
 import 'jquery-ui'
 import 'jquery-ui/ui/widgets/autocomplete'
-import 'pick-a-color'
-import tinycolor from 'tinycolor2'
 ```
-Asegura la carga de jQuery y tinycolors2 de forma global (mientras se tenga esas dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como:
+Asegura la carga de jQuery de forma global (mientras se tenga esas dependencia en javascripts) modificando `config/webpack/environment.js` para dejar algo como:
 
 ```js
 const { environment } = require('@rails/webpacker')
@@ -142,7 +141,6 @@ environment.plugins.prepend(
     jquery: 'jquery',
     'window.jQuery': 'jquery',
     Popper: ['popper.js', 'default'],
-    tinycolor: 'tinycolor2'
   })
 )
 
@@ -151,7 +149,6 @@ environment.loaders.append('expose', {
     use: [
           { loader: 'expose-loader', options: '$' },
           { loader: 'expose-loader', options: 'jQuery' },
-          { loader: 'expose-loader', options: 'tinycolor' }
         ]
 })
       
