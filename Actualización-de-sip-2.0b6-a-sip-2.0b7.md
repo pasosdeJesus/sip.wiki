@@ -177,7 +177,7 @@ bin/rails assets:precompile --trace
 ```
 Que debería crear diversos recursos en `public.../assets`
 
-## 2.2 Cambios por paso de Bootstrap 3 a Bootstrap 4
+## 3.2 Cambios por paso de Bootstrap 3 a Bootstrap 4
 
 * Verifica que la barra de menús opera, pues las funciones auxiliares ahora se implementan en sip.  Para casos comunes se comportan igual que originales pero por cuanto cambió la forma de especificar opciones de menús, las opciones de menús desplegables requieren un tercer parámetro `desplegable: true`  
 * Las imágenes adaptables ya no tienen clase `img-responsive` sino `img-fluid`
@@ -217,8 +217,7 @@ Que debería crear diversos recursos en `public.../assets`
 
 Ahora en la tabla tema no se almacena el color en hexadecimal (como ocurría en sip 2.0b6) sino en un valor valido CSS (lo que antes era 'ffffff' ahora es '#ffffff').
 
-Ampliamos el concepto de tema de colores, ahora cubre
-
+Ampliamos el concepto de tema de colores, ahora cubre:
 * Color de fondo (y primero para tablas alternantes, fondo en campos de entrada)
 * Color de letra principal
 * Segundo color en tablas alternantes
