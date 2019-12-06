@@ -8,6 +8,7 @@ Entre los cambios visibles notará:
 - Cambió la distribución de algunos elementos visuales, i.e su ubicación y/o dimensiones:
   - El navegador de paǵinas (donde se quitaron las palabras anterior y siguiente y se dejaron solo flechas).
   - Tamaño de los botones (en particular de acciones), que ahora son más grandes
+-Gama de colores más personalizable mediante temas.
 
 # 2. Cambios para sitios en producción con unicorn y nginx
 
