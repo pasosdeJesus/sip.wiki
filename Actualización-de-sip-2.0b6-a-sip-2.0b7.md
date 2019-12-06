@@ -215,40 +215,25 @@ Que debería crear diversos recursos en `public.../assets`
 
 # 4. Cambios en temas
 
-* Ahora en la tabla tema no se almacena el color en hexadecimal sino en un valor valido CSS (lo que antes era 'ffffff' ahora es '#ffffff'.
+Ahora en la tabla tema no se almacena el color en hexadecimal (como ocurría en sip 2.0b6) sino en un valor valido CSS (lo que antes era 'ffffff' ahora es '#ffffff').
 
-Por el momento en sip el tema consta sólo de colores de algunos elementos de la interfaz.
+Ampliamos el concepto de tema de colores, ahora cubre
 
-Bootstrap 4 incluye el concepto de temas que abarca colores pero también espaciado de elementos, tamaño de fuentes y efectos.
-
-El concepto de tema de colores de bootstrap se base en variables CSS para 8 clases (Primary, Secondary,
-Success, Danger, Warning, Info, Light y Dark) que usan nombres de colores de un paleta de la menos 10 (e.g blue, red, etc), es posible modificar ambos.
-
-Esas 8 clases de colores se usan por ejemplo en alertas, pero no en todos los elementos visuales como barra de navegación, menús desplegables, botones, fondo y letra.  En los cuales deben modificarse directamente las propiedades background-color y color.
-
-![Ejemplo alertas](https://cdn.imgpaste.net/2019/12/06/z5iKe.png)
-
-
-En sip2.0b6 el concepto de tema permitía establecer:
-* Color de fondo de las partes superior e inferior de la barra de navegación que se presenta en degrade entre estos.  Los menús desplegables desde la barra de navegación emplean como color de fondo el de la parte inferior.
-* Color de la letra de la barra de navegación y de los menús desplegables.
+* Color de fondo (y primero para tablas alternantes, fondo en campos de entrada)
+* Color de letra principal
 * Segundo color en tablas alternantes
-
-Nos gustaría un concepto de tema de colores más completo pero que pudiera simplificarse por ejemplo con:
-* Tema de 5 colores como fomenta: https://color.adobe.com/es/create
-* Que por omisión se usen esos 5 (o versiones un poco más oscuras o más claras en degrades por omisión).
-* Que se pueda especificar: 
-  * Color de fondo (y primero para tablas alternantes, fondo en campos de entrada)
-  * Color de letra principal (opuesto al de fondo)
-  * Degrade de barra de navegación, color de fondo de menús desplegables.
-  * Color de letra en menús desplegables y en barra de navegación.
-* Segundo color para tablas alternantes
-* Color de parte superior e inferior para degrade de botones primary como Nuevo
-* Color de partes superior e inferior para degrade en botonoes danger como Eliminar
-* Color de partes superior e inferior para degrade en botones de otras acciones como Editar
 * Color de alerta de exito (como logró ingresar)
 * Color de alerta de error (como cuando no pasa validación).
+* Colores de la barra de navegación y de los menús desplegables
+* Colores de los botones primarios (como el botón Nuevo)
+* Colores de los botones de peligro (como el botón Eliminar)
+* Colores de los botones para otras acciones (como el botón Editar)
 
+Los últimos 4 grupos de colores constan de: (1) color de la parte superior del fondo para degrade, (2) color de la parte inferior para degrade y (3) color para la letra e iconos.
+
+Para lograr combinaciones agradables de colores recomendamos sacar colores del logo o imagen institucional mediante una herramienta como: https://color.adobe.com/es/create
+
+No empleamos en sip los temas de colores de Bootstrap 4 porque nos pareció un soporte incompleto para colores (aunque es más amplio en otros aspectos que aún no tuvimos en cuenta en sip como espaciado de elementos, tamaño de fuentes y efectos).
 
 # 5. Otros cambios que podrías considerar
 
