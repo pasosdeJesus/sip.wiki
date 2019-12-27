@@ -1,6 +1,6 @@
 # 1. Cambios en experiencia de usuario
 
-El cambio era requerido para modernizar la interfaz haciendola más adaptable a dispositivos móviles (siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4) y haciendo personalizable el color de más elementos visuales mediante temas.
+El cambio era requerido para modernizar la interfaz de 3 formas: (1) haciendola más adaptable a dispositivos móviles (siguiendo lineamientos de diseño visual de twitter y su librería Bootstrap 4), (2) permitiendo personalizar el color de más elementos visuales mediante temas y (3) posibilitando el uso de librerías javascript más recientes.
 
 Entre los cambios visibles notará:
 - Ahora el tamaño del tipo de letra base es 16px (antes era 14px)
