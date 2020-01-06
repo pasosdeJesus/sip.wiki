@@ -35,7 +35,7 @@ Los cambios mayores son:
   * Bootstrap 3 a Bootstrap 4
   * Jquery 1.4 a Jquery 3.4.1
   * Fontawesome 4.7 a 5.0
-2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: bootstrap, bootstrap-datepicker, chosen, font-awesome, jquery, jquery-ui y turbolinks.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
+2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: `bootstrap`, `bootstrap-datepicker`, `chosen`, `font-awesome`, `jquery`, `jquery-ui` y `turbolinks`.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
 3. Usar la gem `sassc-rails` que es más rápida para procesa SCSS que `sass-rails`.
 4. Ampliamos el concepto de tema y simplificamos la implementación.
 
@@ -202,7 +202,7 @@ Que debería crear diversos recursos en `public.../assets`
     * `icono-fa` (`fa-icon`).
 * Ahora usamos el paquete npm `@fortawesome/fontawesome-free`
 * Las fuentes se copian automáticamente en `public.../@fortawesome/fontawesome-free/webfonts/`, porque modificamos en sip el archivo global `config/initializers/assets.rb`:
-* Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path
+* Usamos la versión SASS que facilita establecer ruta de las fuentes mediante la variable `$fa-font-path`
 * Fontawesome 5 ahora tiene una versión libre (que es la que usamos) y una pro o por pago.  Varios íconos que había en la versión 4.7 pasaron a la versión Pro.  Sin embargo la versión libre suele tener iconos alternativos, por ejemplo `fa-cloud-download` ahora está disponible en la version Pro, pero buscando entre los disponibles en la versión libre encontramos `fa-cloud-download-alt`.
 
 ## 3.2.4. Cambios en Javascript por paso de jQuery 1.4 a jQuery 3.4
