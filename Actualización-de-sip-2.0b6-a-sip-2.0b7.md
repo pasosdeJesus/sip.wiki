@@ -27,6 +27,10 @@ Simultaneamente debe cambiar la configuración de nginx para que sirva estática
     }
 ```
 
+Si hace falta agregue en `config/application.rb`:
+```rb
+config.relative_url_root = '/anzorc/si'
+```
 
 # 3. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
 
