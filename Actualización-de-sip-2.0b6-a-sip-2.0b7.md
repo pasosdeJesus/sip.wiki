@@ -68,6 +68,14 @@ gem 'uglifier'
 ```
 Remplaza `sass`, `sass-rails` y `sassc` por `sassc-rails`.
 
+Para ver mensajes en terminal en colores, sip requiere que en los grupos `development` y `test` tengas
+`colorize`, puede ser algo como:
+```rb
+group  :development, :test do 
+  gem 'colorize' # Colores en terminal 
+end
+```
+
 Y ejecuta:
 ```sh
 bundle update; bundle install
