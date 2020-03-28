@@ -72,6 +72,7 @@ Para ver mensajes en terminal en colores, sip requiere que en los grupos `develo
 `colorize`, puede ser algo como:
 ```rb
 group  :development, :test do 
+  #gem 'byebug' # Depurar
   gem 'colorize' # Colores en terminal 
 end
 ```
