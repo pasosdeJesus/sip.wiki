@@ -46,31 +46,10 @@ import('./modules/square.mjs').then((Module) => {
 
 ## 1.2 CommonJS
 
-Como se explica en <https://www.freecodecamp.org/news/javascript-modules-a-beginner-s-guide-783f7d7a5fcc/> es el sistema empleado por node.js, donde los módulo se cargan de forma sincróna.
+Es el sistema empleado por node.js donde los módulos se cargan de forma sincrona.  
 
-Un ejemplo de módulo tomado de allí es:
-```js
-function myModule() {
-  this.hello = function() {
-    return 'hello!';
-  }
+Para poderlo usar en un navegador, se requiere una herramienta que agrupe los diversos módulos en uno sólo.  Justamente webpacker puede hacerlo, un ejemplo mínimo puede verse en <https://github.com/webpack/webpack/tree/master/examples/commonjs>
 
-  this.goodbye = function() {
-    return 'goodbye!';
-  }
-}
-
-module.exports = myModule;
-```
-
-En otro archivo se usaría así:
-```js
-var myModule = require('myModule');
-
-var myModuleInstance = new myModule();
-myModuleInstance.hello(); // 'hello!'
-myModuleInstance.goodbye(); // 'goodbye!'
-```
 
 ## 1.3 AMD
 
