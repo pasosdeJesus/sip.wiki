@@ -15,7 +15,7 @@ Además de esas dificultades, los navegadores han implementado el sistema de mó
 
 ## 1.1 Módulos estándar o ESM
 
-Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos deberían estar en archivos con extensión `.js` o `.mjs` y deberían ser servidos por el servidor web con el tipo MIME `application/javascript`. Deben cargarse desde el HTML con `<script type='module' src='modulo.mjs'>` y mediante un servidor (no pueden cargarse directo de un archivo del computador donde corre el navegador).
+Como se explica en <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules> en la especificación y convención actual los módulos deberían estar en archivos con extensión `.js` o `.mjs` y deberían ser servidos por el servidor web con el tipo MIME `application/javascript`. Deben cargarse desde el HTML con `<script type='module' src='modulo.mjs'>` y mediante un servidor (no pueden cargarse directo de un archivo del computador donde corre el navegador).  Se ejecutarán después de que esté desplegado el HTML (así que no se necesita `$.ready()`).
 
 Un módulo puede exportar funciones así como variables (`let` y `var`), constantes (`const`) y clases (`class`) bien cuando se definen o bien posteriormente con
 ```mjs
