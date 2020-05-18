@@ -11,7 +11,7 @@ Para evitar por un tiempo la migración a módulos en Javascript es posible segu
 
 Es un poco caótico debido a que hubo varias convenciones no oficiales hasta el 2015 (CommonJS y AMD), varias implementaciones y finalmente con ES2016 hubo una especificación estándar que ha sido paulatinamente adoptada por los navegadores.  Por lo mismo en npm (repositorio oficial de paquetes Javascript) se encuentran paquetes que usan las diversas convenciones para módulos, por lo que antes de usar alguno debe analizarse el sistema de módulos que emplea (si emplea alguno) y cargarlo, inicializarlo y usarlo de la forma correcta.
 
-Además de esas dificultades, los navegadores han implementado el sistema de módulos estándar separado del ambiente global de ejecución Javascript, por lo que (1) pueden ser dificiles de depurar o usar, (2) no se pueden cargar módulos estándar con sprockets sólo con webpacker. 
+Además de esas dificultades, los navegadores han implementado el sistema de módulos estándar separado del ambiente global de ejecución Javascript, por lo que (1) aunque el navegador soporte módulos estándar desde la consola no puede usar import, (2) pueden ser dificiles de depurar o usar, (2) no se pueden cargar módulos estándar con sprockets sólo con webpacker. 
 
 ## 1.1 Módulos estándar o ESM
 
