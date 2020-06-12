@@ -1,6 +1,6 @@
 Si hemos notado cambios por lo menos a un artículo que se relaciona con dominio público (el 12), aunque no parece un cambio sustancial.
 
-Sin embargo notamos que es díficil hacerle seguimiento y que si hay posibilidades que sea modificada.
+Sin embargo notamos que es díficil hacerle seguimiento, que la interpretación del alcance de los cambios es muy variada y que si hay posibilidades que sea modificada.
 
 En Colombia la ley de derechos de autor actual sigue siendo la "Ley 23 de 1982".
 
