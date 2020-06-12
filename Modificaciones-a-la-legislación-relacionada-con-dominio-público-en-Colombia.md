@@ -1,6 +1,6 @@
-En el proceso de buscar reconocimiento del "Dominio Público en Colombia" como unos posibles términos aceptables para ser considerada una licencia de código abierto, notamos cambios por lo menos a un artículo que se relaciona con dominio público (el 12), aunque no parece un cambio sustancial.
+En el proceso de buscar reconocimiento del "Dominio Público en Colombia" como una licencia de código abierto, notamos enmiendas por lo menos a un artículo que se relaciona con dominio público (el 12) --aunque no parece un cambio sustancial.
 
-Sin embargo notamos que es díficil hacerle seguimiento, que la interpretación del alcance de los cambios es  variada y que si hay posibilidades que sea modificada.
+Sin embargo notamos que es díficil hacerle seguimiento, que la interpretación del alcance de los cambios es  variada y que si hay posibilidades que siga siendo modificada.
 
 Por su variabilidad en el tiempo "Dominio Público en Colombia" dificilmente será reconocida como una forma de licenciamiento de código abierto.
 
