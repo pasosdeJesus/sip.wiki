@@ -3,7 +3,7 @@ En el proceso de buscar reconocimiento del "Dominio Público en Colombia" como u
 2. Que es díficil hacerle seguimiento a las enmiendas y su alcance
 3. Que la interpretación del alcance de las enmiendas es  variada
 4. Que si hay posibilidades que siga siendo modificada.
-5. Que aún limitandose sólo a la legislación original de 1982, la terminología y la cantidad de artículos involucrados en la definición de Dominio Público en Colombia,  hacen dificil su postulación como licencia de código abierto por ejemplo de acuerdo a  <https://opensource.org/approval>
+5. Que aún limitandose sólo a la legislación original de 1982, la terminología y la cantidad de artículos involucrados en la definición de Dominio Público en Colombia,  hacen dificil su postulación como licencia de código abierto por ejemplo siguiendo el proceso de  <https://opensource.org/approval>
 
 Concluimos que por su variabilidad en el tiempo "Dominio Público en Colombia" dificilmente será reconocida como una forma de licenciamiento de código abierto internacional.
 
@@ -26,12 +26,39 @@ Las enmiendas al artículo 12 incluyen:
 
 El dominio público fuera de Colombia, en general no exige crédito al autor.  Pero en Colombia el dominio público si exige crédito al autor --los derechos morales son inalienables en Colombia.
 
-Por eso la nota de cesión al dominio público por ejemplo de Creative Commons no es equivalente al dominio público en Colombia.
+Por eso la nota de cesión al dominio público por ejemplo de Creative Commons (<https://creativecommons.org/publicdomain/zero/1.0/>) no es equivalente al dominio público en Colombia.
 
-Un grupo de licencias con la misma característica de requerir sólo crédito al autor, sin imponer otras limitaciones a los derechos de quienes obtenga una copia y compatibles entre ellas son:
+Un grupo de licencias para programas con la misma característica de requerir sólo crédito al autor, sin imponer otras limitaciones a los derechos de quienes obtenga una copia y compatibles entre ellas son:
 * MIT
 * BSD de 2 y 3 clausulas.
 * ISC
+
+Para otras creaciones una similar es:
 * Creative Commons/By  (aunque no suele emplearse en software).
 
-De todas estas la ISC nos parece la más simple de leer.
+De todas estas la ISC nos parece la más simple de leer:
+
+```
+ISC License
+
+Copyright (c) 2020, Su nombre aquí sucorreo@sudominio.aqui
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+Cuya traducción a español sería:
+```
+Licencia ISC
+
+Derechos de Autor (c) 2020, Su nombre aqui sucorreo@sudominio.aqui
+
+Se otorga permiso para usar, copiar, modificar y/o distribuir este programa con cualquier propósito con o sin pago, siempre y cuando la anterior nota de derechos de autor y esta nota de permiso aparezca en todas las copias.
+
+EL PROGRAMA SE ENTREGA "COMO ESTÁ" Y EL AUTOR NO DA GARANTÍAS RESPECTO A ESTE PROGRAMA INCLUYENDO LAS GARANTÍAS
+REQUERIDAS PARA COMERCIALIZAR O ADAPTAR. EN NINGÚN EVENTO EL AUTOR SERÁ RESPONSABLE POR CUALQUIER
+DAÑO ESPECIAL, DIRECTO, INDIRECTO O CONSECUENTE NI POR DAÑOS QUE RESULTEN POR PERDIDA DE USO, DE DATOS O DE GANANCIAS,
+BIEN EN UNA ACCIÓN DE UN CONTRATO, O POR NEGLIGENCIA O POR OTRA ACCIÓN TORTUOSA, QUE PROVENGA O ESTÉ EN CONEXIÓN CON 
+EL USO O DESEMPEÑO DE ESTE PROGRAMA.
+```
