@@ -14,7 +14,7 @@ NI POR DAÑOS QUE RESULTEN POR PERDIDA DE USO, PERDIDA DE DATOS O PERDIDA DE GAN
 BIEN EN UNA ACCIÓN DE UN CONTRATO, O POR NEGLIGENCIA O POR OTRA ACCIÓN TORTUOSA, QUE 
 PROVENGA O ESTÉ EN CONEXIÓN CON EL USO O DESEMPEÑO DE ESTE PROGRAMA.
 ```
-La anterior traducción a español de vtamara@pasosdeJesus.org es sólo informativa, la licencia original es:
+La anterior traducción es sólo informativa, la licencia original es:
 ```
 ISC License
 
