@@ -1,12 +1,16 @@
-En el proceso de buscar reconocimiento del "Dominio Público en Colombia" como una licencia de código abierto, notamos enmiendas por lo menos a un artículo que se relaciona con dominio público (el 12) --aunque no parece un cambio sustancial.
+En el proceso de buscar reconocimiento del "Dominio Público en Colombia" como una licencia de código abierto, notamos:
+1. Enmiendas por lo menos a un artículo que se relaciona con dominio público (el 12) --aunque no parece un cambio sustancial.
+2. Que es díficil hacerle seguimiento a las enmiendas y su alcance
+3. Que la interpretación del alcance de las enmiendas es  variada
+4. Que si hay posibilidades que siga siendo modificada.
+5. Que aún limitandose sólo a la legislación original de 1982, la terminología y la cantidad de artículos involucrados en la definición de Dominio Público en Colombia,  hacen dificil su postulación como licencia de código abierto por ejemplo de acuerdo a  <https://opensource.org/approval>
 
-Sin embargo notamos que es díficil hacerle seguimiento, que la interpretación del alcance de los cambios es  variada y que si hay posibilidades que siga siendo modificada.
+Concluimos que por su variabilidad en el tiempo "Dominio Público en Colombia" dificilmente será reconocida como una forma de licenciamiento de código abierto internacional.
 
-Por su variabilidad en el tiempo "Dominio Público en Colombia" dificilmente será reconocida como una forma de licenciamiento de código abierto.
 
 # Ejemplo de su variabilidad
 
-En Colombia la ley de derechos de autor actual sigue siendo la "Ley 23 de 1982".
+En el 2020, en Colombia la ley de derechos de autor actual sigue siendo la "Ley 23 de 1982".
 
 Ha sido enmendada en varias oportunidades, algunas enmiendas con notas de vigencia, pueden verse en: <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=3431&dt=S>
 
@@ -22,11 +26,12 @@ Las enmiendas al artículo 12 incluyen:
 
 El dominio público fuera de Colombia, en general no exige crédito al autor.  Pero en Colombia el dominio público si exige crédito al autor --los derechos morales son inalienables en Colombia.
 
-Por eso la nota de cesión al dominio público por ejemplo de Creative Commons no es equivalente al dominio público en Colombia (por lo menos en su versión original planteada en la Ley 23 de 1982 sin enmiendas).
+Por eso la nota de cesión al dominio público por ejemplo de Creative Commons no es equivalente al dominio público en Colombia.
 
 Un grupo de licencias con la misma característica de requerir sólo crédito al autor, sin imponer otras limitaciones a los derechos de quienes obtenga una copia y compatibles entre ellas son:
 * MIT
 * BSD de 2 y 3 clausulas.
 * ISC
+* Creative Commons/By  (aunque no suele emplearse en software).
 
 De todas estas la ISC nos parece la más simple de leer.
