@@ -38,5 +38,5 @@ Un grupo de licencias para programas con la misma característica de requerir s�
 Para otras creaciones una similar es:
 * Creative Commons/By  (aunque no suele emplearse en software).
 
-De todas estas la ISC nos parece la más simple de leer:
+De todas estas la ISC nos parece la más simple de leer, ver traducción y original en <https://github.com/pasosdeJesus/sip/wiki/Licencia-ISC>
 
