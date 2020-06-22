@@ -6,6 +6,8 @@ sprockets y la tubería de recursos es histórica de Rails, pero `webpacker` es 
 
 Para evitar por un tiempo la migración a módulos en Javascript es posible seguir usando sprockets, e incluso hay un servicio gratuito que convierten en línea algunos paquetes para bower a gemas: https://rails-assets.org/.  Sin embargo notamos que el equipo de desarrollo de Rails y en general las aplicaciones sobre Rails están migrando buena parte de sus Javascript a módulos Javascript que se distribuyen vía npm  y webpacker y están reservando sprockets más para distribución de imágenes y hojas de estilo (aunque eso también lo podría hacer webpack).
 
+A continuación incluimos explicaciones que pueden ayudar en el proceso. Recomendmos tambień otros recursos como:
+* https://rossta.net/blog/from-sprockets-to-webpack.html
 
 # 1. ¿Cómo es el sistema de módulos en Javascript?
 
