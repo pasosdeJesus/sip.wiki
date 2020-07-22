@@ -31,14 +31,15 @@ Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio
 De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
 
-# 3. Búsqueda de errores comunes (de versiones anteriores del DIVIPOLA)
+# 3. Búsqueda de errores comunes 
 
-Buscamos errores análogos a los que reportamos el año anterior (ver ), pero evidenciamos que ya fueron corregidos: 
+Buscamos errores análogos a los que reportamos el año anterior (ver http://bit.ly/2OwFi9M), pero evidenciamos que ya fueron corregidos: 
 * Espacios faltantes o sobrantes antes y después de paréntesis. Sin problema.
 * Espacios faltantes o sobrantes antes y después de guion. Sin problema.
-* Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. De donde sólo resultó extraño uno que también está así en el el DIVIPOLA 2018: `76109102, EL LIMONES`  en BUENAVENTURA / VALLE DEL CAUCA.
+* Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. 
 * Punto final sobrante. Sin problema
 
+Sólo resultó extraño uno que también está así en el el DIVIPOLA 2018: `76109102, EL LIMONES`  en BUENAVENTURA / VALLE DEL CAUCA.
 
 --------
 Algunos se modificaron en el CSV y otros en la migración.
