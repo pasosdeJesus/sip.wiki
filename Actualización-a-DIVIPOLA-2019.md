@@ -7,7 +7,6 @@ Puede consultar un resumen ejecutivo menos técnico en
 
 Se descargó de http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-historicos-de-codificacion-divipola/
 
-  
 Se hizo copia de lo descargado en:  https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/Listado_2019.xlsx
 
 Se trata de 33 departamentos, 1121 municipios y 7977 centros poblados (39 menos que en el DIVIPOLA 2018).  
@@ -23,7 +22,7 @@ Los centros poblados se organizan en columnas:
 
 Notamos el cambio en el tipo de centro poblado pues en 2018 se usaban C, CAS, CP, IPD, y en la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
 
-# 2. Transformación inicial
+# 2. Preparación de datos
 
 Aún no tenemos respuesta del DANE sobre la diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados (ver <https://twitter.com/pasosdeJesus/status/1112935093671268353> y derecho de petición de 2019 <https://github.com/pasosdeJesus/sip/blob/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf>).
 Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
@@ -31,7 +30,7 @@ Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio
 De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
 
-# 3. Búsqueda de errores comunes 
+# 2.1. Búsqueda de errores comunes 
 
 Buscamos errores análogos a los que reportamos el año anterior (ver http://bit.ly/2OwFi9M), pero evidenciamos que ya fueron corregidos: 
 * Espacios faltantes o sobrantes antes y después de paréntesis. Sin problema.
@@ -39,22 +38,24 @@ Buscamos errores análogos a los que reportamos el año anterior (ver http://bit
 * Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. 
 * Punto final sobrante. Sin problema
 
-Sólo resultó extraño uno que también está así en el el DIVIPOLA 2018: `76109102, EL LIMONES`  en BUENAVENTURA / VALLE DEL CAUCA.
+Sólo resultó extraño uno que también está así en el el DIVIPOLA 2018 y que no habíamos reportado el año pasado:
+*  `76109102, EL LIMONES`  en BUENAVENTURA / VALLE DEL CAUCA.
+Por el momento lo cambiamos a `LOS LIMONES`
 
---------
-Algunos se modificaron en el CSV y otros en la migración.
+El CSV resultante se ha dejado en https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/DIVIPOLA_2019_cp_corregido.csv
 
-# 3. Importación y preparación
+
+# 3. Importación a base de datos de sip sobre PostgreSQL
 
 El CSV se importó a una base de datos de sip así:
 
 ```sql
-CREATE TABLE divipola_oficial_2018_corregido (
+CREATE TABLE divipola_oficial_2019_corregido (
         coddep VARCHAR(2),
-        codmun VARCHAR(5),
-        codcp VARCHAR(8),
         departamento VARCHAR(512) COLLATE es_co_utf_8,
+        codmun VARCHAR(5),
         municipio VARCHAR(512) COLLATE es_co_utf_8,
+        codcp VARCHAR(8),
         centropoblado VARCHAR(512) COLLATE es_co_utf_8,
         tipocp VARCHAR(6)
 );
