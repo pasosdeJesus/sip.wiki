@@ -10,8 +10,6 @@ Se descargó de http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/desc
   
 Se hizo copia de lo descargado en:  https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/Listado_2019.xlsx
 
---------
-
 Se trata de 33 departamentos, 1121 municipios y 7977 centros poblados (39 menos que en el DIVIPOLA 2018).  
 
 Los centros poblados se organizan en columnas:
@@ -35,14 +33,17 @@ De la hoja de centros poblados, las filas de centros poblados se convirtieron a 
 
 # 3. Búsqueda de errores comunes (de versiones anteriores del DIVIPOLA)
 
-Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de digitación que detallamos en http://bit.ly/2OwFi9M dividos así:
-* Espacios faltantes o sobrantes antes y después de paréntesis
-* Espacios faltantes o sobrantes antes y después de guion
-* Consistencia plural
+Buscamos errores análogos a los que reportamos el año anterior, pero evidenciamos que ya fueron corregidos: 
+* Espacios faltantes o sobrantes antes y después de paréntesis. Sin problema.
+* Espacios faltantes o sobrantes antes y después de guion. Sin problema.
+* Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`
 * Punto final sobrante
 * Confundir letras (N con M y Ñ con N).
 * Tildes (incluyendo departamento Quindío sin tilde).
 
+Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de digitación que detallamos en http://bit.ly/2OwFi9M dividos así:
+
+--------
 Algunos se modificaron en el CSV y otros en la migración.
 
 # 3. Importación y preparación
