@@ -51,11 +51,11 @@ El CSV se importó a una base de datos de sip así:
 
 ```sql
 CREATE TABLE divipola_oficial_2019_corregido (
-        coddep VARCHAR(2),
+        coddep number,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
-        codmun VARCHAR(5),
+        codmun number,
         municipio VARCHAR(512) COLLATE es_co_utf_8,
-        codcp VARCHAR(8),
+        codcp number,
         centropoblado VARCHAR(512) COLLATE es_co_utf_8,
         tipocp VARCHAR(6)
 );
