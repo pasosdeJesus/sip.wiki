@@ -60,7 +60,7 @@ CREATE TABLE divipola_oficial_2019_corregido (
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2018_corregido FROM 'Listado_2018_corregido.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2019_corregido FROM '/tmp/DIVIPOLA_2019_cp_corregido.csv' DELIMITER ',' CSV HEADER;
 ```
 Que da una cuenta de 8016 registros.
 
