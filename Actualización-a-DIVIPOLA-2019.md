@@ -12,21 +12,28 @@ Se hizo copia de lo descargado en:  https://github.com/pasosdeJesus/sip/blob/dat
 
 --------
 
-Se trata de 8016  centros poblados organizados en columnas:
-- Código del departamento
-- Código del municipio
-- Código del centro poblado
-- Nombre del Departamento (mayúsculas y minúsculas)
+Se trata de 33 departamentos, 1121 municipios y 7977 centros poblados (39 menos que en el DIVIPOLA 2018).  
+
+Los centros poblados se organizan en columnas:
+- Código del departamento (2 dígitos puede empezar con 0)
+- Nombre del Departamento (mayúsculas)
+- Código del municipio (5 dígitos empezando con los 2 del código del departamento)
 - Nombre del municipio (mayúsculas)
+- Código del centro poblado (8 dígitos comenzando con los 5 del código del municipio)
 - Nombre del centro poblado (mayúsculas)
-- Sigla del tipo de centro poblado
+- Sigla del tipo de centro poblado (CM, CM*, CP y CP* --CM* y CP* solo usada en 5 centros poblados de Barrancominas / Guianía que entraron en rigor desde el 1.Dic.2019 como explica el documento)
 
-# 2. Corrección inicial
+Notamos el cambio en el tipo de centro poblado pues en 2018 se usaban C, CAS, CP, IPD, y en la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
 
-Nos preguntamos diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados.
+# 2. Transformación inicial
+
+Aún no tenemos respuesta del DANE sobre la diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados (ver <https://twitter.com/pasosdeJesus/status/1112935093671268353> y derecho de petición de 2019 <https://github.com/pasosdeJesus/sip/blob/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf>).
 Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
 
-Se convirtieron a CSV
+De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
+
+
+# 3. Búsqueda de errores comunes (de versiones anteriores del DIVIPOLA)
 
 Se buscaron algunos patrones que revelaron lo que consideramos 138 errores de digitación que detallamos en http://bit.ly/2OwFi9M dividos así:
 * Espacios faltantes o sobrantes antes y después de paréntesis
