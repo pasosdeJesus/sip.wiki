@@ -107,40 +107,42 @@ SELECT d.coddep FROM divipola_oficial_2019_corregido AS d
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
 ```
 
-Se compararon nombres (pasando a mayúsculas):
+Se compararon nombres:
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
   JOIN divipola_oficial_2019_corregido as d
   ON s.coddep=d.coddep
-  WHERE s.departamento<>UPPER(d.departamento)
+  WHERE s.departamento<>d.departamento
 ;
 ```
-La única diferencia con el DIVIPOLA oficial era falta de tilde en este en el departamento  Quindío.
+En sip faltaba tilde en QUINDÍO y faltaba coma en BOGOTÁ, D.C.
 
 # 5. Comparación de municipios con los de sip
 
-En ambos se contaron 1122 municipios:
+Se contaron municipios:
 ```sql
 SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2019_corregido ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
+En sip había 1122 de 2018 y DIVIPOLA 2019 uno menos 1121:
 
-Se constató que no había diferencia entre los códigos de municipios:
+Se compararon códigos:
 ```sql
-SELECT s.codmun FROM divipola_sip AS s
+SELECT DISTINCT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_oficial_2019_corregido as d
 );
 
-SELECT d.codmun FROM divipola_oficial_2019_corregido AS d
+SELECT DISTINCT d.codmun FROM divipola_oficial_2019_corregido AS d
   WHERE d.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_sip as s
 );
 ```
+Con lo que se encontró que el municipio de más en el DIVIPOLA 2018 era el 94663 MAPIRIPANA.
 
-Se encontraron diferencias en el nombre de 6 municipios:
+Se encontraron diferencias en el nombre de 10 municipios:
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   JOIN divipola_oficial_2019_corregido as d
@@ -152,12 +154,16 @@ Que eran
 
 |codmun |    sip          |      divipola 2019  |
 |-------|-----------------|---------------------|
-| 73055 | ARMERO GUAYABAL | ARMERO              |
-| 97777 | PAPUNAUA        | PAPUNAHUA           |
-| 52203 | COLON (GENOVA)  | COLÓN               |
-| 13468 | MOMPÓS          | SANTA CRUZ DE MOMPÓX|
-| 19548 | PIENDAMÓ        | PIENDAMÓ - TUNÍA    |
-| 54001 | CÚCUTA          | SAN JOSÉ DE CÚCUTA  |
+|  13468 | SANTA CRUZ DE MOMPÓX (MOMPÓS) | SANTA CRUZ DE MOMPÓX |
+|  13655 | SAN JACINTO public.DEL CAUCA  | SAN JACINTO DEL CAUCA |
+|  19318 | GUAPÍ                         | GUAPI            | 
+|  19760 | SOTARA                        | SOTARÁ - PAISPAMBA |  
+|  52036 | ANCUYÁ                        | ANCUYA              | 
+|  52224 | CUASPÚD                       | CUASPUD CARLOSAMA    |
+|  68235 | EL CARMEN DE CHUCURÍ          | EL CARMEN DE CHUCURI  |                                                                                                
+|  70823 | TOLÚ VIEJO                    | SAN JOSÉ DE TOLUVIEJO  |                                                                                               
+|  73055 | ARMERO (ARMERO GUAYABAL)      | ARMERO         |                                                                                              
+|  94343 | BARRANCO MINAS                | BARRANCOMINAS* |
 
 Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a 
  usuarios) y se añadió a la migración para quedar:
