@@ -62,20 +62,18 @@ CREATE TABLE divipola_oficial_2019_corregido (
 
 COPY divipola_oficial_2019_corregido FROM '/tmp/DIVIPOLA_2019_cp_corregido.csv' DELIMITER ',' CSV HEADER;
 ```
-Que da una cuenta de 8016 registros.
+Que da una cuenta de 7978 registros.
 
 
 Se hizo la vista:
 ```sql
 CREATE OR REPLACE VIEW divipola_sip AS (SELECT
-  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) AS coddep,
+  sip_departamento.id_deplocal AS coddep,
   sip_departamento.nombre AS departamento,
-  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-  SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) AS codmun,
+  sip_departamento.id_deplocal*1000+sip_municipio.id_munlocal AS codmun,
   sip_municipio.nombre AS municipio,
-  SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-  SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||
-  SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp,
+  sip_departamento.id_deplocal*1000000 +
+  sip_municipio.id_munlocal*1000+sip_clase.id_clalocal AS codcp,
   sip_clase.nombre AS  centropoblado,
   sip_clase.id_tclase AS tipocp,
   sip_clase.id AS sip_idcp
@@ -89,30 +87,30 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   ORDER BY 2, 4, 6 );
 ```
 
-Esta daba una cuenta de 9191 registros.
+Esta daba una cuenta de 8016 registros correspondientes a los vigentes en 2018.
 
 
 # 4. Comparación de departamentos con los de sip
 
 En ambos se contaron 33 departamentos:
 ```sql
-SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2018_corregido ;
+SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2019_corregido ;
 SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
 ```
 
 Se constató que los códigos eran iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
-  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2018_corregido as d);
+  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2019_corregido as d);
 
-SELECT d.coddep FROM divipola_oficial_2018_corregido AS d   
+SELECT d.coddep FROM divipola_oficial_2019_corregido AS d   
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
 ```
 
 Se compararon nombres (pasando a mayúsculas):
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
-  JOIN divipola_oficial_2018_corregido as d
+  JOIN divipola_oficial_2019_corregido as d
   ON s.coddep=d.coddep
   WHERE s.departamento<>UPPER(d.departamento)
 ;
@@ -123,7 +121,7 @@ La única diferencia con el DIVIPOLA oficial era falta de tilde en este en el de
 
 En ambos se contaron 1122 municipios:
 ```sql
-SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2018_corregido ;
+SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2019_corregido ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
 
@@ -132,10 +130,10 @@ Se constató que no había diferencia entre los códigos de municipios:
 SELECT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
         SELECT DISTINCT codmun
-        FROM divipola_oficial_2018_corregido as d
+        FROM divipola_oficial_2019_corregido as d
 );
 
-SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
+SELECT d.codmun FROM divipola_oficial_2019_corregido AS d
   WHERE d.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_sip as s
@@ -145,14 +143,14 @@ SELECT d.codmun FROM divipola_oficial_2018_corregido AS d
 Se encontraron diferencias en el nombre de 6 municipios:
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2018_corregido as d
+  JOIN divipola_oficial_2019_corregido as d
   ON s.codmun=d.codmun
   WHERE s.municipio<>d.municipio
 ;
 ```
 Que eran
 
-|codmun |    sip          |      divipola 2018  |
+|codmun |    sip          |      divipola 2019  |
 |-------|-----------------|---------------------|
 | 73055 | ARMERO GUAYABAL | ARMERO              |
 | 97777 | PAPUNAUA        | PAPUNAHUA           |
@@ -164,7 +162,7 @@ Que eran
 Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a 
  usuarios) y se añadió a la migración para quedar:
 
-|codmun |    sip          |      divipola 2018  | sip 2019 |
+|codmun |    sip          |      divipola 2019  | sip 2020 |
 |-------|-----------------|---------------------|----------|
 | 73055 | ARMERO GUAYABAL | ARMERO              | ARMERO (ARMERO GUAYABAL) |
 | 97777 | PAPUNAUA        | PAPUNAHUA           | PAPUNAHUA | 
@@ -184,17 +182,17 @@ SELECT COUNT(DISTINCT codcp) FROM divipola_sip;
 
 - Divipola cuenta 8016
 ```sql
-SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2018_corregido ;
+SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2019_corregido ;
 ```
 
-## 6.1 Centros poblados que se sacaron de DIVIPOLA 2018 respecto a los que tenía sip
+## 6.1 Centros poblados que se sacaron de DIVIPOLA 2019 respecto a los que tenía sip
 
-Ubicamos los que están en sip pero no en DIVIPOLA 2018:
+Ubicamos los que están en sip pero no en DIVIPOLA 2019:
 ```sql
 SELECT s.codcp, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2018_corregido as d
+        FROM divipola_oficial_2019_corregido as d
 ) ORDER BY 1;
 ```
 Dan 2584 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
@@ -202,23 +200,23 @@ Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en http
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=observaciones || ''  No está en DIVIPOLA 2018.'',' || 
+SELECT 'UPDATE sip_clase SET observaciones=observaciones || ''  No está en DIVIPOLA 2019.'',' || 
 '  fechadeshabilitacion=''2019-03-31'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2018_corregido as d
+        FROM divipola_oficial_2019_corregido as d
 ) ORDER BY s.codcp;
 ```
 
 la cual comienza con:
 ```sql
-UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2018.',  fechadeshabilitacion='2019-03-31'   WHERE id='6480'; -- 05001005 PEDREGAL ALTO
+UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2019.',  fechadeshabilitacion='2019-03-31'   WHERE id='6480'; -- 05001005 PEDREGAL ALTO
 ```
 y termina con 
 ```sql
- UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2018.',  fechadeshabilitacion='2019-03-31'   WHERE id='13167'; -- 99773023 WERIMA
+ UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2019.',  fechadeshabilitacion='2019-03-31'   WHERE id='13167'; -- 99773023 WERIMA
 ```
 
 Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
@@ -227,16 +225,16 @@ Con \copy este resultado se envía a un archivo en el sistema de archivo para po
 
 Son 1409 nuevos o que se volvieron a habilitar
 ```sql
-SELECT d.codcp, d.centropoblado FROM divipola_oficial_2018_corregido AS d
+SELECT d.codcp, d.centropoblado FROM divipola_oficial_2019_corregido AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
 
-De estos identificamos 200 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2018:
+De estos identificamos 200 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2019:
 ```sql
-SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_corregido AS d
+SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
   JOIN (
     SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
       SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
@@ -253,7 +251,7 @@ SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_cor
 
 De esos 200 tenían el mismo nombre 131:
 ```sql
-SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2018_corregido AS d
+SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
   JOIN (
     SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
       SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
@@ -280,9 +278,9 @@ y terminando en
 que se preparan para habilitar con:
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL,' || 
-  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2018 el 2019-03-31.''' ||
+  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2019 el 2019-03-31.''' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp || ' ' || d.centropoblado 
-FROM divipola_oficial_2018_corregido AS d
+FROM divipola_oficial_2019_corregido AS d
   JOIN (
     SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
       SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
@@ -304,10 +302,10 @@ Los otros 69 se habilitan y se les actualiza nombre después de verificar:
 
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || ''', ' || 
-  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2018 el 2019-03-31, nombre anterior: ' ||
+  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2019 el 2019-03-31, nombre anterior: ' ||
   cd.centropoblado || '.''' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp
-FROM divipola_oficial_2018_corregido AS d
+FROM divipola_oficial_2019_corregido AS d
   JOIN (
     SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
       SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
@@ -331,9 +329,9 @@ SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' ||
   'nombre, id_tclase, observaciones, ' || 
   'fechacreacion, created_at, updated_at) ' ||
   'VALUES (' || 14000+row_number() over (order by d.codcp) || ', ' || m.id::TEXT || ', ''' || d.codcp || ''', ''' ||
-  d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2018.'', ' ||
+  d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2019.'', ' ||
   '''2019-03-31'', ''2019-03-31'', ''2019-03-31'');' 
-  FROM divipola_oficial_2018_corregido AS d 
+  FROM divipola_oficial_2019_corregido AS d 
   JOIN sip_departamento AS dep ON
     d.coddep::numeric = dep.id_deplocal
     AND id_pais = 170
@@ -360,7 +358,7 @@ Se encuentran 370 diferencias que se revisaron y en general se actualizan.
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
-  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
   ON s.codcp=d.codcp
   WHERE s.centropoblado != d.centropoblado
   ORDER BY s.codcp
@@ -433,8 +431,8 @@ Las excepciones siguientes se dejan teniendo en cuenta:
 |97777000	|PUERTO SOLANO (PAPUNAHUA)	|PUERTO SOLANO (PAPUNAHUA; MORICHAL)|
 
 ```sql
-SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones=''Nombre cambiado por DIVIPOLA 2018. Antes era ' || s.centropoblado || '.'' WHERE id=''' || s.sip_idcp || '''; -- ' ||  s.codcp FROM 
-  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones=''Nombre cambiado por DIVIPOLA 2019. Antes era ' || s.centropoblado || '.'' WHERE id=''' || s.sip_idcp || '''; -- ' ||  s.codcp FROM 
+  divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
   ON s.codcp=d.codcp
   JOIN sip_clase AS sc ON sc.id=s.sip_idcp WHERE s.centropoblado != d.centropoblado
   AND observaciones is null ORDER BY s.codcp
@@ -446,7 +444,7 @@ SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones
 Se encuentran 1092 diferencias:
 ```sql
 SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM 
-  divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
   ON s.codcp=d.codcp
   WHERE s.tipocp != UPPER(d.tipocp)
   ORDER BY s.codcp
@@ -456,9 +454,9 @@ SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM
 Que se actualizan en sip:
 ```sql
 SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
-  'observaciones=''Tipo de centro cambiado por DIVIPOLA 2018. Antes era ' || s.tipocp || '.'' ' ||
+  'observaciones=''Tipo de centro cambiado por DIVIPOLA 2019. Antes era ' || s.tipocp || '.'' ' ||
   ' WHERE id=''' || s.sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado
-  FROM   divipola_sip AS s JOIN divipola_oficial_2018_corregido AS d 
+  FROM   divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
   ON s.codcp=d.codcp
   WHERE s.tipocp != UPPER(d.tipocp)
   ORDER BY s.codcp
