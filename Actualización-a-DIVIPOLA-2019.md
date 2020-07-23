@@ -168,21 +168,8 @@ Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cue
 |  73055 | ARMERO (ARMERO GUAYABAL)      | ARMERO         | ARMERO         |                                                                                              
 |  94343 | BARRANCO MINAS                | BARRANCOMINAS* | BARRANCOMINAS |
 
-Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a 
- usuarios) y se añadió a la migración para quedar:
-
-|codmun |    sip          |      divipola 2019  | sip 2020 |
-|-------|-----------------|---------------------|----------|
-| 73055 | ARMERO GUAYABAL | ARMERO              | ARMERO (ARMERO GUAYABAL) |
-| 97777 | PAPUNAUA        | PAPUNAHUA           | PAPUNAHUA | 
-| 52203 | COLON (GENOVA)  | COLÓN               | COLÓN |
-| 13468 | MOMPÓS          | SANTA CRUZ DE MOMPÓX| SANTA CRUZ DE MOMPÓX (MOMPÓS) |
-| 19548 | PIENDAMÓ        | PIENDAMÓ - TUNÍA    | PIENDAMÓ - TUNÍA | 
-| 54001 | CÚCUTA          | SAN JOSÉ DE CÚCUTA  | SAN JOSÉ DE CÚCUTA |
-
 
 # 6. Comparación de centros poblados con los de sip
-
 
 - En sip se cuentan 9191
 ```sql
