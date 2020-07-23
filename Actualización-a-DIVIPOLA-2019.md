@@ -119,19 +119,7 @@ En sip faltaba tilde en QUINDÍO y faltaba coma en BOGOTÁ, D.C.
 
 # 5. Comparación de municipios con los de sip
 
-Se introduce esta función que facilita actualizar observaciones:
-```
-CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
-        nuevaobs VARCHAR) RETURNS VARCHAR AS $$
-      BEGIN
-        RETURN CASE WHEN obs IS NULL THEN nuevaobs
-          WHEN obs='' THEN nuevaobs
-          WHEN RIGHT(obs, 1)='.' THEN obs || ' ' || nuevaobs
-          ELSE obs || '. ' || nuevaobs
-        END;
-      END; $$
-      LANGUAGE PLPGSQL;
-```
+
 
 Se contaron municipios:
 ```sql
@@ -236,6 +224,19 @@ Con \copy este resultado se envía a un archivo en el sistema de archivo para po
 \COPY (SELECT ...) TO '/tmp/deshabilita.sql';
 ``` 
 
+Note que se usa la función `completa_obs` cuya definición es:
+```sql
+CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
+        nuevaobs VARCHAR) RETURNS VARCHAR AS $$
+      BEGIN
+        RETURN CASE WHEN obs IS NULL THEN nuevaobs
+          WHEN obs='' THEN nuevaobs
+          WHEN RIGHT(obs, 1)='.' THEN obs || ' ' || nuevaobs
+          ELSE obs || '. ' || nuevaobs
+        END;
+      END; $$
+      LANGUAGE PLPGSQL;
+```
 ## 6.2 Centros poblados que se agregaron respecto a los conocidos por sip
 
 Examinando los nuevos de DIVIPOLA 2019:
