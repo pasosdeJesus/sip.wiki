@@ -51,11 +51,11 @@ El CSV se importó a una base de datos de sip así:
 
 ```sql
 CREATE TABLE divipola_oficial_2019_corregido (
-        coddep number,
+        coddep integer,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
-        codmun number,
+        codmun integer,
         municipio VARCHAR(512) COLLATE es_co_utf_8,
-        codcp number,
+        codcp integer,
         centropoblado VARCHAR(512) COLLATE es_co_utf_8,
         tipocp VARCHAR(6)
 );
@@ -151,9 +151,10 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
 ;
 ```
 Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cuenta:
-* Privilegiar nombre nuevo pero dejar nombre anterior de DIVIPOLA 2018 entre paréntesis para guiar usuarios
+* Privilegiar nombre nuevo de DIVIPOLA 2019 pero dejar nombre anterior de DIVIPOLA 2018 entre paréntesis para guiar usuarios
 * Nombres con esa convención del año anterior se dejan ahora sólo con nuevo nombre
-* 
+* Si hay un nombre en DIVIPOLA 2019 que parece erroneo, emplear el que tenemos como correto y consultar al DANE
+
 
 |codmun |    sip 2019     |      divipola 2019  | sip 2020 |
 |-------|-----------------|---------------------|------|
@@ -171,12 +172,12 @@ Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cue
 
 # 6. Comparación de centros poblados con los de sip
 
-- En sip se cuentan 9191
+- En sip se cuentan 8014
 ```sql
 SELECT COUNT(DISTINCT codcp) FROM divipola_sip;
 ```
 
-- Divipola cuenta 8016
+- Divipola cuenta 7978
 ```sql
 SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2019_corregido ;
 ```
@@ -191,13 +192,13 @@ SELECT s.codcp, s.centropoblado FROM divipola_sip AS s
         FROM divipola_oficial_2019_corregido as d
 ) ORDER BY 1;
 ```
-Dan 2584 registros comenzando con 05001005 PEDREGAL ALTO y terminando con 99773023 WERIMA. 
-Estos dos centros poblados se encuentean en el DIVIPOLA 2012 (disponible en https://geoportal.dane.gov.co/metadatos/historicos/archivos/Listado_2012.xls o en la copia que se hizo del mismo http://bit.ly/2FNDqac ).
+Dan 62 registros comenzando con  5129014 LA CORRALITA y terminando con  76130044 ZAINERA .
+Estos dos centros poblados se encuentean en el DIVIPOLA 2018.
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=observaciones || ''  No está en DIVIPOLA 2019.'',' || 
-'  fechadeshabilitacion=''2019-03-31'' ' ||
+SELECT 'UPDATE sip_clase SET observaciones=actualiza_obs(observaciones, ''No está en DIVIPOLA 2019.''),' || 
+'  fechadeshabilitacion=''2020-07-23'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
@@ -208,18 +209,22 @@ FROM divipola_sip AS s
 
 la cual comienza con:
 ```sql
-UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2019.',  fechadeshabilitacion='2019-03-31'   WHERE id='6480'; -- 05001005 PEDREGAL ALTO
+UPDATE sip_clase SET actualiza_obs(observacionesm, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='14023'; -- 5129014 LA CORRALITA
 ```
 y termina con 
 ```sql
- UPDATE sip_clase SET observaciones=observaciones || '  No está en DIVIPOLA 2019.',  fechadeshabilitacion='2019-03-31'   WHERE id='13167'; -- 99773023 WERIMA
+UPDATE sip_clase SET actualiza_obs(observacionesm, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='11879'; -- 76130044 ZAINERA
 ```
 
 Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
 
+```
+\COPY (SELECT ...) TO '/tmp/deshabilita.sql';
+``` 
+
 ## 6.2 Centros poblados que se agregaron respecto a los conocidos por sip
 
-Son 1409 nuevos o que se volvieron a habilitar
+Examinando los nuevos de DIVIPOLA 2019:
 ```sql
 SELECT d.codcp, d.centropoblado FROM divipola_oficial_2019_corregido AS d
   WHERE d.codcp NOT IN (
@@ -227,14 +232,22 @@ SELECT d.codcp, d.centropoblado FROM divipola_oficial_2019_corregido AS d
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
+Encontramos 26 y notamos cambios en código de unos centros poblados de DIVIPOLA 2018 (incluimos los 2 detectados con el cambio de BARRANCOMINAS):
+| Código anterior | Código Nuevo | Nombre del centro poblado |
+|---|---|---|
+| 5129014 | 5129005 | LA CORRALITA |
+| 5490017 | 5490018 | VALE PAVA |
+| 94663000 | 94343001 | MAPIRIPANA |
+| 94663001 |  94343005 | PUERTO ZANCUDO |
 
-De estos identificamos 200 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2019:
+
+De estos identificamos 18 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2019:
 ```sql
 SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
   JOIN (
-    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
-      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp,
+    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
+      sip_municipio.id_munlocal*1000+  
+      sip_clase.id_clalocal AS codcp,
       sip_clase.nombre AS centropoblado
     FROM sip_departamento
       JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
@@ -245,13 +258,13 @@ SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_cor
   ) AS cd ON d.codcp=cd.codcp ORDER BY d.codcp;
 ```
 
-De esos 200 tenían el mismo nombre 131:
+De esos 18 tenían exactamente el mismo nombre 11:
 ```sql
 SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
   JOIN (
-    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
-      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp,
+    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
+      sip_municipio.id_munlocal*1000+  
+      sip_clase.id_clalocal AS codcp,
       sip_clase.nombre AS centropoblado
     FROM sip_departamento
       JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
@@ -263,24 +276,32 @@ SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_cor
   WHERE d.centropoblado=cd.centropoblado
   ORDER BY d.codcp;
 ```
-comenzando por
-```
- 05030004 | LA FERREIRA          | LA FERREIRA
-```
-y terminando en
-```
-99001006 | GUARIPA              | GUARIPA
-```
+que son:
+
+|  codcp   |     nombre     |
+|----------|----------------|
+|  5284001 | CARAUTA               |               
+| 15693002 | EL IMPERIO            | 
+| 15757000 | SOCHA                 | 
+| 23660024 | LOS BARRILES          | 
+| 25183001 | EL SISGA              | 
+| 47745001 | BUENAVISTA            | 
+| 47745002 | NUEVA VENECIA         | 
+| 52001058 | EL ROSARIO            | 
+| 52001087 | LA CALDERA            | 
+| 76109044 | CABECERA RÍO SAN JUAN |
+| 76890003 | JIGUALES              |
+
 que se preparan para habilitar con:
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL,' || 
-  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2019 el 2019-03-31.''' ||
+  ' actualiza_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23.'')' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp || ' ' || d.centropoblado 
 FROM divipola_oficial_2019_corregido AS d
   JOIN (
-    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
-      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp,
+    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
+      sip_municipio.id_munlocal*1000+  
+      sip_clase.id_clalocal  AS codcp,
       sip_clase.nombre AS centropoblado,
       sip_clase.id AS sip_idcp
     FROM sip_departamento
@@ -294,18 +315,18 @@ FROM divipola_oficial_2019_corregido AS d
   ORDER BY d.codcp;
 ```
 
-Los otros 69 se habilitan y se les actualiza nombre después de verificar:
+Los otros 7 se habilitan y se les actualiza nombre después de verificar:
 
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || ''', ' || 
-  ' observaciones=observaciones || ''  Rehabilitado por DIVIPOLA 2019 el 2019-03-31, nombre anterior: ' ||
+  ' observaciones=actualiza_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23, nombre anterior: ' ||
   cd.centropoblado || '.''' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp
 FROM divipola_oficial_2019_corregido AS d
   JOIN (
-    SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
-      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp,
+    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
+      sip_municipio.id_munlocal*1000+  
+      sip_clase.id_clalocal AS codcp,
       sip_clase.nombre AS centropoblado,
       sip_clase.id AS sip_idcp
     FROM sip_departamento
@@ -329,15 +350,14 @@ SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' ||
   '''2019-03-31'', ''2019-03-31'', ''2019-03-31'');' 
   FROM divipola_oficial_2019_corregido AS d 
   JOIN sip_departamento AS dep ON
-    d.coddep::numeric = dep.id_deplocal
+    d.coddep = dep.id_deplocal
     AND id_pais = 170
   JOIN sip_municipio AS m ON
-    dep.id = m.id_departamento AND (d.coddep ||
-      SUBSTRING(TO_CHAR(m.id_munlocal,'000') FROM 2)) = d.codmun  
+    dep.id = m.id_departamento AND (d.coddep+1000+m.id_munlocal) = d.codmun  
   WHERE d.codcp NOT IN (SELECT codcp FROM divipola_sip  UNION
-  SELECT DISTINCT SUBSTRING(TO_CHAR(sip_departamento.id_deplocal,'00') FROM 2) ||
-      SUBSTRING(TO_CHAR(sip_municipio.id_munlocal,'000') FROM 2) ||  
-      SUBSTRING(TO_CHAR(sip_clase.id_clalocal,'000') FROM 2) AS codcp
+  SELECT DISTINCT sip_departamento.id_deplocal*1000000+
+      sip_municipio.id_munlocal*1000+  
+      sip_clase.id_clalocal AS codcp
     FROM sip_departamento
       JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
       JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
