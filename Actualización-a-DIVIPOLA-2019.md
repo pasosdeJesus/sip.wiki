@@ -354,20 +354,20 @@ FROM divipola_oficial_2019_corregido AS d
   ORDER BY d.codcp;
 ```
 
-Finalmente los 1209 restantes deben insertarse:
+Finalmente los 8 restantes deben insertarse:
 ```sql
 SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
   'nombre, id_tclase, observaciones, ' || 
   'fechacreacion, created_at, updated_at) ' ||
   'VALUES (' || 14000+row_number() over (order by d.codcp) || ', ' || m.id::TEXT || ', ''' || d.codcp || ''', ''' ||
   d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2019.'', ' ||
-  '''2019-03-31'', ''2019-03-31'', ''2019-03-31'');' 
+  '''2020-07-23'', ''2020-07-23'', ''2020-07-23'');' 
   FROM divipola_oficial_2019_corregido AS d 
   JOIN sip_departamento AS dep ON
     d.coddep = dep.id_deplocal
     AND id_pais = 170
   JOIN sip_municipio AS m ON
-    dep.id = m.id_departamento AND (d.coddep+1000+m.id_munlocal) = d.codmun  
+    dep.id = m.id_departamento AND (d.coddep*1000+m.id_munlocal) = d.codmun  
   WHERE d.codcp NOT IN (SELECT codcp FROM divipola_sip  UNION
   SELECT DISTINCT sip_departamento.id_deplocal*1000000+
       sip_municipio.id_munlocal*1000+  
@@ -384,7 +384,7 @@ SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' ||
 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentran 370 diferencias que se revisaron y en general se actualizan.  
+Se encuentran 57 diferencias que se revisaron y en general se actualizan.  
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
@@ -395,70 +395,16 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ;
 ```
 
+La que no se aplicaron y se reportan al DANE son:
 
-Las excepciones siguientes se dejan teniendo en cuenta:
-- Si hay error ortográfico evidente
-- Si el nombre cambia de manera sustancial, pusimos le nombre antiguo entre paréntesis:
 
-|Código  	|Nombre DIVIPOLA	|Nuevo nombre SIP|
+|Código  	|Nombre DIVIPOLA 2019	| SIP 2020 |
 |---------------|-----------------------|----------------|
-|05042002	|LAURELES	|LAURELES (GUASABRA)|
-|05129001	|EL CANO	|EL CAÑO|
-|05376005	|SAN NICOLÁS	|SAN NICOLÁS (VUELTECITAS)|
-|05615017	|LA MOSCA	|LA MOSCA (LA PLAYA)|
-|05837009	|BOCAS DEL RIO ATRATO	|BOCAS DEL RíO ATRATO|
-|05893000	|YONDÓ	|YONDÓ (CASABE)|
-|13468000	|SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO	|SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO (MOMPÓS)|
-|91001026	|COMUNIDAD IMDIGENA PUERTO TRIUNFO|
-|05040002	|LIBERIA	|LIBERIA (CHARCON)|
-|05120010	|PIAMONTE	|PIAMONTE (SAN RAFAEL)|
-|05234004	|SAN JOSÉ DE URAMA	|SAN JOSÉ DE URAMA (URAMAGRANDE)|
-|05376005	|SAN NICOLÁS	|SAN NICOLÁS (VUELTECITAS)|
-|05483001	|PUERTO VENUS	|PUERTO VENUS (SAMANÁ)|
-|15232000	|SAN PEDRO DE IGUAQUE	|SAN PEDRO DE IGUAQUE (CHÍQUIZA)|
-|15232001	|CHÍQUIZA	|CHÍQUIZA (SAN PEDRO DE IGUAQUE)|
-|17013010	|EDEN	|EDÉN|
-|19256029	|FONDAS	|FONDAS (VILLA AL MAR)|
-|20570003	|NUEVO COLON	|NUEVO COLÓN (PALMARITO)|
-|25126004	|RIO GRANDE	|RÍO GRANDE (BARRO BLANCO)|
-|25126006	|LOS SERENEOS	|LOS SERENEOS (CHUNTAME)|
-|25817008	|ANTONIA SANTOS	|ANTONIA SATNOS (LA ESTACIÓN)|
-|27025031	|PUERTO MARTÍNEZ	|PUERTO MARTÍNEZ (BAGRERA)|
-|41551005	|REGUEROS	|REGUEROS (PRADOS DEL NORTE)|
-|47555021	|CINCO Y SEIS	|CINCO y SEIS (EL BAJO)|
-|50150002	|PUEBLO VIEJO	|PUEBLO VIEJO (ARENALES)|
-|52240003	|CANO ALTO	|CAÑO ALTO|
-|52250003	|SAN PEDRO	|SAN PEDRO (BOLÍVAR)|
-|54223004	|TIERRA GRATA	|TIERRA GRATA (ROMÁN)|
-|54250001	|BELLA VISTA	|BELLA VISTA (NUEVA GRANADA)|
-|54670004	|VISTA HERMOSA	|VISTA HERMOSA (EL ESPEJO)|
-|70678006	|LOS ÁNGELES	|LOS ÁNGELES (CORRAL VIEJO)|
-|76275024	|EL INGENIO	|EL INGENIO (TARRAGONA PARTE ALTA)|
-|76823008	|LA QUIEBRA	|LA QUIEBRA (VENTAQUEMADA)|
-|91001001	|COMUNIDAD INDIGENA SANTA SOFIA	|COMUNIDAD INDÍGENA SANTA SOFIA|
-|91001002	|COMUNIDAD INDIGENA NAZARETH	|COMUNIDAD INDÍGENA NAZARETH|
-|91001005	|COMUNIDAD INDIGENA TIKUNA DE ARARA	|COMUNIDAD INDÍGENA TIKUNA DE ARARA|
-|91001007	|COMUNIDAD INDIGENA SAN MARTÍN DE AMACAYACÚ	|COMUNIDAD INDÍGENA SAN MARTÍN DE AMACAYACÚ|
-|91001009	|COMUNIDAD INDIGENA ZARAGOZA	|COMUNIDAD INDÍGENA ZARAGOZA|
-|91001011	|COMUNIDAD INDIGENA EL PROGRESO	|COMUNIDAD INDíGENA EL PROGRESO|
-|91001012	|COMUNIDAD INDIGENA EL VERGEL	|COMUNIDAD INDÍGENA EL VERGEL|
-|91001013	|COMUNIDAD INDIGENA PATIO DE CIENCIA DULCE KM 11	|COMUNIDAD INDIGENA PATIO DE CIENCIA DULCE KM 11|
-|91001015	|COMUNIDAD INDIGENA LA LIBERTAD	|COMUNIDAD INDÍGENA LA LIBERTAD|
-|91001016	|COMUNIDAD INDIGENA LA MILAGROSA	|COMUNIDAD INDÍGENA LA MILAGROSA|
-|91001017	|COMUNIDAD INDIGENA SECTOR LA PLAYA	|COMUNIDAD INDÍGENA SECTOR LA PLAYA|
-|91001018	|COMUNIDAD INDIGENA MALOKA YAGUAS	|COMUNIDAD INDÍGENA MALOKA YAGUAS|
-|91001019	|COMUNIDAD INDIGENA LOMA LINDA	|COMUNIDAD INDÍGENA LOMA LINDA|
-|91001020	|COMUNIDAD INDIGENA MACEDONIA	|COMUNIDAD INDÍGENA MACEDONIA|
-|91001021	|COMUNIDAD INDIGENA MOCAGUA	|COMUNIDAD INDÍGENA MOCAGUA|
-|91001022	|COMUNIDAD INDIGENA JUSSY MONILLA AMENA	|COMUNIDAD INDÍGENA JUSSY MONILLA AMENA|
-|91001023	|ASENTAMIENTO HUMANO TAKANA KM 11	|ASENTAMIENTO HUMANO TAKANA KM 11 (MULTIÉTNICA)|
-|91001024	|COMUNIDAD INDIGENA NUEVO JARDIN	|COMUNIDAD INDÍGENA NUEVO JARDIN 91001025	|COMUNIDAD INDIGENA PALMERAS	|COMUNIDAD INDÍGENA PALMERAS|
-|91001026	|COMUNIDAD IMDIGENA PUERTO TRIUNFO	|COMUNIDAD INDÍGENA PUERTO TRIUNFO|
-|91001027	|COMUNIDAD INDIGENA ISLA DE RONDA	|COMUNIDAD INDÍGENA ISLA DE RONDA|
-|91001028	|COMUNIDAD INDIGENA SAN ANTONIO DE LOS LAGOS	|COMUNIDAD INDÍGENA SAN ANTONIO DE LOS LAGOS|
-|94001009	|RESGUARDO CACAHUAL RIO ATABAPO	|RESGUARDO CACAHUAL RIO ATABAPO (CHAQUITA)|
-|94885000	|GALILEA	|GALILEA (LA GUADALUPE)|
-|97777000	|PUERTO SOLANO (PAPUNAHUA)	|PUERTO SOLANO (PAPUNAHUA; MORICHAL)|
+| 68235000 | EL CARMEN DE CHUCURI                                                     | EL CARMEN DE CHUCURÍ|
+| 94343000 | BARRANCOMINAS*                                                           | BARRANCO MINAS|
+| 94343002 | ARRECIFAL*                                                               | ARRECIFAL|
+| 94343004 | MINITAS*                                                                 | MINITAS|
+
 
 ```sql
 SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones=''Nombre cambiado por DIVIPOLA 2019. Antes era ' || s.centropoblado || '.'' WHERE id=''' || s.sip_idcp || '''; -- ' ||  s.codcp FROM 
@@ -471,7 +417,7 @@ SELECT 'UPDATE sip_clase SET nombre=''' || d.centropoblado || ''', observaciones
 
 ## 6.4 Cambio en tipo de centro poblado
 
-Se encuentran 1092 diferencias:
+Se encuentran 4703 diferencias:
 ```sql
 SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM 
   divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
@@ -484,7 +430,7 @@ SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM
 Que se actualizan en sip:
 ```sql
 SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
-  'observaciones=''Tipo de centro cambiado por DIVIPOLA 2019. Antes era ' || s.tipocp || '.'' ' ||
+  'observaciones=completa_obs(observaciones, ''Tipo de centro cambiado por DIVIPOLA 2019. Antes era ' || s.tipocp || '.'') ' ||
   ' WHERE id=''' || s.sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado
   FROM   divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
   ON s.codcp=d.codcp
