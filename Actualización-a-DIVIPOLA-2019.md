@@ -140,9 +140,9 @@ SELECT DISTINCT d.codmun FROM divipola_oficial_2019_corregido AS d
         FROM divipola_sip as s
 );
 ```
-Con lo que se encontró que el municipio de más en el DIVIPOLA 2018 era el 94663 MAPIRIPANA.
+Con lo que se encontró que el municipio de más en el DIVIPOLA 2018 era el 94663 MAPIRIPANA, con 2 centros poblados: 
 
-Se encontraron diferencias en el nombre de 10 municipios:
+Se buscaron diferencias en nombres
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   JOIN divipola_oficial_2019_corregido as d
@@ -150,20 +150,23 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   WHERE s.municipio<>d.municipio
 ;
 ```
-Que eran
+Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cuenta:
+* Privilegiar nombre nuevo pero dejar nombre anterior de DIVIPOLA 2018 entre paréntesis para guiar usuarios
+* Nombres con esa convención del año anterior se dejan ahora sólo con nuevo nombre
+* 
 
-|codmun |    sip          |      divipola 2019  |
-|-------|-----------------|---------------------|
-|  13468 | SANTA CRUZ DE MOMPÓX (MOMPÓS) | SANTA CRUZ DE MOMPÓX |
-|  13655 | SAN JACINTO public.DEL CAUCA  | SAN JACINTO DEL CAUCA |
-|  19318 | GUAPÍ                         | GUAPI            | 
-|  19760 | SOTARA                        | SOTARÁ - PAISPAMBA |  
-|  52036 | ANCUYÁ                        | ANCUYA              | 
-|  52224 | CUASPÚD                       | CUASPUD CARLOSAMA    |
-|  68235 | EL CARMEN DE CHUCURÍ          | EL CARMEN DE CHUCURI  |                                                                                                
-|  70823 | TOLÚ VIEJO                    | SAN JOSÉ DE TOLUVIEJO  |                                                                                               
-|  73055 | ARMERO (ARMERO GUAYABAL)      | ARMERO         |                                                                                              
-|  94343 | BARRANCO MINAS                | BARRANCOMINAS* |
+|codmun |    sip 2019     |      divipola 2019  | sip 2020 |
+|-------|-----------------|---------------------|------|
+|  13468 | SANTA CRUZ DE MOMPÓX (MOMPÓS) | SANTA CRUZ DE MOMPÓX | SANTA CRUZ DE MOMPÓX |
+|  13655 | SAN JACINTO public.DEL CAUCA  | SAN JACINTO DEL CAUCA | SAN JACINTO DEL CAUCA |
+|  19318 | GUAPÍ                         | GUAPI            | GUAPI            | 
+|  19760 | SOTARA                        | SOTARÁ - PAISPAMBA |  SOTARÁ - PAISPAMBA |  
+|  52036 | ANCUYÁ                        | ANCUYA              | ANCUYA              | 
+|  52224 | CUASPÚD                       | CUASPUD CARLOSAMA    | CUASPUD CARLOSAMA    |
+|  68235 | EL CARMEN DE CHUCURÍ          | EL CARMEN DE CHUCURI  | EL CARMEN DE CHUCURÍ          | 
+|  70823 | TOLÚ VIEJO                    | SAN JOSÉ DE TOLUVIEJO | SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO) |                                                                                               
+|  73055 | ARMERO (ARMERO GUAYABAL)      | ARMERO         | ARMERO         |                                                                                              
+|  94343 | BARRANCO MINAS                | BARRANCOMINAS* | BARRANCOMINAS |
 
 Se preparó corrección en sip (que dejó 2 diferencias en todo caso pero preferimos mantenerlas para ubicar a 
  usuarios) y se añadió a la migración para quedar:
