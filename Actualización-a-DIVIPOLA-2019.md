@@ -426,16 +426,23 @@ SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM
   ORDER BY s.codcp
 ;
 ```
+Debidas al cambio en tipo de centro que ahora solo tiene valores CP (Centro Poblado) y CM (Cabecera Municipal).
 
-Que se actualizan en sip:
+Se actualizan en sip con:
 ```sql
-SELECT 'UPDATE sip_clase SET id_tclase=''' || UPPER(d.tipocp) || ''', ' ||
-  'observaciones=completa_obs(observaciones, ''Tipo de centro cambiado por DIVIPOLA 2019. Antes era ' || s.tipocp || '.'') ' ||
-  ' WHERE id=''' || s.sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado
-  FROM   divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
-  ON s.codcp=d.codcp
-  WHERE s.tipocp != UPPER(d.tipocp)
-  ORDER BY s.codcp
+    UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era C.' WHERE id_tclase='C' AND fechadeshabilitacion IS
+ NULL;
+    UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era CAS.' WHERE id_tclase='CAS' AND fechadeshabilitacio
+n IS NULL;
+    UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era IPD.' WHERE id_tclase='IPD' AND fechadeshabilitacio
+n IS NULL;
+    UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era IP.' WHERE id_tclase='IP' AND fechadeshabilitacion
+IS NULL;
+   UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era IPM.' WHERE id_tclase='IPM' AND fechadeshabilitacio
+n IS NULL;
+    UPDATE sip_clase SET id_tclase='CP', observaciones='Tipo de centro cambiado por DIVIPOLA 2019. Antes era CD.' WHERE id_tclase='CD' AND fechadeshabilitacion 
+IS NULL;
+    UPDATE sip_clase SET id_tclase='CM' WHERE id=13064; --BARRANCOMINAS
 ;
 ```
 
