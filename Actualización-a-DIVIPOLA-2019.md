@@ -119,6 +119,20 @@ En sip faltaba tilde en QUINDÍO y faltaba coma en BOGOTÁ, D.C.
 
 # 5. Comparación de municipios con los de sip
 
+Se introduce esta función que facilita actualizar observaciones:
+```
+CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
+        nuevaobs VARCHAR) RETURNS VARCHAR AS $$
+      BEGIN
+        RETURN CASE WHEN obs IS NULL THEN nuevaobs
+          WHEN obs='' THEN nuevaobs
+          WHEN RIGHT(obs, 1)='.' THEN obs || ' ' || nuevaobs
+          ELSE obs || '. ' || nuevaobs
+        END;
+      END; $$
+      LANGUAGE PLPGSQL;
+```
+
 Se contaron municipios:
 ```sql
 SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2019_corregido ;
