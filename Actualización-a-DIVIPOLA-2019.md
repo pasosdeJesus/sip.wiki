@@ -359,7 +359,7 @@ Finalmente los 8 restantes deben insertarse:
 SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
   'nombre, id_tclase, observaciones, ' || 
   'fechacreacion, created_at, updated_at) ' ||
-  'VALUES (' || 14000+row_number() over (order by d.codcp) || ', ' || m.id::TEXT || ', ''' || d.codcp || ''', ''' ||
+  'VALUES (' || 15300+row_number() over (order by d.codcp) || ', ' || m.id::TEXT || ', ''' || RIGHT(d.codcp, 3) || ''', ''' ||
   d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2019.'', ' ||
   '''2020-07-23'', ''2020-07-23'', ''2020-07-23'');' 
   FROM divipola_oficial_2019_corregido AS d 
