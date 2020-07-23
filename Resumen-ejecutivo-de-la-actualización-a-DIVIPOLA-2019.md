@@ -1,0 +1,34 @@
+Con respecto al DIVIPOLA 2018 el DIVIPOLA 2019 tiene un gran cambio: sólo emplea 3 tipos de centros poblados a diferencia de los 9 empleados en el DIVIPOLA 2018 (y otros más en DIVIPOLAS anteriores).
+
+Los 3 nuevos tipos de centros poblados son:
+
+| Sigla | Nombre |
+|---|---|
+| CM | Cabecera Municipal|
+|CP | Centro Poblado |
+|ANM | Área no municipalizada |
+
+Ya no se usan Corregimientos, Inspecciones de policía, Caserios y demás tipos anteriores al 2019, este cambio se hizo en 4703 centros poblados. 
+
+A nivel de los 33 departamentos no hay cambios.
+
+A nivel de municipios:
+* Ya no son 1122 del DIVIPOLA 2018 sino 1121 porque se retiró el municipio MAPIRIPANA de Guanía (código anterior 94663) el cual se integró en el municipo BARRANCOMINAS.
+* El municipio (70823) TOLÚ VIEJO, ahora se llama SAN JOSÉ DE TOLUVIEJO (en sip lo llamamos este año `SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO)`
+
+A nivel de centros poblados:
+* Ya no son los 8014 del DIVIPOLA 2018 sino disminuyeron  a 7978.
+* Hay 62 códigos de centros poblados que ya no están o en el DIVIPOLA 2019 (varios si están pero con nuevo código).
+* Hay 26 nuevos códigos de centros poblados respecto al DIVIPOLA 2018, que en realidad corresponden a 8 nuevos y a 18 que estaban en DIVIPOLAs anteriores a 2018 --11 de ellos con exactamente el mismo nombre.
+
+Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipios y centros poblados del DIVIPOLA 2018 que reportamos mediante Twitter el año pasado al DIVIPOLA 2018, pues ya no están presentes en el DIVIPOLA 2019 (aunque no nos respondieron):
+ https://twitter.com/pasosdeJesus/status/1112934788183310336
+
+Tampoco nos ha aclarado el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
+https://twitter.com/pasosdeJesus/status/1112935093671268353
+
+Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) que reportamos al DANE mediante derecho de petición y anuncio del mismo por Twitter.
+
+
+El proceso tecnológico para el cambio se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
+
