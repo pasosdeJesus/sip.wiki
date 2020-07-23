@@ -21,7 +21,7 @@ A nivel de centros poblados:
 * Hay 62 códigos de centros poblados que ya no están o en el DIVIPOLA 2019 (varios si están pero con nuevo código).
 * Hay 26 nuevos códigos de centros poblados respecto al DIVIPOLA 2018, que en realidad corresponden a 8 nuevos y a 18 que estaban en DIVIPOLAs anteriores a 2018 --11 de ellos con exactamente el mismo nombre.
 
-Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipios y centros poblados del DIVIPOLA 2018 que reportamos mediante Twitter el año pasado al DIVIPOLA 2018, pues ya no están presentes en el DIVIPOLA 2019 (aunque no nos respondieron):
+Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipios y centros poblados del DIVIPOLA 2018 que reportamos mediante Twitter el año pasado,  pues ya no están presentes en el DIVIPOLA 2019 (aunque no nos respondieron):
  https://twitter.com/pasosdeJesus/status/1112934788183310336
 
 Tampoco nos ha aclarado el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
