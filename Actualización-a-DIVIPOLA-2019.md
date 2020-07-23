@@ -197,7 +197,7 @@ Estos dos centros poblados se encuentean en el DIVIPOLA 2018.
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=actualiza_obs(observaciones, ''No está en DIVIPOLA 2019.''),' || 
+SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2019.''),' || 
 '  fechadeshabilitacion=''2020-07-23'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
@@ -209,11 +209,11 @@ FROM divipola_sip AS s
 
 la cual comienza con:
 ```sql
-UPDATE sip_clase SET observaciones=actualiza_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='14023'; -- 5129014 LA CORRALITA
+UPDATE sip_clase SET observaciones=completa_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='14023'; -- 5129014 LA CORRALITA
 ```
 y termina con 
 ```sql
-UPDATE sip_clase SET observaciones=actualiza_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='11879'; -- 76130044 ZAINERA
+UPDATE sip_clase SET observaciones=completa_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='11879'; -- 76130044 ZAINERA
 ```
 
 Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
@@ -295,7 +295,7 @@ que son:
 que se preparan para habilitar con:
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL,' || 
-  ' observaciones=actualiza_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23.'')' ||
+  ' observaciones=completa_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23.'')' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp || ' ' || d.centropoblado 
 FROM divipola_oficial_2019_corregido AS d
   JOIN (
@@ -319,7 +319,7 @@ Los otros 7 se habilitan y se les actualiza nombre después de verificar:
 
 ```sql
 SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || ''', ' || 
-  ' observaciones=actualiza_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23, nombre anterior: ' ||
+  ' observaciones=completa_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23, nombre anterior: ' ||
   cd.centropoblado || '.'')' ||
   ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp
 FROM divipola_oficial_2019_corregido AS d
