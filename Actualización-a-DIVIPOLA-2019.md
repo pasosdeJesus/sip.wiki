@@ -9,7 +9,7 @@ Se descargó de http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/desc
 
 Se hizo copia de lo descargado en:  https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/Listado_2019.xlsx
 
-Se trata de 33 departamentos, 1121 municipios y 7977 centros poblados (39 menos que en el DIVIPOLA 2018).  
+Se trata de 33 departamentos, 1121 municipios y 7978 centros poblados (39 menos que en el DIVIPOLA 2018).  
 
 Los centros poblados se organizan en columnas:
 - Código del departamento (2 dígitos puede empezar con 0)
@@ -446,7 +446,11 @@ IS NULL;
 ;
 ```
 
-# 7. Retroalimentación al DANE
+# 7. Verificación de la migración
+
+Se aplica la migración completa y se vuelven a ejecutar las comparaciones de este documento para asegurar (1) que la cantidad de departamentos, municipios y centros poblados es la misma, (2) que no hay cambio en los códigos y (3) que los cambios en nombres son intencionales, (4) que no hay diferencia en los tipos de centro poblados.
+
+# 8. Retroalimentación al DANE
 
 Se hizo por twitter en:
 * https://twitter.com/pasosdeJesus/status/1112934788183310336
