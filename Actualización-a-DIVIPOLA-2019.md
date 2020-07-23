@@ -402,9 +402,10 @@ La que no se aplicaron y se reportan al DANE son:
 |Código  	|Nombre DIVIPOLA 2019	| SIP 2020 |
 |---------------|-----------------------|----------------|
 | 68235000 | EL CARMEN DE CHUCURI                                                     | EL CARMEN DE CHUCURÍ|
-| 94343000 | BARRANCOMINAS*                                                           | BARRANCO MINAS|
+| 94343000 | BARRANCOMINAS*                                                           | BARRANCOMINAS |
+| 13066 | 94343001 | MAPIRIPANA           | MAPIRIPANA* |
 | 94343002 | ARRECIFAL*                                                               | ARRECIFAL|
-| 94343004 | MINITAS*                                                                 | MINITAS|
+| 94343004 | MINITAS*                                                                 | MINITAS |
 
 
 ```sql
