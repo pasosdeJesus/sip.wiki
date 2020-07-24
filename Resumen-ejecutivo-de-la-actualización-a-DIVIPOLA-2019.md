@@ -34,10 +34,10 @@ Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) los c
 https://twitter.com/pasosdeJesus/status/1286716754685841408
 
 En su sistema de información basado en `sip`, una vez actualice podrá ver el detalle de los cambios así:
-* Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado con 10 registros modificados.
+* Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presione el botón Filtrar, verá un resultado con 10 registros modificados.
 ![10 Cambios a Municipios](https://user-images.githubusercontent.com/701221/88420629-cb791300-cdac-11ea-84bb-f08ee228406a.png)
 * Dirigase a Tablas Básicas, eliga Centro Poblado, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado con 4807 registros modificados.
 ![4807 Cambios a Centros Poblados](https://user-images.githubusercontent.com/701221/88420629-cb791300-cdac-11ea-84bb-f08ee228406a.png)
 
-El proceso tecnológico para la actualización en sip al DIVIPOLA 2019, y que disfrutarán los sistemas de información basados en sip, se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
+El proceso tecnológico para la actualización en sip al DIVIPOLA 2019, y que disfrutan los sistemas de información basados en sip, se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
 
