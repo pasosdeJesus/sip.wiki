@@ -31,5 +31,5 @@ Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista):
 https://docs.google.com/spreadsheets/d/1hO7o75m2LDEojCYmyG_o2AmKHsiNzoviiy38Q2_xFH0/edit?usp=sharing
 
 
-El proceso tecnológico para el cambio se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
+El proceso tecnológico para la actualización en sip al DIVIPOLA 2019, y que disfrutarán los sistemas de información basados en sip, se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
 
