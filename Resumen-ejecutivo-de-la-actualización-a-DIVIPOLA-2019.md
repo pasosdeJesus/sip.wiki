@@ -27,9 +27,10 @@ Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipio
 Tampoco nos ha aclarado el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
 https://twitter.com/pasosdeJesus/status/1112935093671268353
 
-Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista):
-https://docs.google.com/spreadsheets/d/1hO7o75m2LDEojCYmyG_o2AmKHsiNzoviiy38Q2_xFH0/edit?usp=sharing
-
+Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) los cuales hemos reportado al DANE mediante:
+* Derecho de petición: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf
+* Referencia al derecho de petición en Twitter: 
+https://twitter.com/pasosdeJesus/status/1286716754685841408
 
 El proceso tecnológico para la actualización en sip al DIVIPOLA 2019, y que disfrutarán los sistemas de información basados en sip, se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
 
