@@ -1,4 +1,4 @@
-Con respecto al DIVIPOLA 2018 el DIVIPOLA 2019 tiene un gran cambio: sólo emplea 3 tipos de centros poblados a diferencia de los 9 empleados en el DIVIPOLA 2018 (y otros más en DIVIPOLAS anteriores).
+Con respecto al DIVIPOLA 2018 el DIVIPOLA 2019 tiene un gran cambio: sólo emplea 3 tipos de centros poblados a diferencia de los 9 empleados en el DIVIPOLA 2018 (y otros más en DIVIPOLAs anteriores).
 
 Los 3 nuevos tipos de centros poblados son:
 
