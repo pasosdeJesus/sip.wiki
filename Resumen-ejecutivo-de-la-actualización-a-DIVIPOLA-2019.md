@@ -25,7 +25,7 @@ A nivel de centros poblados:
 Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipios y centros poblados del DIVIPOLA 2018 que reportamos mediante Twitter el año pasado,  pues esos errores ya no están presentes en el DIVIPOLA 2019 (aunque no nos respondieron):
  https://twitter.com/pasosdeJesus/status/1112934788183310336
 
-Tampoco nos ha aclarado el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
+Aún esperamos que el DANE nos aclare el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
 https://twitter.com/pasosdeJesus/status/1112935093671268353
 
 Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) los cuales hemos reportado al DANE mediante:
@@ -33,8 +33,11 @@ Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) los c
 * Referencia al derecho de petición en Twitter: 
 https://twitter.com/pasosdeJesus/status/1286716754685841408
 
-En su sistema de información basado en sip, una vez actualice podrá ver el detalle de los cambios así:
-* Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado como el siguiente:
+En su sistema de información basado en `sip`, una vez actualice podrá ver el detalle de los cambios así:
+* Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado con 10 registros modificados.
+[https://user-images.githubusercontent.com/701221/88420629-cb791300-cdac-11ea-84bb-f08ee228406a.png]
+* Dirigase a Tablas Básicas, eliga Centro Poblado, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado con 4807 registros modificados.
+[https://user-images.githubusercontent.com/701221/88420629-cb791300-cdac-11ea-84bb-f08ee228406a.png]
 
 
 El proceso tecnológico para la actualización en sip al DIVIPOLA 2019, y que disfrutarán los sistemas de información basados en sip, se describe en detalle en: <https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-DIVIPOLA-2019>
