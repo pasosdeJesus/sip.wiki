@@ -197,7 +197,7 @@ Que debería crear diversos recursos en `public.../assets`
 * En bootstrap 4 ya no hay paneles (`panel`), ahora deben usarse tarjetas (`card`).  Por ejemplo lo que era en bootstrap 3
 ```
 <div class="panel panel-default">
-  <div class="panel-heading">Titulo</div>
+  <div class="panel-heading">Título</div>
   <div class="panel-body">
     Contenido
   </div>
@@ -207,7 +207,7 @@ en bootstrap 4 debe ser:
 ```
  <div class="card border-primary">
    <div class="card-body">
-     <h4 class="card-title">Filtrar Casos</h4>
+     <h4 class="card-title">Título</h4>
      Contenido
   </div>
 </div>
