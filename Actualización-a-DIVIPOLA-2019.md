@@ -460,9 +460,6 @@ Se aplica la migración completa y se vuelven a ejecutar las comparaciones de es
 
 # 8. Retroalimentación al DANE
 
-Se preparó hoja de cálculo con correcciones:
-* https://docs.google.com/spreadsheets/d/1hO7o75m2LDEojCYmyG_o2AmKHsiNzoviiy38Q2_xFH0/edit?usp=sharing
-
 Se preparó derecho de petición con correcciones:
 
 Se hizo por twitter en:
