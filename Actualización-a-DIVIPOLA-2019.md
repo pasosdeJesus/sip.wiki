@@ -161,7 +161,7 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
 Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cuenta:
 * Privilegiar nombre nuevo de DIVIPOLA 2019 pero dejar nombre anterior de DIVIPOLA 2018 entre paréntesis para guiar usuarios
 * Nombres con esa convención del año anterior se dejan ahora sólo con nuevo nombre
-* Si hay un nombre en DIVIPOLA 2019 que parece erroneo, emplear el que tenemos como correto y consultar al DANE
+* Si hay un nombre en DIVIPOLA 2019 que parece erroneo, emplear el que consideramos correcto y consultar al DANE
 
 
 |codmun |    sip 2019     |      divipola 2019  | sip 2020 |
