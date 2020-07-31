@@ -14,7 +14,7 @@ A nivel de los 33 departamentos no hay cambios.
 
 A nivel de municipios:
 * Ya no son 1122 del DIVIPOLA 2018 sino 1121 porque se retiró el municipio MAPIRIPANA de Guanía (código anterior 94663) el cual se integró en el municipo BARRANCOMINAS.
-* El municipio (70823) TOLÚ VIEJO, ahora se llama SAN JOSÉ DE TOLUVIEJO --en sip por un año lo llamaremos `SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO)`
+* El municipio (70823) TOLÚ VIEJO, ahora se llama SAN JOSÉ DE TOLUVIEJO --en sip y los sistemas de información que lo usan --como SIVeL-- por un año lo llamaremos `SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO)`
 
 A nivel de centros poblados:
 * Ya no son los 8014 del DIVIPOLA 2018 sino disminuyeron  a 7978.
