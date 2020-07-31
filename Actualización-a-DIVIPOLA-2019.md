@@ -461,9 +461,9 @@ Se aplica la migración completa y se vuelven a ejecutar las comparaciones de es
 # 8. Retroalimentación al DANE
 
 Se preparó derecho de petición con correcciones:
+* <https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf>
 
-Se hizo por twitter en:
-* https://twitter.com/pasosdeJesus/status/1112934788183310336
-* https://twitter.com/pasosdeJesus/status/1112935093671268353 
+Referencia al derecho de petición en Twitter: 
+* <https://twitter.com/pasosdeJesus/status/1286716754685841408>
 
-No hubo respuesta por Twitter pero el 18.Nov.2019 en un muestreo al DIVIPOLA más recientes se encontraron correjidos todos los errores reportados.
+A la fecha no tenemos respuesta.
