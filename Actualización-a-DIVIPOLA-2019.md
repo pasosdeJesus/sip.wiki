@@ -30,8 +30,8 @@ Notamos el cambio en el tipo de centro poblado pues en 2018 se usaban C, CAS, CP
 
 # 2. Preparación de datos
 
-Aún no tenemos respuesta del DANE sobre la diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados (ver <https://twitter.com/pasosdeJesus/status/1112935093671268353> y derecho de petición de 2019 <https://github.com/pasosdeJesus/sip/blob/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf>).
-Asumimos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
+Aún no tenemos respuesta del DANE sobre la diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados (ver <https://twitter.com/pasosdeJesus/status/1112935093671268353> ni al derecho de petición de 2019 sobre veredas: <https://github.com/pasosdeJesus/sip/blob/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf>).
+Suponemos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
 
 De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
