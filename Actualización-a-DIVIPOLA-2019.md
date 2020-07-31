@@ -1,5 +1,6 @@
-Describimos a nivel técnico como se realizó la actualización de datos de SIP a los del DIVIPOLA 2019,
-que se materializa en las migraciones <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
+Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2018 al DIVIPOLA 2019 en el motor sip. Motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
+
+La actualización del DIVIPOLA se se materializa en las migraciones <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
 y <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200723133542_deshabilita_algunos_tclase.rb>.
 
 Puede consultar un resumen ejecutivo menos técnico en 
