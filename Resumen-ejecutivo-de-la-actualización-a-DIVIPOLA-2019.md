@@ -25,13 +25,16 @@ A nivel de centros poblados:
 Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipios y centros poblados del DIVIPOLA 2018 que reportamos mediante Twitter el año pasado,  pues esos errores ya no están presentes en el DIVIPOLA 2019 (aunque no nos respondieron):
  https://twitter.com/pasosdeJesus/status/1112934788183310336
 
-Aún esperamos que el DANE nos aclare el uso de paréntesis y guiones en diversos nombres de centros poblados y municipios: 
-https://twitter.com/pasosdeJesus/status/1112935093671268353
+Ya el DANE nos aclaró el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.
 
-Para el DIVIPOLA 2019 encontramos 8 errores (desde nuestro punto de vista) los cuales hemos reportado al DANE mediante:
-* Derecho de petición: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf
+Para el DIVIPOLA 2019 encontramos 8 errores que corregimos y reportamos al DANE mediante:
+* Derecho de petición del 24.Jul.2020: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf
 * Referencia al derecho de petición en Twitter: 
 https://twitter.com/pasosdeJesus/status/1286716754685841408
+
+El DANE reconoció 4 errores en el DIVIPOLA vigente a 10.Ago.2020 y publicó nuevo DIVIPOLA con las correcciones:
+* Respuesta del 10.Ago: https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf
+* Nuevo DIVIPOLA resultante: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/Listados_DIVIPOLA%20(6).xlsx
 
 En su sistema de información basado en `sip`, una vez actualice podrá ver el detalle de los cambios así:
 * Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presione el botón Filtrar, verá un resultado con 10 registros modificados.
