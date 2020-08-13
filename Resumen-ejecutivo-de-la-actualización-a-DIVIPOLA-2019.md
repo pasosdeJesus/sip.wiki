@@ -27,7 +27,7 @@ Nos alegra que el DANE haya aplicado las 138 correcciones a nombres de municipio
 
 Ya el DANE nos aclaró el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.
 
-Para el DIVIPOLA 2019 encontramos 8 errores que corregimos y reportamos al DANE junto con 3 errores en DIVIPOLA vigente a 24.Jul.2020. Rerportamos mediante:
+Para el DIVIPOLA 2019 encontramos 8 errores que corregimos y reportamos al DANE junto con 3 errores en DIVIPOLA vigente a 24.Jul.2020. Reportamos mediante:
 * Derecho de petición: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf
 * Referencia al derecho de petición en Twitter: 
 https://twitter.com/pasosdeJesus/status/1286716754685841408
