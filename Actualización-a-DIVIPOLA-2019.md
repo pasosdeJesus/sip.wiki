@@ -468,3 +468,6 @@ Respuesta del DANE del 10.Ago.2020:
 * Reconoció 3 de los errores que les informamos en el DIVIPOLA vigente hasta entonces: https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf
 * Nuevo DIVIPOLA resultante: <https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/Listados_DIVIPOLA%20(6).xlsx>
 
+Agradecimiento por respuesta:
+* Por correo y por Twitter: <https://twitter.com/pasosdeJesus/status/1293845244459585538>
+
