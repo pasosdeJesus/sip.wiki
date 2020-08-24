@@ -3,7 +3,7 @@ Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 201
 Puede consultar un resumen ejecutivo de los resultados y sin los detalles técnicos en  
 https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2019
 
-La actualización del DIVIPOLA se se materializa en dos migraciones que hacen las modificaciones a la base de datos: <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
+La actualización del DIVIPOLA se concreta en dos migraciones que hacen las modificaciones a la base de datos: <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
 y <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200723133542_deshabilita_algunos_tclase.rb>.
 
 A continuación se detalla como se hicieron esas migraciones.
