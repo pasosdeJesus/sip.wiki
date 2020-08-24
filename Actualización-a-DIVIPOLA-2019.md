@@ -29,12 +29,10 @@ Los centros poblados se organizan en columnas:
 Notamos el cambio en el tipo de centro poblado pues en 2018 se usaban C, CAS, CP, IPD, y en la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
 
 # 2. Preparación de datos
-
-Aún no tenemos respuesta del DANE sobre la diferencia entre el uso de paréntesis y guiones en los nombres de municipios y de centros poblados (ver <https://twitter.com/pasosdeJesus/status/1112935093671268353> ni al derecho de petición de 2019 sobre veredas: <https://github.com/pasosdeJesus/sip/blob/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf>).
-Suponemos que paréntesis se usan para añadir nombres anteriores de un municipio/centro poblado y que se usan guiones cuando una de estas ubicaciones se conoce con varios nombres.
+ 
+Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.
 
 De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
-
 
 # 2.1. Búsqueda de errores comunes 
 
@@ -466,4 +464,7 @@ Se preparó derecho de petición con correcciones:
 Referencia al derecho de petición en Twitter: 
 * <https://twitter.com/pasosdeJesus/status/1286716754685841408>
 
-A la fecha no tenemos respuesta.
+Respuesta del DANE del 10.Ago.2020: 
+* Reconoció 3 de los errores que les informamos en el DIVIPOLA vigente hasta entonces: https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf
+* Nuevo DIVIPOLA resultante: <https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/Listados_DIVIPOLA%20(6).xlsx>
+
