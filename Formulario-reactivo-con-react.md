@@ -4,9 +4,10 @@ Pero al editar cuando se elija un centro poblado debe mostrar automáticamente e
 # 1. Preparar fuentes
 Actualice a ruby, rails y node más recients, así como a las gemas más recientes y a los paquetes yarn más recientes y verifique:
 ```
-bundle update; bunlde install
+bundle update
+bundle install
 CXX=c++ yarn upgrade
-CXX=c++ yarn upgrade
+CXX=c++ yarn install
 bin/rails webpack:info
 ```
 
