@@ -46,4 +46,9 @@ Encontramos 112 veredas cuya vigencia dice `ESRI` (aún cuando las demás tienen
 
 Para el caso del DIVIPOLA 2018 fue efectivo enviar reporte por Twitter en el sentido que aunque no nos respondieron, en una revisión reciente encontramos corregidos una muestra aleatoria de los errores reportados (ver https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-a-Divipola-2018).  
 
-Se hace un derecho de petición referenciando lo que se encontró, se envia por correo a sige@dane.gov.co, se publica  en https://github.com/pasosdeJesus/sip/raw/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf y se referencia en Twit: https://twitter.com/pasosdeJesus/status/1196913073354883072 
+El 19.Nov.2019 se envía un derecho de petición referenciando lo que se encontró al correo a sige@dane.gov.co, se publica  en https://github.com/pasosdeJesus/sip/raw/datos/geografia/derecho_de_peticion_correcciones_veredas_2017.pdf y se referencia en Twit: https://twitter.com/pasosdeJesus/status/1196913073354883072 
+
+El 22.Jul.2020 se vuelve a enviar el derecho de petición corrigiendo enlaces (que habían sido por LibreOffice en el PDF).
+
+Se recibió respuesta del DANE el 21.Ago.2020, la respuesta se publica en:
+https://github.com/pasosdeJesus/sip/blob/datos/geografia/20202400205841%20-%20VIVIANA%20GUZMAN%20-%20Rta_VladimirTamara.pdf
