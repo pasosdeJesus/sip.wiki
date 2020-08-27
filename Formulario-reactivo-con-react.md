@@ -17,7 +17,11 @@ Ruby: ruby 2.7.1p83 (2020-03-31 revision a0c7c23c9c) [x86_64-openbsd]
 Rails: 6.0.3.2                          
 Webpacker: 5.2.1                        
 Node: v12.16.1                          
-Yarn: 1.22.4    
+Yarn: 1.22.4
+
+@rails/webpacker:                       
+/home/.../miap/
+└── @rails/webpacker@5.2.1 
 ```
 
 Actualice archivos de configuración de webpacker (se recomienda analizar cada diferencia --con `d`-- y aplicar cambios a archivos que usted no ha modificado --con `y`-- pero no en el caso de archivos que usted ha modificar --con `n` para dejar el suyo o con `m` para mezclar).
