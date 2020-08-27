@@ -10,7 +10,7 @@ bundle update
 bundle install
 CXX=c++ yarn upgrade
 CXX=c++ yarn install
-bin/rails webpack:info
+bin/rails webpacker:info
 ```
 
 Incluso podría requerir aumentar manualmente la versión de `webpacker` y de `webpacker-dev-server` en `package.json`.  En Agosto de 2020 las versiones más recientes disponibles en adJ 6.7a1 son:
@@ -27,7 +27,7 @@ Yarn: 1.22.4
 └── @rails/webpacker@5.2.1 
 ```
 
-Si durante la instalación con `yarn` ocurren errore procure resolverlos antes de continuar, porque aunque el proceso continúe y parezca exitoso, podrían reaparecer posteriormente con errores crípticos como `Command webpack not found`
+Si durante la instalación con `yarn` ocurren errores procure resolverlos antes de continuar, porque aunque el proceso continúe y parezca exitoso, podrían reaparecer posteriormente con errores crípticos como `Command webpack not found`
 
 Actualice archivos de configuración de webpacker (se recomienda analizar cada diferencia --con `d`-- y aplicar cambios a archivos que usted no ha modificado --con `y`-- pero no en el caso de archivos que usted ha modificar --con `n` para dejar el suyo o con `m` para mezclar).
 ```
@@ -71,6 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
   )
 })
 ```
+
+O bien cree una ruta y una vista nueva para incluir el Javascript producido por la fuente anterior o bien en una vista existente agregue:
+
 
 
 # 3. Agregar react a un proyecto basado en sip
