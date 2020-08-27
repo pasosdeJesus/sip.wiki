@@ -1,7 +1,7 @@
 El ejercicio por realizar es agregar un registro a la tabla ubicación mediante un formulario.
 Pero al editar cuando se elija un centro poblado debe mostrar automáticamente el tipo de centro poblado.
 
-# 1. Preparar fuentes
+# 1. Actualice fuentes
 Actualice a ruby, rails y node más recients, así como a las gemas más recientes y a los paquetes yarn más recientes y verifique:
 ```
 bundle update
@@ -25,11 +25,52 @@ Yarn: 1.22.4
 └── @rails/webpacker@5.2.1 
 ```
 
+Si durante la instalación con `yarn` ocurren errore procure resolverlos antes de continuar, porque aunque el proceso continúe y parezca exitoso, podrían reaparecer posteriormente con errores crípticos como `Command webpack not found`
+
 Actualice archivos de configuración de webpacker (se recomienda analizar cada diferencia --con `d`-- y aplicar cambios a archivos que usted no ha modificado --con `y`-- pero no en el caso de archivos que usted ha modificar --con `n` para dejar el suyo o con `m` para mezclar).
 ```
 CXX=c++ bin/rails webpacker:install
 ```
-El anterior realiza entre otros: webpacker:binstubs, 
+Esta orden entre otras ejecutará `bin/rails webpacker:binstubs` y actualizará archivos importantes como `babel.config.js`
+
+Utilice webpacker para instalar parte de lo necesario para desarrollar en react (entre otras `.jsx` en `config/webpacker.yml` y paquetes yarn como `react`, `react-domm`, `@babel/preset-react`, `prop-types`, `babel-plugin-transform-react-remove-prop-types`):
+```
+bin/rails webpacker:install:react
+```
+
+# 2. Hola mundo con react
+
+Se trata del presentado en [LEARNETTO2020], sólo que traduciendo lo que es posible a español como es estándar en Pasos de Jesús.
+
+Renombre el archivo app/javascript/packs/hello_react.jsx por app/javascript/packs/hola_react.jsx cuyo y remplace Hello por Hola y
+name por nombre para obtener:
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom'
+import PropTypes from 'prop-types'
+
+const Hola = props => (
+  <div>Hola {props.nombre}!</div>
+)
+
+Hola.defaultProps = {
+  nombre: 'David'
+}
+
+Hola.propTypes = {
+  nombre: PropTypes.string
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  ReactDOM.render(
+    <Hola nombre="React" />,
+    document.body.appendChild(document.createElement('div')),
+  )
+})
+```
+
+```
+
 
 # 1. Agregar react a un proyecto basado en sip
 ```
@@ -53,5 +94,5 @@ Crear el directorio `app/javascript/components` donde se agregarán los componen
 
 
 # 5. Referencias
-* https://learnetto.com/blog/react-rails
+* [LEARNETTO2020] https://learnetto.com/blog/react-rails
 * Ejemplos de Luis Alejandor Cruz: 
