@@ -1,5 +1,7 @@
-El ejercicio por realizar es agregar un registro a la tabla ubicación mediante un formulario.
+El ejercicio por realizar es agregar un registro a la tabla Sip::Ubicación mediante un formulario.
 Pero al editar cuando se elija un centro poblado debe mostrar automáticamente el tipo de centro poblado.
+
+Para hacerlo se realizan varias etapas de interconexión entre Rails y React.
 
 # 1. Actualice fuentes
 Actualice a ruby, rails y node más recients, así como a las gemas más recientes y a los paquetes yarn más recientes y verifique:
@@ -42,8 +44,9 @@ bin/rails webpacker:install:react
 
 Se trata del presentado en [LEARNETTO2020], sólo que traduciendo lo que es posible a español como es estándar en Pasos de Jesús.
 
-Renombre el archivo app/javascript/packs/hello_react.jsx por app/javascript/packs/hola_react.jsx cuyo y remplace Hello por Hola y
-name por nombre para obtener:
+Renombre el archivo `app/javascript/packs/hello_react.jsx` por `app/javascript/packs/hola_react.jsx` y remplace `Hello` por `Hola` y
+`name` por `nombre` para obtener:
+
 ```jsx
 import React from 'react'
 import ReactDOM from 'react-dom'
@@ -69,10 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 ```
 
-```
 
-
-# 1. Agregar react a un proyecto basado en sip
+# 3. Agregar react a un proyecto basado en sip
 ```
 CXX=c++ yarn add react 
 ```
