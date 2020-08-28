@@ -73,8 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
 ```
 
 O bien cree una ruta y una vista nueva para incluir el Javascript producido por la fuente anterior o bien en una vista existente agregue:
-
-
+```
+ <%= javascript_pack_tag 'hola_react' %>
+```
 
 # 3. Agregar react a un proyecto basado en sip
 ```
