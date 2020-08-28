@@ -111,6 +111,9 @@ ReactDOM.hydrate(
 )
 ```
 
+Para depurar aplicaciones que usen react recomendamos la extensión React Developers Tools disponibles en la tienda de Chrome. Al inspeccionar unas fuentes presentará dos nuevos menús Components y Profiler que permiten examinar los componentes presentes en una página y sus props y estado.
+
+
 # 3. Hola mundo con `react-rails` y `webpacker`.
 
 `react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/components`.
