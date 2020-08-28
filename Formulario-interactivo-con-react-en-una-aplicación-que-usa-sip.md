@@ -127,20 +127,20 @@ Instale y ejecute un instalador
 bundle install
 rails generate react:install
 ```
-Esto agregará el paquete yarn `react_ujs` y en su su archivo `app/javascript/packs/application.js` agregará las líneas:
+Esto agregará el paquete yarn `react_ujs` y en su su archivo `app/javascript/packs/application.js` agregará las líneas siguientes:
 ```
-var componentRequireContext = require.context("componentes", true);
+var componentRequireContext = require.context("components", true);
 var ReactRailsUJS = require("react_ujs");
 ReactRailsUJS.useContext(componentRequireContext);
 ```
-que indican que la ruta a componentes será `componentes` y que cargan el paquete `react_ujs`.
+que indican que la ruta a componentes será `components` y que cargan el paquete `react_ujs`.
 
 Cómo indica [REACTRAILS2020] puede generar un componente con:
 
 ```
 bin/rails g react:component HolaMundo saludo:string
 ```
-que creará el archivo `app/javascript/componentes/HolaMundo.js` con el siguiente contenido:
+que creará el archivo `app/javascript/components/HolaMundo.js` (siempre usa la ruta `app/javascript/components/`) con el siguiente contenido:
 ```
 import React from "react"
 import PropTypes from "prop-types"
@@ -164,10 +164,11 @@ Y que puede incrustarse en vistas usando el ayudador:
 ```
 <%= react_component('HolaMundo', {saludo: 'Hola desde react-rails'}) %>
 ```
-y teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para mitigar el conflicto dadas en la sección anterior.
+teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para mitigar el conflicto dadas en la sección anterior.
 
 
-# 4. Un formulario sencillo sin conexión a la base de datos con react
+# 4. Un formulario sin conexión a la base de datos
+ 
 
 
 # 5. Referencias
