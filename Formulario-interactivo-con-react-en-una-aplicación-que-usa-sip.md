@@ -90,7 +90,12 @@ end
 root 'holareact#index'
 ```
 
-También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que tras cargarlas una vez tenga que recargar para ver el mensaje 'Hola react'.
+También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que cargarla y recargarla para ver el mensaje, porque hemos notado que React no se lleva bien con turbolinks.  También puede deshabilitar turbolinks para la página donde está cargando React, por ejemplo desde una opción del menú puede hacerlo con:
+```
+<%= opcion_menu "Validar casos", sivel2_gen.validarcasos_path,
+  'data-turbolinks' => false,
+  desplegable: true %>
+```
 
 # 3. Agregar react a un proyecto basado en sip
 ```
