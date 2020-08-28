@@ -105,10 +105,10 @@ o desde un enlace con:
 
 Si prefiere incluir el componente de react en un elemento de una vista servidor por rails, puede intentar con `ReactDOM.hydrate en lugar de `ReactDOM.render` (ver [hydrate-2020]),  como se presenta en el siguiente ejemplo:
 ```
-  (7.0ms)  SELECT COUNT(*) FROM "sivel2_gen_caso"                             │  ReactDOM.hydrate( 
-   (44.6ms)  SELECT COUNT(*) FROM "sivel2_gen_conscaso"                        │    <Hola nombre="React" />,
-Completed 204 No Content in 311ms (ActiveRecord: 118.0ms | Allocations: 103556)│    document.querySelector('div.caso_ubicacion_tclase'),
-                                                                               │  )
+ReactDOM.hydrate( 
+  <Hola nombre="React" />,
+  document.querySelector('div.caso_ubicacion_tclase'),
+)
 ```
 
 # 3. Agregar react a un proyecto basado en sip
@@ -126,7 +126,6 @@ var ReactRailsUJS = require("react_ujs");
 var ReactRailsUJS.useContext(componentRequireContext);
 ```
 Crear el directorio `app/javascript/components` donde se agregarán los componentes.
-```
 
 
 # 5. Referencias
