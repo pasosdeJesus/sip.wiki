@@ -103,7 +103,7 @@ o desde un enlace con:
  :class => 'btn btn-sm' %>
 ```
 
-Si prefiere incluir el componente de react en un elemento de una vista servidor por rails, puede intentar con `ReactDOM.hydrate en lugar de `ReactDOM.render` (ver [hydrate-2020]),  como se presenta en el siguiente ejemplo:
+Si desea incluir el componente de react en un elemento de una vista servidor por rails (por ejemplo en un formulario), es más apropiado usar `ReactDOM.hydrate` en lugar de `ReactDOM.render` (ver [hydrate-2020]),  como se presenta en el siguiente ejemplo:
 ```
 ReactDOM.hydrate( 
   <Hola nombre="React" />,
