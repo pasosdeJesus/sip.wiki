@@ -40,7 +40,7 @@ Utilice webpacker para instalar parte de lo necesario para desarrollar en react 
 bin/rails webpacker:install:react
 ```
 
-# 2. Hola mundo con react
+# 2. Hola mundo con react puro
 
 Se trata del presentado en [LEARNETTO2020], sólo que traduciendo lo que es posible a español como es estándar en Pasos de Jesús.
 
@@ -111,7 +111,24 @@ ReactDOM.hydrate(
 )
 ```
 
-# 3. Agregar react a un proyecto basado en sip
+# 3. Hola mundo con `react-rails` y `webpacker`.
+
+`react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/components`.
+
+Incluya la gema en su `Gemfile:
+```
+gem 'rails-react'
+```
+Instale y ejecute un instalador
+```
+bundle install
+rails generate react:install
+```
+
+var componentRequireContext = require.context("components", true);
+var ReactRailsUJS = require("react_ujs");
+ReactRailsUJS.useContext(componentRequireContext);
+
 ```
 CXX=c++ yarn add react 
 ```
