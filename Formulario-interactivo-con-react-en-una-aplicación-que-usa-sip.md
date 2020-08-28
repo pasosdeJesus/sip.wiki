@@ -111,12 +111,12 @@ ReactDOM.hydrate(
 )
 ```
 
-Para depurar aplicaciones que usen react recomendamos la extensión React Developers Tools disponibles en la tienda de Chrome. Al inspeccionar unas fuentes presentará dos nuevos menús Components y Profiler que permiten examinar los componentes presentes en una página y sus props y estado.
+Para depurar aplicaciones que usen react recomendamos la extensión React Developers Tools disponibles en la tienda de Chrome. Al inspeccionar unas fuentes presentará dos nuevos menús `Components` y `Profiler` que permiten examinar los componentes presentes en una página y sus props y estado.
 
 
 # 3. Hola mundo con `react-rails` y `webpacker`.
 
-`react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/components`.
+`react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/componentes`.
 
 Después de haber incluido react como se explicó en la sección anterior, incluya la gema  `react-rails` en su `Gemfile:
 ```
@@ -129,18 +129,18 @@ rails generate react:install
 ```
 Esto agregará el paquete yarn `react_ujs` y en su su archivo `app/javascript/packs/application.js` agregará las líneas:
 ```
-var componentRequireContext = require.context("components", true);
+var componentRequireContext = require.context("componentes", true);
 var ReactRailsUJS = require("react_ujs");
 ReactRailsUJS.useContext(componentRequireContext);
 ```
-que indican que la ruta a componentes será `components` y que cargan el paquete `react_ujs`.
+que indican que la ruta a componentes será `componentes` y que cargan el paquete `react_ujs`.
 
 Cómo indica [REACTRAILS2020] puede generar un componente con:
 
 ```
 bin/rails g react:component HolaMundo saludo:string
 ```
-que creará el archivo `app/javascript/components/HolaMundo.js` con el siguiente contenido:
+que creará el archivo `app/javascript/componentes/HolaMundo.js` con el siguiente contenido:
 ```
 import React from "react"
 import PropTypes from "prop-types"
@@ -165,6 +165,10 @@ Y que puede incrustarse en vistas usando el ayudador:
 <%= react_component('HolaMundo', {saludo: 'Hola desde react-rails'}) %>
 ```
 y teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para mitigar el conflicto dadas en la sección anterior.
+
+
+# 4. Un formulario sencillo sin conexión a la base de datos con react
+
 
 # 5. Referencias
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
