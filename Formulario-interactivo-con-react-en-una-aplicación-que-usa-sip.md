@@ -115,7 +115,7 @@ ReactDOM.hydrate(
 
 `react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/components`.
 
-Incluya la gema en su `Gemfile:
+Después de haber incluido react como se explicó en la sección anterior, incluya la gema  `react-rails` en su `Gemfile:
 ```
 gem 'rails-react'
 ```
@@ -132,24 +132,33 @@ ReactRailsUJS.useContext(componentRequireContext);
 ```
 que indican que la ruta a componentes será `components` y que cargan el paquete `react_ujs`.
 
+Cómo indica [REACTRAILS2020] puede generar un componente con:
 
 ```
-CXX=c++ yarn add react 
+bin/rails g react:component HolaMundo saludo:string
 ```
-Editar el Gemfile para agregar
+que creará el archivo `app/javascript/components/HolaMundo.js` con el siguiente contenido:
 ```
-gem 'react-rails'
-```
-Editar `app/javascript/packs/application.js` para agregar:
-```
-var componentRequireContext = require.context("components", true);
-var ReactRailsUJS = require("react_ujs");
-var ReactRailsUJS.useContext(componentRequireContext);
-```
-Crear el directorio `app/javascript/components` donde se agregarán los componentes.
+import React from "react"
+import PropTypes from "prop-types"
+class HolaMundo extends React.Component {
+  render () {
+    return (
+      <React.Fragment>
+        Saludo: {this.props.saludo}
+      </React.Fragment>
+    );
+  }
+}
 
+HolaMundo.propTypes = {
+  saludo: PropTypes.string
+};
+export default HolaMundo
+```
 
 # 5. Referencias
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
 * [hydrate2020] https://reactjs.org/docs/react-dom.html#hydrate
+* [REACTRAILS2020] https://github.com/reactjs/react-rails/blob/master/README.md
 * Ejemplos de Luis Alejandor Cruz: 
