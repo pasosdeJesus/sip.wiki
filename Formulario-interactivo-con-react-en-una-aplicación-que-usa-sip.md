@@ -124,10 +124,14 @@ Instale y ejecute un instalador
 bundle install
 rails generate react:install
 ```
-
+Esto agregará el paquete yarn `react_ujs` y en su su archivo `app/javascript/packs/application.js` agregará las líneas:
+```
 var componentRequireContext = require.context("components", true);
 var ReactRailsUJS = require("react_ujs");
 ReactRailsUJS.useContext(componentRequireContext);
+```
+que indican que la ruta a componentes será `components` y que cargan el paquete `react_ujs`.
+
 
 ```
 CXX=c++ yarn add react 
