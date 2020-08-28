@@ -72,10 +72,25 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 ```
 
-O bien cree una ruta y una vista nueva para incluir el Javascript producido por la fuente anterior o bien en una vista existente agregue:
+Cree:
+* Un nuevo controlador `app/controllers/holareact_controller.rb` con:
 ```
- <%= javascript_pack_tag 'hola_react' %>
+class HolareactController < ApplicationController
+  def index
+    render 'index', layout: nil
+  end
+end
 ```
+* Una nueva vista que cargue el javascript generado a partir de jsx, por ejemplo `app/views/holareact/index.html.erb` con
+```
+<%= javascript_pack_tag 'hola_react' %>
+```
+* Y finalmente agregue una ruta al nuevo controlador por ejemplo la ruta raíz en `config/routes.rb`
+```
+root 'holareact#index'
+```
+
+También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que tras cargarlas una vez tenga que recargar para ver el mensaje 'Hola react'.
 
 # 3. Agregar react a un proyecto basado en sip
 ```
