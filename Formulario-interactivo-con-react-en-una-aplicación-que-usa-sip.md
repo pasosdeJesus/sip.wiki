@@ -168,7 +168,53 @@ teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para m
 
 
 # 4. Un formulario sin conexión a la base de datos
- 
+Un ejemplo de un componente (digamos Tclase) con dos campos de un formulario en `app/javascript/component/Tclase.jsx`:
+```
+import React, {useState, Fragment} from 'react'
+import ReactDOM from 'react-dom'
+
+const Tclase = () => {
+
+  const [datos, setDatos] = useState({
+    clase: '',
+    tclase: ''
+  })
+  const handleInputChange = (event) => {
+    setDatos({
+      ...datos,
+      [event.target.name] : event.target.value
+    })
+  }
+
+  const enviarDatos = (event) => {
+    event.preventDefault();
+  }
+  return (
+    <Fragment>
+      <label htmlFor="clase">Centro poblado</label>
+      <select 
+        className="form-control" 
+        id="clase"
+        name="clase"
+        onChange={handleInputChange} >
+        <option>Mosquera</option>
+        <option>Facatativa</option>
+      </select>
+      <label htmlFor="tclase">Tipo de centro poblado</label>
+      <select className="form-control" 
+              id="tclase"
+              name="tclase"
+              onChange={handleInputChange} >
+        <option>Cabecera Municipal</option>
+        <option>Centro poblado</option>
+      </select>
+      <p>{JSON.stringify(datos)}</p>
+    </Fragment>
+  )
+}
+
+export default Tclase
+```
 
 
 # 5. Referencias
