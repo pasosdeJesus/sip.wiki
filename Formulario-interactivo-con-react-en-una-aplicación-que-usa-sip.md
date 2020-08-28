@@ -215,7 +215,10 @@ const Tclase = () => {
 
 export default Tclase
 ```
-
+Y en el formulario donde se va a usar se agrega:
+```
+<%= react_component('Tclase') %>
+```
 
 # 5. Referencias
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
