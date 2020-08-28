@@ -90,13 +90,26 @@ end
 root 'holareact#index'
 ```
 
-También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que cargarla y recargarla para ver el mensaje, porque hemos notado que React no se lleva bien con turbolinks.  Por lo mismo una solución es deshabilitar turbolinks cuando va a cargar la página donde usa React, por ejemplo desde una opción del menú puede hacerlo con:
+También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que cargarla y recargarla para ver el mensaje insertado al final de la página. Se debe a incompatibilidad entre React y Turbolinks.  Por lo mismo una solución es deshabilitar Turbolinks cuando va a cargar la página donde usa React, por ejemplo desde una opción del menú puede hacerlo con:
 ```
 <%= opcion_menu "Validar casos", sivel2_gen.validarcasos_path,
   'data-turbolinks' => false,
   desplegable: true %>
 ```
 o desde un enlace con:
+```
+<%= link_to 'Edita', edit_caso_path(caso_id), 
+ data: { turbolinks: false },
+ :class => 'btn btn-sm' %>
+```
+
+Si prefiere incluir el componente de react en un elemento de una vista servidor por rails, puede intentar con `ReactDOM.hydrate en lugar de `ReactDOM.render` (ver [hydrate-2020]),  como se presenta en el siguiente ejemplo:
+```
+  (7.0ms)  SELECT COUNT(*) FROM "sivel2_gen_caso"                             │  ReactDOM.hydrate( 
+   (44.6ms)  SELECT COUNT(*) FROM "sivel2_gen_conscaso"                        │    <Hola nombre="React" />,
+Completed 204 No Content in 311ms (ActiveRecord: 118.0ms | Allocations: 103556)│    document.querySelector('div.caso_ubicacion_tclase'),
+                                                                               │  )
+```
 
 # 3. Agregar react a un proyecto basado en sip
 ```
@@ -114,15 +127,9 @@ var ReactRailsUJS.useContext(componentRequireContext);
 ```
 Crear el directorio `app/javascript/components` donde se agregarán los componentes.
 ```
-<%= link_to 'Edita', edit_caso_path(caso_id), 
- data: { turbolinks: false },
- :class => 'btn btn-sm' %>
-```
-
-# 2. 
-
 
 
 # 5. Referencias
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
+* [hydrate2020] https://reactjs.org/docs/react-dom.html#hydrate
 * Ejemplos de Luis Alejandor Cruz: 
