@@ -157,6 +157,12 @@ HolaMundo.propTypes = {
 export default HolaMundo
 ```
 
+Y que puede incrustarse en vistas usando el ayudador:
+```
+<%= react_component('HolaMundo', {saludo: 'Hola desde react-rails'}) %>
+```
+y teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para mitigar el conflicto dadas en la sección anterior.
+
 # 5. Referencias
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
 * [hydrate2020] https://reactjs.org/docs/react-dom.html#hydrate
