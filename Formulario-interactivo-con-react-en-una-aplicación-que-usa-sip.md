@@ -90,12 +90,13 @@ end
 root 'holareact#index'
 ```
 
-También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que cargarla y recargarla para ver el mensaje, porque hemos notado que React no se lleva bien con turbolinks.  También puede deshabilitar turbolinks para la página donde está cargando React, por ejemplo desde una opción del menú puede hacerlo con:
+También podrá incluir el  `<%= javascript_pack_tag 'hola_react' %>` en una vista existente pero puede que tenga que cargarla y recargarla para ver el mensaje, porque hemos notado que React no se lleva bien con turbolinks.  Por lo mismo una solución es deshabilitar turbolinks cuando va a cargar la página donde usa React, por ejemplo desde una opción del menú puede hacerlo con:
 ```
 <%= opcion_menu "Validar casos", sivel2_gen.validarcasos_path,
   'data-turbolinks' => false,
   desplegable: true %>
 ```
+o desde un enlace con:
 
 # 3. Agregar react a un proyecto basado en sip
 ```
@@ -112,7 +113,11 @@ var ReactRailsUJS = require("react_ujs");
 var ReactRailsUJS.useContext(componentRequireContext);
 ```
 Crear el directorio `app/javascript/components` donde se agregarán los componentes.
-
+```
+<%= link_to 'Edita', edit_caso_path(caso_id), 
+ data: { turbolinks: false },
+ :class => 'btn btn-sm' %>
+```
 
 # 2. 
 
