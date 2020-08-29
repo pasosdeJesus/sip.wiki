@@ -51,23 +51,26 @@ Renombre el archivo `app/javascript/packs/hello_react.jsx` por `app/javascript/p
 import React from 'react'
 import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
+class Hola extends React.Component {
+  render () {
+    return <div>Holaa {this.props.nombre}!</div>
+  }
 
-const Hola = props => (
-  <div>Hola {props.nombre}!</div>
-)
-
-Hola.defaultProps = {
-  nombre: 'David'
+  defaultProps = {
+    nombre: 'David'
+  }
 }
 
 Hola.propTypes = {
   nombre: PropTypes.string
 }
 
+export default Hola
+
 document.addEventListener('DOMContentLoaded', () => {
-  ReactDOM.render(
+  ReactDOM.hydrate(
     <Hola nombre="React" />,
-    document.body.appendChild(document.createElement('div')),
+    document.querySelector('div.caso_ubicacion_tclase'),
   )
 })
 ```
