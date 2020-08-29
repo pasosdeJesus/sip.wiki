@@ -42,7 +42,8 @@ bin/rails webpacker:install:react
 
 # 2. Hola mundo con react puro
 
-Se trata del presentado en [LEARNETTO2020], sólo que traduciendo lo que es posible a español como es estándar en Pasos de Jesús.
+Se trata del presentado en [LEARNETTO2020], sólo que traduciendo lo que es posible a español como es estándar en Pasos de Jesús 
+y empleando `class` en lugar de funciones para definir componentes.
 
 Renombre el archivo `app/javascript/packs/hello_react.jsx` por `app/javascript/packs/hola_react.jsx` y remplace `Hello` por `Hola` y
 `name` por `nombre` para obtener:
