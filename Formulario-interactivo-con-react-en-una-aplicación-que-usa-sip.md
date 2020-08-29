@@ -124,7 +124,7 @@ Para depurar aplicaciones que usen react recomendamos la extensión React Develo
 
 Después de haber incluido react como se explicó en la sección anterior, incluya la gema  `react-rails` en su `Gemfile:
 ```
-gem 'rails-react'
+gem 'react-rails'
 ```
 Instale y ejecute un instalador
 ```
