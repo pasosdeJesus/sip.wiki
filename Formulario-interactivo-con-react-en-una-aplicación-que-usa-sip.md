@@ -120,7 +120,7 @@ Para depurar aplicaciones que usen react recomendamos la extensión React Develo
 
 # 3. Hola mundo con `react-rails` y `webpacker`.
 
-`react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/componentes`.
+`react-rails`  incluye un ayudador para agregar un componente react desde una vista y propone un directorio para ubicar los componentes: `app/javascript/components`.
 
 Después de haber incluido react como se explicó en la sección anterior, incluya la gema  `react-rails` en su `Gemfile:
 ```
