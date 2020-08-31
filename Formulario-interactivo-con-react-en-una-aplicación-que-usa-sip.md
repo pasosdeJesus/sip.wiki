@@ -76,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 ```
 
+Note que el componente Hola tiene un atributo `nombre` (llamado `prop` en react).
+ 
 Cree:
 * Un nuevo controlador `app/controllers/holareact_controller.rb` con:
 ```
@@ -171,50 +173,58 @@ Y que puede incrustarse en vistas usando el ayudador:
 teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para mitigar el conflicto dadas en la sección anterior.
 
 
-# 4. Un formulario sin conexión a la base de datos
-Un ejemplo de un componente (digamos Tclase) con dos campos de un formulario en `app/javascript/component/Tclase.jsx`:
+# 4. Un formulario sin conexión a la base de datos pero con estado
+
+Un ejemplo de un componente (digamos Tclase) con dos campos de un formulario cuyo valor se mantiene en el estado del componente, puede definirse en `app/javascript/component/Tclase.jsx`:
 ```
 import React, {useState, Fragment} from 'react'
 import ReactDOM from 'react-dom'
 
-const Tclase = () => {
-
-  const [datos, setDatos] = useState({
-    clase: '',
-    tclase: ''
-  })
-  const handleInputChange = (event) => {
-    setDatos({
-      ...datos,
-      [event.target.name] : event.target.value
-    })
+class Tclase extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      clase: '',
+      tclase: ''
+    }
+    this.handleInputChange = this.handleInputChange.bind(this);
   }
 
-  const enviarDatos = (event) => {
+  handleInputChange(event) {
+    var ce = {}
+    ce[event.target.name] = event.target.value
+    this.setState(ce)
+  }
+
+  enviarDatos (event) {
     event.preventDefault();
   }
-  return (
-    <Fragment>
+render() {
+    return (
+      <Fragment>
       <label htmlFor="clase">Centro poblado</label>
-      <select 
-        className="form-control" 
-        id="clase"
-        name="clase"
-        onChange={handleInputChange} >
-        <option>Mosquera</option>
-        <option>Facatativa</option>
+      <select
+      className="form-control"
+      id="clase"
+      name="clase"
+      onChange={this.handleInputChange} >
+      <option>Mosquera</option>
+      <option>Madrid</option>
+      <option>Facatativa</option>
       </select>
       <label htmlFor="tclase">Tipo de centro poblado</label>
-      <select className="form-control" 
-              id="tclase"
-              name="tclase"
-              onChange={handleInputChange} >
-        <option>Cabecera Municipal</option>
-        <option>Centro poblado</option>
+      <select className="form-control"
+      id="tclase"
+      name="tclase"
+      onChange={this.handleInputChange} >
+      <option>Cabecera Municipal</option>
+      <option>Centro poblado</option>
       </select>
-      <p>{JSON.stringify(datos)}</p>
-    </Fragment>
-  )
+      <p>{JSON.stringify(this.state)}</p>
+      </Fragment>
+    )
+  }
+
 }
 
 export default Tclase
