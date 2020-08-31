@@ -175,7 +175,7 @@ teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para m
 
 # 4. Un formulario sin conexión a la base de datos pero con estado
 
-Un ejemplo de un componente (digamos Tclase) con dos campos de un formulario cuyo valor se mantiene en el estado del componente, puede definirse en `app/javascript/component/Tclase.jsx`:
+Un ejemplo basda en [CRUZ2020] de un componente (digamos `Tclase`) con dos campos de un formulario cuyo valor se mantiene en el estado del componente, puede definirse en `app/javascript/component/Tclase.jsx`:
 ```
 import React, {useState, Fragment} from 'react'
 import ReactDOM from 'react-dom'
@@ -187,19 +187,16 @@ class Tclase extends React.Component {
       clase: '',
       tclase: ''
     }
-    this.handleInputChange = this.handleInputChange.bind(this);
+    this.manejaCambio = this.manejaCambio.bind(this);
   }
 
-  handleInputChange(event) {
+  manejaCambio(event) {
     var ce = {}
     ce[event.target.name] = event.target.value
     this.setState(ce)
   }
 
-  enviarDatos (event) {
-    event.preventDefault();
-  }
-render() {
+  render() {
     return (
       <Fragment>
       <label htmlFor="clase">Centro poblado</label>
@@ -207,7 +204,7 @@ render() {
       className="form-control"
       id="clase"
       name="clase"
-      onChange={this.handleInputChange} >
+      onChange={this.manejaCambio} >
       <option>Mosquera</option>
       <option>Madrid</option>
       <option>Facatativa</option>
@@ -216,7 +213,7 @@ render() {
       <select className="form-control"
       id="tclase"
       name="tclase"
-      onChange={this.handleInputChange} >
+      onChange={this.manejaCambio} >
       <option>Cabecera Municipal</option>
       <option>Centro poblado</option>
       </select>
@@ -229,6 +226,14 @@ render() {
 
 export default Tclase
 ```
+
+Note que:
+1. Como se explica en [REACTESTADO-2020] el estado se mantiene en this.state, y para que la función manejaCambio tenga acceso se requiere en la constructora la asignación:
+```
+this.manejaCambio = this.manejaCambio.bind(this);
+```
+2. El estado se actualiza mediante la función setState.
+
 Y en el formulario donde se va a usar se agrega:
 ```
 <%= react_component('Tclase') %>
@@ -238,4 +243,5 @@ Y en el formulario donde se va a usar se agrega:
 * [LEARNETTO2020] https://learnetto.com/blog/react-rails
 * [hydrate2020] https://reactjs.org/docs/react-dom.html#hydrate
 * [REACTRAILS2020] https://github.com/reactjs/react-rails/blob/master/README.md
-* Ejemplos de Luis Alejandor Cruz: 
+* [REACTESTADO2020] https://reactjs.org/docs/state-and-lifecycle.html
+* [CRUZ2020] Ejemplo de componente funcional que mantiene estado. https://github.com/pasosdeJesus/sivel2_gen/commit/c17822c3b0f79c52b391f6098e6487a6f26c581c
