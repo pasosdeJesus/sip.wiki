@@ -1,8 +1,8 @@
 * [Resumen ejecutivo de la actualización a DIVIPOLA 2019
 ](https://github.com/pasosdeJesus/sip/wiki/2020_07-Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2019)
 * [Actualización a DIVIPOLA 2019](https://github.com/pasosdeJesus/sip/wiki/2020_08-Actualizaci%C3%B3n-a-DIVIPOLA-2019)
-* [Actualización-de-sip-2.0b6-a-sip-2.0b7](https://github.com/pasosdeJesus/sip/wiki/2020_07-Actualizaci%C3%B3n-de-sip-2.0b6-a-sip-2.0b7)
-* [Pasando de sprockets a webpacker con Rails 6](https://github.com/pasosdeJesus/sip/wiki/2020_06-Pasando-de-sprockets-a-webpacker-con-Rails-6)
+* [Actualización-de-sip-2.0b6-a-sip-2.0b7](https://github.com/pasosdeJesus/sip/wiki/2019_11-Actualizaci%C3%B3n-de-sip-2.0b6-a-sip-2.0b7)
+* [Pasando de sprockets a webpacker con Rails 6](https://github.com/pasosdeJesus/sip/wiki/2019_11-Pasando-de-sprockets-a-webpacker-con-Rails-6)
 * [Actualización a Rails 6 en 6 pasos](https://github.com/pasosdeJesus/sip/wiki/2019_11-Actualizaci%C3%B3n-a-Rails-6-en-6-pasos)
 * [Actualización a DIVIPOLA 2018](https://github.com/pasosdeJesus/sip/wiki/2019_09-Actualizaci%C3%B3n-a-Divipola-2018)
 * [Actualización de Rails 5.1 a Rails 5.2](https://github.com/pasosdeJesus/sip/wiki/2019_05-Actualizaci%C3%B3n-de-rails-5.1-a-rails-5.2)
