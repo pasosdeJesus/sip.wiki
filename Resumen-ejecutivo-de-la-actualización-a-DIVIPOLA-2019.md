@@ -1,0 +1,1 @@
+Ver <https://github.com/pasosdeJesus/sip/wiki/2020_07-Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2019>
