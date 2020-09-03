@@ -1,1 +1,0 @@
-Si busca requisitos para utilizar sip por favor consulte <https://github.com/pasosdeJesus/sip/wiki/Requisitos>
