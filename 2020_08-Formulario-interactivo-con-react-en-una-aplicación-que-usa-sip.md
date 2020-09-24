@@ -29,7 +29,7 @@ Yarn: 1.22.4
 
 Si durante la instalación con `yarn` ocurren errores procure resolverlos antes de continuar, porque aunque el proceso continúe y parezca exitoso, podrían reaparecer posteriormente con errores crípticos como `Command webpack not found`
 
-Actualice archivos de configuración de webpacker (se recomienda analizar cada diferencia --con `d`-- y aplicar cambios a archivos que usted no ha modificado --con `y`-- pero no en el caso de archivos que usted ha modificar --con `n` para dejar el suyo o con `m` para mezclar).
+Actualice archivos de configuración de webpacker (se recomienda analizar cada diferencia --con `d`-- y aplicar cambios a archivos que usted no ha modificado --con `y`-- pero no en el caso de archivos que usted ha modificar --con `n`-- para dejar el suyo o con `m` para mezclar).
 ```
 CXX=c++ bin/rails webpacker:install
 ```
