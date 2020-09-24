@@ -175,7 +175,7 @@ teniendo en cuenta la incompatibilidad con Turbolinks y las posibilidades para m
 
 # 4. Un formulario sin conexión a la base de datos pero con estado
 
-Un ejemplo basda en [CRUZ2020] de un componente (digamos `Tclase`) con dos campos de un formulario cuyo valor se mantiene en el estado del componente, puede definirse en `app/javascript/component/Tclase.jsx`:
+Un ejemplo basado en [CRUZ2020] de un componente (digamos `Tclase`) con dos campos de un formulario cuyo valor se mantiene en el estado del componente, puede definirse en `app/javascript/component/Tclase.jsx`:
 ```
 import React, {useState, Fragment} from 'react'
 import ReactDOM from 'react-dom'
@@ -228,11 +228,11 @@ export default Tclase
 ```
 
 Note que:
-1. Como se explica en [REACTESTADO-2020] el estado se mantiene en this.state, y para que la función manejaCambio tenga acceso se requiere en la constructora la asignación:
+1. Como se explica en [REACTESTADO-2020] el estado se mantiene en `this.state`, y para que la función `manejaCambio` tenga acceso se requiere en la constructora la asignación:
 ```
 this.manejaCambio = this.manejaCambio.bind(this);
 ```
-2. El estado se actualiza mediante la función setState.
+2. El estado se actualiza mediante la función `setState`.
 
 Y en el formulario donde se va a usar se agrega:
 ```
