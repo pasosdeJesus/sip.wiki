@@ -14,8 +14,8 @@ gem 'rails', '~> 6.1.0'
 # Cambios específicos para motores
 
 El método para tener variables de configuración para un motor descrito en 
-https://stackoverflow.com/questions/20734766/rails-mountable-engine-how-should-apps-set-configuration-variables#20735466 y usando en varios motores de Pasos de Jesús no opera y produce el error `TypeError: module attributes should be defined directly on class, not singleton`.
-La solución recomendada en https://github.com/rails/rails/issues/40831 es no usar una clase singleton para declarar las variables como mattr_accessor y para definirlas, sino declararlas y definirlas directamente en el módulo del motor usando self.   Por ejemplo en cor1440_gen en `lib/cor1440_gen/engine.rb` se cambiaron declaraciones y definiciones de la forma:
+<https://stackoverflow.com/questions/20734766/rails-mountable-engine-how-should-apps-set-configuration-variables#20735466> y usando en varios motores de Pasos de Jesús no opera y produce el error `TypeError: module attributes should be defined directly on class, not singleton`.
+La solución recomendada en <https://github.com/rails/rails/issues/40831> es no usar una clase singleton para declarar las variables como `mattr_accessor` y para definirlas, sino declararlas y definirlas directamente en el módulo del motor usando `self`.   Por ejemplo en `cor1440_gen` en `lib/cor1440_gen/engine.rb` se cambiaron declaraciones y definiciones de la forma:
 ```
 class << self
     mattr_accessor :actividadg1
