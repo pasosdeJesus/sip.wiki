@@ -1,6 +1,6 @@
 # Introducción
 
-Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores, desde los más básicos (en Pasos de Jesús comenzamos con sip) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
+Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores desde los más básicos (en Pasos de Jesús comenzamos con sip) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
 
 La actualización de cada motor o aplicación se hace como se explica en {ACT2020}:
 * Tener pruebas de regresión operando en la última versión parche de la serie 6.0 (e.g 6.0.3.4)
@@ -9,7 +9,25 @@ La actualización de cada motor o aplicación se hace como se explica en {ACT202
 gem 'rails', '~> 6.1.0'
 ```
 * Actualizar dependencias a unas que usen Rails 6.1 y ejecutar `bundle update; bundle install`
-* 
+* Asegurar que siguen pasando las pruebas de regresión y/o arreglar.
+
+# Cambios específicos para motores
+
+El método para tener variables de configuración para un motor descrito en 
+https://stackoverflow.com/questions/20734766/rails-mountable-engine-how-should-apps-set-configuration-variables#20735466 y usando en varios motores de Pasos de Jesús no opera y produce el error `TypeError: module attributes should be defined directly on class, not singleton`.
+La solución recomendada en https://github.com/rails/rails/issues/40831 es no usar una clase singleton para declarar las variables como mattr_accessor y para definirlas, sino declararlas y definirlas directamente en el módulo del motor usando self.   Por ejemplo en cor1440_gen en `lib/cor1440_gen/engine.rb` se cambiaron declaraciones y definiciones de la forma:
+```
+class << self
+    mattr_accessor :actividadg1
+    self.actividadg1 = "Mujeres organización" 
+end
+```
+por
+```
+  self.mattr_accessor :actividadg1                                               
+  self.actividadg1 = "Mujeres organización"                                      
+```
+
 
 # Bibliografía
 {ACT2020} <https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html>
