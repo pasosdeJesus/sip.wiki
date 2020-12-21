@@ -17,7 +17,7 @@ Una vez han pasado las pruebas en todos los motores y aplicaciones cambiar en ca
 ``` 
 config.load_defaults 6.1 
 ``` 
-Y fianlmente eliminar en cada motor y aplicación el archivo `config/initializers/new_framework_defaults_6_1.rb`
+Y finalmente eliminar en cada motor y aplicación el archivo `config/initializers/new_framework_defaults_6_1.rb`
 
 
 # Cambios específicos para motores
