@@ -9,7 +9,7 @@ La actualización de cada motor o aplicación se hace como se explica en {ACT202
 gem 'rails', '~> 6.1.0'
 ```
 * Actualizar dependencias a unas que usen Rails 6.1 y ejecutar `bundle update; bundle install`
-* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails.  Se remplazarán algunos archivos (no es recomendable remplazar ) y se crearán por lo menos archivos `config/permissions_policy.rb` y `config/new_framework_defaults_6_1.rb`
+* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails.  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb`) y se crearán por lo menos archivos `config/permissions_policy.rb` y `config/new_framework_defaults_6_1.rb`. Así como migraciones para ActiveStorage que puede eliminar si no usa ActiveStorage.
 * Editar `config/initializers/new_framework_defaults_6_1.rb` y activar las diversas opciones de configuración
 * Asegurar que siguen pasando las pruebas de regresión y/o arreglar.
 
