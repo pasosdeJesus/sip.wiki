@@ -1,6 +1,6 @@
 # Introducción
 
-Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores desde los más básicos (en Pasos de Jesús comenzamos con sip) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
+Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores desde los más básicos (en Pasos de Jesús comenzamos con `sip`) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
 
 La actualización de cada motor o aplicación se hace como se explica en {ACT2020}:
 * Tener pruebas de regresión operando en la última versión parche de la serie 6.0 (e.g 6.0.3.4)
@@ -9,7 +9,7 @@ La actualización de cada motor o aplicación se hace como se explica en {ACT202
 gem 'rails', '~> 6.1.0'
 ```
 * Actualizar dependencias a unas que usen Rails 6.1 y ejecutar `bundle update; bundle install`
-* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails (en algunos motores puede requerir ejecutarlo tanto en el directorio principal como en `test/dummy`).  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb`) y se crearán por lo menos archivos `config/permissions_policy.rb` y `config/new_framework_defaults_6_1.rb`. Así como migraciones para ActiveStorage que puede eliminar si no usa ActiveStorage.
+* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails (en algunos motores puede requerir ejecutarlo tanto en el directorio principal como en `test/dummy`).  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb`) y se crearán por lo menos archivos `config/initializers/permissions_policy.rb`, `config/initializers/new_framework_defaults_6_1.rb`, así como migraciones para ActiveStorage que puede eliminar si no usa ActiveStorage.
 * Editar `config/initializers/new_framework_defaults_6_1.rb` y activar las diversas opciones de configuración
 * Asegurar que siguen pasando las pruebas de regresión y/o arreglar.
 
