@@ -1,4 +1,4 @@
-# Introducción
+# 1. Introducción
 
 Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores desde los más básicos (en Pasos de Jesús comenzamos con `sip`) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
 
@@ -20,7 +20,7 @@ config.load_defaults 6.1
 Y finalmente eliminar en cada motor y aplicación el archivo `config/initializers/new_framework_defaults_6_1.rb`
 
 
-# Cambios específicos para motores
+# 2. Cambios específicos para motores
 
 El método para tener variables de configuración para un motor descrito en 
 <https://stackoverflow.com/questions/20734766/rails-mountable-engine-how-should-apps-set-configuration-variables#20735466> y usando en varios motores de Pasos de Jesús no opera y produce el error `TypeError: module attributes should be defined directly on class, not singleton`.
@@ -36,6 +36,10 @@ por
   self.mattr_accessor :actividadg1                                               
   self.actividadg1 = "Mujeres organización"                                      
 ```
+
+# 2. Cambios en API
+
+Ahora las consultas con pluck no reciben una lista sino una serie de parámetros.  En lugar de cons.pluck([:id, :nombre]) usar cons.pluck(:id, :nombre) o con el operador splash cons.pluck(*[:id, :nombre])
 
 
 # Bibliografía
