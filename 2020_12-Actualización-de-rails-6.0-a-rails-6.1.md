@@ -10,6 +10,7 @@ gem 'rails', '~> 6.1.0'
 ```
 * Actualizar dependencias a unas que usen Rails 6.1 y ejecutar `bundle update; bundle install`
 * Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails (en algunos motores puede requerir ejecutarlo tanto en el directorio principal como en `test/dummy`).  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb` y en sitios de producción con `config/environments/production.rb`) y se crearán por lo menos archivos `config/initializers/permissions_policy.rb`, `config/initializers/new_framework_defaults_6_1.rb`, así como migraciones para ActiveStorage que puede eliminar si no usa ActiveStorage.
+* Contar con bin/yarn en aplicaciones o con test/dummy/bin/yarn en motores.  Puede copiarlo de una aplicación rails nueva o por ejemplo de <https://raw.githubusercontent.com/pasosdeJesus/sip/rails61/test/dummy/bin/yarn>
 * Editar `config/initializers/new_framework_defaults_6_1.rb` y activar las diversas opciones de configuración, mientras se lean notas específicas de cada una en {ACT2020}
 * Asegurar que siguen pasando las pruebas de regresión y/o arreglar.
 
