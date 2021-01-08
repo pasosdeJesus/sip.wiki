@@ -38,9 +38,16 @@ por
   self.actividadg1 = "Mujeres organización"                                      
 ```
 
-# 2. Cambios en API
+# 3. Cambios en API
 
 Ahora las consultas con pluck no reciben una lista sino una serie de parámetros.  En lugar de cons.pluck([:id, :nombre]) usar cons.pluck(:id, :nombre) o con el operador splash cons.pluck(*[:id, :nombre])
+
+
+# 4. Devolver de 6.1 a 6.0
+
+Reportamos un error que nos requirió devolver de 6.1 a 6.0,  en lugar de deshacer commits nos ha funcionado:
+* Cambiar versión en Gemfile
+* En el archivo `config.ru` quitar la línea `Rails.application.load_server`
 
 
 # Bibliografía
