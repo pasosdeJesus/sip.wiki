@@ -45,10 +45,11 @@ Ahora las consultas con pluck no reciben una lista sino una serie de parámetros
 
 # 4. Devolver de 6.1 a 6.0
 
-Reportamos un error que nos requirió devolver de 6.1 a 6.0,  en lugar de deshacer commits nos ha funcionado:
+Reportamos un [error en rails 6.1](https://github.com/rails/rails/issues/41038) que nos requirió devolver temporalmente de 6.1 a 6.0,  en lugar de deshacer commits nos ha funcionado:
 * Cambiar versión en Gemfile
 * En el archivo `config.ru` quitar la línea `Rails.application.load_server`
 
 
 # Bibliografía
-{ACT2020} <https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html>
+
+* {ACT2020} <https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html>
