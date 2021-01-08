@@ -41,7 +41,7 @@ por
 # 3. Cambios en API
 
 * Las consultas con `pluck` en 6.1 no reciben una lista (como en 6.0) sino una serie de parámetros.  En lugar de `cons.pluck([:id, :nombre])` usar `cons.pluck(:id, :nombre)` o con el operador splash `cons.pluck(*[:id, :nombre])`
-* `ActiveRecord::Base.configurations` usa símbolos como llaves en 6.1, mientras que usaba cadenas como llaves en 6.0.  Así en lugar de `ActiveRecord::Base.configurations['development']['database']` debe usarse `ActiveRecord::Base.configurations['development'][:database]`
+* `ActiveRecord::Base.configurations[Rails.env]` usa símbolos como llaves en 6.1, mientras que usaba cadenas como llaves en 6.0.  Así en lugar de `ActiveRecord::Base.configurations['development']['database']` debe usarse `ActiveRecord::Base.configurations['development'][:database]`
 
 
 # 4. Devolver de 6.1 a 6.0
