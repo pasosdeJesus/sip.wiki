@@ -20,7 +20,7 @@ ln -s ../../packs .
 
 Simultaneamente debe cambiar la configuración de nginx para que sirva estáticamente el contenido de packs, es decir dentro de la sección para su sitio `miorg/misitio` en producción agregar algo como:
 ```nginx
-    location ^~ /packs/ {
+    location ^~ /miorg/misitio/packs/ {
         gzip_static on;
         add_header Cache-Control public;
         root /var/www/htdocs/miorg/misitio/public/;
