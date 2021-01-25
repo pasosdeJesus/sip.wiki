@@ -40,7 +40,7 @@ Los cambios mayores son:
   * Jquery 1.4 a Jquery 3.4.1
   * Fontawesome 4.7 a 5.0
 2. Usamos más webpack que sprockets para preparar y transmitir Javascript, pasando más gemas con sprockets a paquetes npm manejados por webpack: `bootstrap`, `bootstrap-datepicker`, `chosen`, `font-awesome`, `jquery`, `jquery-ui` y `turbolinks`.    En general sugerimos emplear webpacker para Javascript y dejar sprockets para CSS e imagenes.  Es un cambio complejo cuyas bases estamos resumiendo en <https://github.com/pasosdeJesus/sip/wiki/Pasando-de-sprockets-a-webpacker-con-Rails-6>
-3. Usar la gem `sassc-rails` que es más rápida para procesa SCSS que `sass-rails`.
+3. Usar la gema `sassc-rails` que es más rápida para procesa SCSS que `sass-rails`.
 4. Ampliamos el concepto de tema y simplificamos la implementación.
 
 Hemos implementado varias funciones auxiliares que antes proveían las gemas de Bootstrap y de Fontawesome.
