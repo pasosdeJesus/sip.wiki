@@ -349,7 +349,7 @@ Migrar una aplicación o un motor de sprockets a webpacker no es trivial, pues e
 Ver por ejemplo https://github.com/pasosdeJesus/sip/wiki/Actualizaci%C3%B3n-de-sip-2.0b6-a-sip-2.0b7
 
 ## 4.1 Arranque de la aplicación
-Ten en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
+Tenga en cuenta que antes iniciar la aplicación en modo desarrollo, ahora es preferible ejecutar:
 ```sh
 RAILS_ENV=development bin/rails assets:precompile --trace
 ```
@@ -362,7 +362,10 @@ yyyy-mm-dd
  relative_url_root:
 /
 ```
-y que no se pueda detener con Control-C sino que deba matarse el proceso con señal 9. Por ejemplo puede buscar la instancia de puma que corre en puerto 2400 con
+
+Nos ha ocurrido cuando hemos tenido problemas de dependencias, por ejemplo cuando en `package.json` hemos agregado `bootstrap` y `boostrap-datepicker` pero en `app/javascript/packs/application.js` hemos incluido `import 'bootstrap-datepicker'` sin haber incluido antes `import 'bootstrap'`.
+
+En tales bloqueos no se logra detener con Control-C sino que debe matarse el proceso con señal 9. Por ejemplo puede buscar la instancia de puma que corre en puerto 2400 con
 ```
 ps ax | grep 2400
 ```
