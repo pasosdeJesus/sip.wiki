@@ -49,7 +49,7 @@ por
 Reportamos un [error en rails 6.1](https://github.com/rails/rails/issues/41038) que nos requirió devolver temporalmente de 6.1 a 6.0,  en lugar de deshacer commits nos ha funcionado:
 * Cambiar versión en Gemfile (y en gemas podría requerirse también en el archivo `.gemspec`)
 * En el archivo `config.ru` quitar la línea `Rails.application.load_server`
-* Si existe eli
+* Aún cuando hemos visto degradación en desempeño en consultas grandes tras este cambio.
 
 
 # Bibliografía
