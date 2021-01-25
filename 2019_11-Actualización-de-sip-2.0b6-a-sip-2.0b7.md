@@ -18,7 +18,7 @@ cd public/miorg/misitio
 ln -s ../../packs .
 ```
 
-Simultaneamente debe cambiar la configuración de nginx para que sirva estáticamente el contenido de packs, es decir en la sección para su sitio en producción agregar algo como:
+Simultaneamente debe cambiar la configuración de nginx para que sirva estáticamente el contenido de packs, es decir dentro de la sección para su sitio `miorg/misitio` en producción agregar algo como:
 ```nginx
     location ^~ /packs/ {
         gzip_static on;
@@ -29,7 +29,7 @@ Simultaneamente debe cambiar la configuración de nginx para que sirva estática
 
 Si hace falta agregue en `config/application.rb`:
 ```rb
-config.relative_url_root = '/anzorc/si'
+config.relative_url_root = '/miorg/misitio'
 ```
 
 # 3. Cambios para desarrolladores que usan `sip` en motores o aplicaciones.
