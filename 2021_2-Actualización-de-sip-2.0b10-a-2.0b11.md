@@ -1,2 +1,25 @@
 * La rama principal ya no es `master` sino `main`
 * La configuración para arrancar la aplicación ya no se hace copiando varios archivos plantilla sino que se hace mediante variables de ambiente que se centralizan en `.env` y que se manejan con dotenv en modos de desarrollo y prueba y pasando las variables explicitas desde el sistema operativo en modo de producción (en todo caso debe copiarse .env.plantilla en .env).
+
+
+# Para convertir un motor o aplicación a la nueva forma de configurar variables
+
+* Edita el Gemfile y cambie la rama de sip a main, ubique:
+```
+gem 'sip', # Motor generico        
+  git: 'https://github.com/pasosdeJesus/sip.git'
+```
+y cambielo por
+```
+gem 'sip', # Motor generico        
+  git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
+```
+* Crea un archivo .env.plantilla con datos variables en cada arranque o configuración en variables de ambiente, cada una en un bloque de la forma siguiente (cambiando `BD_USUARIO` por una varible de ambiente preferible con _ en lugar de espacio y su valor predeterminado en lugar de `sipdes`):
+```
+if (test "$BD_USUARIO" = "") then {                                              
+  export BD_USUARIO=sipdes                                                       
+} fi
+```
+
+* Convierte los archivos plantilla en archivos normales pero agrega variables a ambiente en donde puede haber configuraciones variables de un arranque a otro.
+* 
