@@ -4,16 +4,19 @@
 
 # Para convertir un motor o aplicación a la nueva forma de configurar variables
 
-* Edita el Gemfile y cambie la rama de sip a main, ubique:
+* Edita el Gemfile y cambia:
+  * la rama de sip a main, ubica:
 ```
 gem 'sip', # Motor generico        
   git: 'https://github.com/pasosdeJesus/sip.git'
 ```
-y cambielo por
+y cambialo por
 ```
 gem 'sip', # Motor generico        
   git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
 ```
+  * agrega la gema `dotenv-rails` en una sección sólo para modos de desarrollo y pruebas
+* Copia de sip/test/dummy los scripts `bin/corre`, `bin/detiene` y `bin/migra` en el directorio `bin`
 * Crea un archivo .env.plantilla (puede ser copiando de otro motor o aplicacíon similar) con datos variables en cada arranque o configuración en variables de ambiente, cada una en un bloque de la forma siguiente (cambiando `BD_USUARIO` por una varible de ambiente preferible con _ en lugar de espacio y su valor predeterminado en lugar de `sipdes`):
 ```
 if (test "$BD_USUARIO" = "") then {                                              
