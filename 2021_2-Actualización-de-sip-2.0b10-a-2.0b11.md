@@ -4,7 +4,7 @@
 
 # Para convertir un motor o aplicación a las nuevas convenciones
 
-* Sigue las nuevas convenciones respecto a variables de configuración en el ambiente descritas en: <https://github.com/pasosdeJesus/sip/blob/main/doc/convenciones.md#configuraci%C3%B3n-de-aplicac%C3%ADon-ruby-on-rails-en-variables-de-ambiente>
+
 * En el Gemfile cambia  
   * la rama de sip a main, ubicando:
     ```
@@ -18,4 +18,4 @@
     ``` 
   * agrega la gema `dotenv-rails` en una sección sólo para modos development y test
   * si hace falta en la sección `development` agrega la gema `puma`
-
+* Sigue las nuevas convenciones respecto a variables de configuración en el ambiente descritas en: <https://github.com/pasosdeJesus/sip/blob/main/doc/convenciones.md#configuraci%C3%B3n-de-aplicac%C3%ADon-ruby-on-rails-en-variables-de-ambiente>
