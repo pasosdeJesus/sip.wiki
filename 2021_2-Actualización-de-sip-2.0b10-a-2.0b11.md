@@ -26,6 +26,5 @@ if (test "$BD_USUARIO" = "") then {
 ```
 
 * Convierte los archivos plantilla en archivos normales pero agrega variables a ambiente en donde puede haber configuraciones variables de un arranque a otro. Si necesitas introducir variables, recomendamos que sea en mayúscula, remplazando espacios por _ y que comiencen con el nombre del motor (e.g `SIP_FORMATO_FECHA`).  Recuerda definir los valores por omisión en `.env.plantilla` y además en el código ruby en lugar de `ENV['MIMOTOR_VAR']` emplea `ENV.fetch('MIMOTOR_VAR', 'valor predeterminado')` o si la aplicación debe fallar si no está definida usa `ENV.fetch('MIMOTOR_VAR')`.
-```
-  var = ENV.fetch
-* 
+* Prueba la aplicación tras el cambio
+* Recuerda agregar una archivo `CONTRIBUTING.md` que podría referenciar el de sip pero indicar lo particular del motor/aplicación como por ejemplo el primer usuario y su clave.
