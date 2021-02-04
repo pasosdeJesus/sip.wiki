@@ -19,3 +19,5 @@
   * agrega la gema `dotenv-rails` en una sección sólo para modos development y test
   * si hace falta en la sección `development` agrega la gema `puma`
 * Sigue las nuevas convenciones respecto a variables de configuración en el ambiente descritas en: <https://github.com/pasosdeJesus/sip/blob/main/doc/convenciones.md#configuraci%C3%B3n-de-aplicac%C3%ADon-ruby-on-rails-en-variables-de-ambiente>
+* Empuja tus cambios al repositorio y después cambia la rama principal a main --puede ser con las instrucciones de <https://www.git-tower.com/learn/git/faq/git-rename-master-to-main/>.  En el caso de github hay funcionalidad que lo facilita ahora.
+
