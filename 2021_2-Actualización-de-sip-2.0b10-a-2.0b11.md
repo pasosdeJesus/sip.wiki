@@ -14,7 +14,7 @@ y cambielo por
 gem 'sip', # Motor generico        
   git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
 ```
-* Crea un archivo .env.plantilla con datos variables en cada arranque o configuración en variables de ambiente, cada una en un bloque de la forma siguiente (cambiando `BD_USUARIO` por una varible de ambiente preferible con _ en lugar de espacio y su valor predeterminado en lugar de `sipdes`):
+* Crea un archivo .env.plantilla (puede ser copiando de otro motor o aplicacíon similar) con datos variables en cada arranque o configuración en variables de ambiente, cada una en un bloque de la forma siguiente (cambiando `BD_USUARIO` por una varible de ambiente preferible con _ en lugar de espacio y su valor predeterminado en lugar de `sipdes`):
 ```
 if (test "$BD_USUARIO" = "") then {                                              
   export BD_USUARIO=sipdes                                                       
