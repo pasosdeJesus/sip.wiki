@@ -15,7 +15,8 @@ y cambialo por
 gem 'sip', # Motor generico        
   git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
 ```
-  * agrega la gema `dotenv-rails` en una sección sólo para modos de desarrollo y pruebas
+  * agrega la gema `dotenv-rails` en una sección sólo para modos development y test
+  * si hace falta en la sección development agrega la gema `puma`
 * Copia de sip/test/dummy los scripts `bin/corre`, `bin/detiene` y `bin/migra` en el directorio `bin`
 * Crea un archivo .env.plantilla (puede ser copiando de otro motor o aplicacíon similar) con datos variables en cada arranque o configuración en variables de ambiente, cada una en un bloque de la forma siguiente (cambiando `BD_USUARIO` por una varible de ambiente preferible con _ en lugar de espacio y su valor predeterminado en lugar de `sipdes`):
 ```
