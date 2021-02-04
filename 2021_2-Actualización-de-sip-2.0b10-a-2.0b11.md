@@ -5,16 +5,16 @@
 # Para convertir un motor o aplicación a la nueva forma de configurar variables
 
 * Edita el Gemfile y cambia:
-  * la rama de sip a main, ubica:
-```
-gem 'sip', # Motor generico        
-  git: 'https://github.com/pasosdeJesus/sip.git'
-```
-y cambialo por
-```
-gem 'sip', # Motor generico        
-  git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
-```
+  * la rama de sip a main, ubicando:
+    ```
+    gem 'sip', # Motor generico        
+     git: 'https://github.com/pasosdeJesus/sip.git'
+    ```
+    y cambiando por
+    ```
+    gem 'sip', # Motor generico        
+      git: 'https://github.com/pasosdeJesus/sip.git', branch: 'main'
+    ``` 
   * agrega la gema `dotenv-rails` en una sección sólo para modos development y test
   * si hace falta en la sección development agrega la gema `puma`
 * Copia de sip/test/dummy los scripts `bin/corre`, `bin/detiene` y `bin/migra` en el directorio `bin`
