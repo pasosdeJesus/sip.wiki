@@ -2,7 +2,9 @@
 * La configuración para arrancar la aplicación ya no se hace copiando varios archivos plantilla sino que se hace mediante variables de ambiente que se centralizan en `.env` y que se manejan con dotenv en modos de desarrollo y prueba y pasando las variables explicitas desde el sistema operativo en modo de producción (en todo caso debe copiarse .env.plantilla en .env).
 
 
-# Para convertir un motor o aplicación a la nueva forma de configurar variables
+# Para convertir un motor o aplicación a la nueva forma de configurar variables en el ambiente
+
+Se inspira en https://12factor.net/ y se aprovecha la gema dotenv para lograrlo en modos desarrollo y pruebas y el sistema operativo para mantenerlo en modo producción.
 
 * Edita el Gemfile y cambia:
   * la rama de sip a main, ubicando:
