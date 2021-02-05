@@ -26,3 +26,4 @@ git branch -m master main
 git fetch origin
 git branch -u origin/main main
 ```
+* Y si se trata de un motor en las aplicaciones que usen el motor debe agregarse `branch: :main`
