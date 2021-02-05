@@ -26,4 +26,5 @@ git branch -m master main
 git fetch origin
 git branch -u origin/main main
 ```
+* Si falta agrega el archivo `CONTRIBUTING.md` referenciando el de sip <https://github.com/pasosdeJesus/sip/blob/main/CONTRIBUTING.md>, pero especificando lo particular. Por lo menos primer usuario y clave en aplicacíon.
 * Y si se trata de un motor en las aplicaciones que usen el motor debe agregarse `branch: :main`
