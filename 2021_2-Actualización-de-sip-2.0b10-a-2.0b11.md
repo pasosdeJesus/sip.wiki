@@ -6,7 +6,7 @@
 
 
 * En el Gemfile cambia  
-  * la rama de sip a main, ubicando:
+  * la rama de sip (y de otros motores basados en sip) a `main`, por ejemplo ubicando:
     ```
     gem 'sip', # Motor generico        
      git: 'https://github.com/pasosdeJesus/sip.git'
