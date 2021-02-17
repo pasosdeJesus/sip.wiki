@@ -1,3 +1,4 @@
+* Instalar globalmente la gema dotenv `doas gem install dotenv`
 * La rama principal ya no es `master` sino `main`
 * Nueva convención para manejar variables de configuración como variables de ambiente del sistema operativo, inspirada en <https://12factor.net/>, verlas en <https://github.com/pasosdeJesus/sip/blob/main/doc/convenciones.md#configuraci%C3%B3n-de-aplicac%C3%ADon-ruby-on-rails-en-variables-de-ambiente>. 
 * En resumen, la configuración ya no se hace copiando varios archivos plantilla sino mediante variables de ambiente que se centralizan en el archivo `.env` y que se manejan con `dotenv-rails` en modos de desarrollo y prueba y pasando las variables explícitas en modo de producción.  De manera que ahora las instrucciones de configuración deben comenzar por:
@@ -5,6 +6,7 @@
 cp .env.plantilla .env
 $EDITOR .env
 ```
+
 
 # Para convertir un motor o aplicación a las nuevas convenciones
 
