@@ -3,13 +3,13 @@
 Aplica el procedimiento general de actualización descrito en {ACT2020}, al que complementariamos que primero deben actualizarse los motores desde los más básicos (en Pasos de Jesús comenzamos con `sip`) hasta los que usen más motores. A medida que se actualicen todos los motores y librerías de las que dependa una aplicación esta puede actualizarse.
 
 La actualización de cada motor o aplicación se hace como se explica en {ACT2020}:
-* Tener pruebas de regresión operando en la última versión parche de la serie 6.0 (e.g 6.0.3.4)
-* Pasar a la última versión parche de la versión menor siguiente (e.g 6.1.0) especificandolo en `Gemfile` por ejemplo con:
+* Tener pruebas de regresión operando en la última versión parche de la serie 6.0 (e.g 6.0.3.5)
+* Pasar a la última versión parche de la versión menor siguiente (e.g 6.1.3) especificandolo en `Gemfile` por ejemplo con:
 ```
-gem 'rails', '~> 6.1.0'
+gem 'rails', '~> 6.1'
 ```
 * Actualizar dependencias a unas que usen Rails 6.1 y ejecutar `bundle update; bundle install`
-* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails (en algunos motores puede requerir ejecutarlo tanto en el directorio principal como en `test/dummy`).  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb` y en sitios de producción con `config/environments/production.rb`) y se crearán por lo menos archivos `config/initializers/permissions_policy.rb`, `config/initializers/new_framework_defaults_6_1.rb`, así como migraciones para ActiveStorage que puede eliminar si no usa ActiveStorage.
+* Ejecutar `bin/rails app:update` para actualizar archivos manejados por rails (en algunos motores puede requerir ejecutarlo tanto en el directorio principal como en `test/dummy`).  Se remplazarán algunos archivos (debe ser especialmente cuidadoso y mezclar cambios a `config/boot.rb`, `config/routes.rb`, `config/application.rb`, `config/environment.rb`, `config/initializers/assets.rb` y en sitios de producción con `config/environments/production.rb`) y se crearán por lo menos archivos `config/initializers/permissions_policy.rb`, `config/initializers/new_framework_defaults_6_1.rb`, así como migraciones para `ActiveStorage` que puede eliminar si no usa `ActiveStorage`.
 * Contar con `bin/yarn` en aplicaciones o con `test/dummy/bin/yarn` en motores.  Puede copiarlo de una aplicación rails nueva o por ejemplo de <https://raw.githubusercontent.com/pasosdeJesus/sip/rails61/test/dummy/bin/yarn>
 * Editar `config/initializers/new_framework_defaults_6_1.rb` y activar las diversas opciones de configuración, mientras se lean notas específicas de cada una en {ACT2020}
 * Asegurar que siguen pasando las pruebas de regresión y/o arreglar.
@@ -18,7 +18,7 @@ Una vez han pasado las pruebas en todos los motores y aplicaciones cambiar en ca
 ``` 
 config.load_defaults 6.1 
 ``` 
-Y finalmente eliminar en cada motor y aplicación el archivo `config/initializers/new_framework_defaults_6_1.rb`
+Y finalmente eliminar en cada motor y aplicación el archivo `config/initializers/new_framework_defaults_6_1.rb` y la línea `config.load_defaults 6.1` de `config/application.rb`
 
 
 # 2. Cambios específicos para motores
@@ -46,8 +46,8 @@ por
 
 # 4. Devolver de 6.1 a 6.0
 
-Reportamos un [error en rails 6.1](https://github.com/rails/rails/issues/41038) que nos requirió devolver temporalmente de 6.1 a 6.0,  en lugar de deshacer commits nos ha funcionado:
-* Cambiar versión en Gemfile (y en gemas podría requerirse también en el archivo `.gemspec`)
+Reportamos un [error en rails 6.1](https://github.com/rails/rails/issues/41038) que nos requirió devolver temporalmente de 6.1 a 6.0,  en lugar de deshacer commits nos funcionó:
+* Cambiar la versión en `Gemfile` (y en gemas podría requerirse también en el archivo `.gemspec`)
 * En el archivo `config.ru` quitar la línea `Rails.application.load_server`
 
 
