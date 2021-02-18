@@ -6,7 +6,7 @@ Las principales novedades son:
 * Para emplear sip 2.0b11 necesitarás crear un archivo `.env` que defina las variables de ambiente requeridas por `sip` y recomendamos que emplees el mismo mecanismo para manejar variables de configuracińo de tu aplicación o motor.
 
 
-# Ayudas para emplear las nuevas convenciones en un motor o una aplicación
+# Ayudas para emplear las nuevas convenciones en un motor o en una aplicación
 
 * En el `Gemfile` cambia  
   * la rama de `sip` (y seguramente de otros motores basados en sip) a `main`, por ejemplo ubicando:
