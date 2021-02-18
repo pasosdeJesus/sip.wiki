@@ -1,6 +1,6 @@
 Las principales novedades son:
 
-* Emplea la versión 6.1 de rails (ver ).
+* Emplea la versión 6.1 de rails (ver <https://github.com/pasosdeJesus/sip/wiki/2020_12-Actualizaci%C3%B3n-de-rails-6.0-a-rails-6.1>).
 * Require la gema `dotenv`, instalada globalmente (instala con `doas gem install dotenv`)
 * La rama principal ya no es `master` sino `main`. 
 * Se emplea una nueva convención para manejar variables de configuración como variables de ambiente del sistema operativo, inspirada en <https://12factor.net/>, verlas en <https://github.com/pasosdeJesus/sip/blob/main/doc/convenciones.md#configuraci%C3%B3n-de-aplicac%C3%ADon-ruby-on-rails-en-variables-de-ambiente>.  En resumen, la configuración ya no se hace copiando varios archivos plantilla sino mediante variables de ambiente que se centralizan en el archivo `.env` y que se manejan con `dotenv-rails` en modos de desarrollo y prueba y pasando las variables explícitas en modo de producción.
