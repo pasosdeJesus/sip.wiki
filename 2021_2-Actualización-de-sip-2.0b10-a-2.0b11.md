@@ -21,7 +21,7 @@ Las principales novedades son:
     ``` 
   * agrega la gema `dotenv-rails` en una sección sólo para modos `development` y `test`
   * si hace falta en la sección `development` agrega la gema `puma`
-* Crea un nuevo archivo .env.plantilla en el directorio donde se ejecuta la aplicación, puedes copiar y mejorar el disponible en <https://github.com/pasosdeJesus/sip/blob/main/test/dummy/.env.plantilla> y mejora las instrucciones de configuración para que comiencen con:
+* Crea un nuevo archivo `.env.plantilla` en el directorio donde se ejecuta la aplicación, puedes copiar y mejorar el disponible en <https://github.com/pasosdeJesus/sip/blob/main/test/dummy/.env.plantilla> y mejora las instrucciones de configuración para que comiencen con:
 ```
 cp .env.plantilla .env
 $EDITOR .env
