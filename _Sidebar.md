@@ -1,3 +1,4 @@
+* [Actualización de sip 2.0b10 a 2.0b11](https://github.com/pasosdeJesus/sip/wiki/2021_2-Actualizaci%C3%B3n-de-sip-2.0b10-a-2.0b11)
 * [Actualización de Rails 6.0 a Rails 6.1](https://github.com/pasosdeJesus/sip/wiki/2020_12-Actualizaci%C3%B3n-de-rails-6.0-a-rails-6.1)
 * [Resumen ejecutivo de la actualización a DIVIPOLA 2019
 ](https://github.com/pasosdeJesus/sip/wiki/2020_07-Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2019)
