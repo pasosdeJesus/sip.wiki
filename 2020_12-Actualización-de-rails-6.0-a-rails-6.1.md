@@ -44,13 +44,20 @@ por
 * `ActiveRecord::Base.configurations[Rails.env]` usa símbolos como llaves en 6.1, mientras que usaba cadenas como llaves en 6.0.  Así en lugar de `ActiveRecord::Base.configurations['development']['database']` debe usarse `ActiveRecord::Base.configurations['development'][:database]`
 
 
-# 4. Devolver de 6.1 a 6.0
+# 4. Problemas y soluciones
+
+* Con algunas aplicaciones nos ha ocurrido que se congelan en ejecución cuando están regenerando recursos (parece en medio de la generación de recursos manejados por sprockets).  Nos ha servido:
+  1. Asegurar que `config/initializers/assets.rb` está vacio para tomar configuración proveniente de `sip`
+  2. En `app/assets/stylesheets/application.css` dejar `require self` como última entrada, y `require_tree .` como penúltima.
+
+
+# 5. Devolver de 6.1 a 6.0
 
 Reportamos un [error en rails 6.1](https://github.com/rails/rails/issues/41038) que nos requirió devolver temporalmente de 6.1 a 6.0,  en lugar de deshacer commits nos funcionó:
 * Cambiar la versión en `Gemfile` (y en gemas podría requerirse también en el archivo `.gemspec`)
 * En el archivo `config.ru` quitar la línea `Rails.application.load_server`
 
 
-# Bibliografía
+# 6. Bibliografía
 
 * {ACT2020} <https://edgeguides.rubyonrails.org/upgrading_ruby_on_rails.html>
