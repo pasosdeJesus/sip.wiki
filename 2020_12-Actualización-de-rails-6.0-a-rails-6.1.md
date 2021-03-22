@@ -49,6 +49,7 @@ por
 * Con algunas aplicaciones nos ha ocurrido que se congelan en ejecución cuando están regenerando recursos (parece en medio de la generación de recursos manejados por sprockets).  Nos ha servido:
   1. Asegurar que `config/initializers/assets.rb` está vacio para tomar configuración proveniente de `sip`
   2. En `app/assets/stylesheets/application.css` dejar `require self` como última entrada, y `require_tree .` como penúltima.
+  3. En `config/initializers/punto_montaje.rb` no anteponer / a la ruta de los recurso es decir `sip/assets` en lugar de `/sip/assets`
 
 
 # 5. Devolver de 6.1 a 6.0
