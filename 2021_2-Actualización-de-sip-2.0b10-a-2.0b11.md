@@ -45,5 +45,6 @@ git checkout master
 git branch -m master main
 git fetch origin
 git branch -u origin/main main
+git remote set-head origin -a
 ```
 * Y si se trata de un motor, en las aplicaciones que usen el motor debe agregarse `branch: :main`
