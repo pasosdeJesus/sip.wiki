@@ -6,3 +6,4 @@ Las principales novedades son:
   la cual una organización social es "un grupo de personas que interactúan entre si, en virtud de que mantienen determinadas
   relaciones sociales con el fin de obtener ciertos objetivos." 
 * Uso de bootstrap 5
+* Tras evaluación de ActiveStorage, uso de kt-paperclip en lugar de paperclip.
