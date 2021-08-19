@@ -7,4 +7,5 @@ Las principales novedades son:
   relaciones sociales con el fin de obtener ciertos objetivos." 
 * Uso de bootstrap 5
 * Tras evaluación de ActiveStorage, uso de kt-paperclip en lugar de paperclip, pues permite organizar los anexos en el sistema de archivos.
-* Uso de webpacker 6. 
+* Uso de webpacker 6. Ver detalle en https://github.com/pasosdeJesus/sip/issues/62
+
