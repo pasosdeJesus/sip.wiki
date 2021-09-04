@@ -1,22 +1,23 @@
-Ver novedades en:
+# Novedades
+
+Verlas en
 <https://github.com/pasosdeJesus/sip/releases/tag/v2.0b12>
+
+# Procedimiento de actualización de motores o aplicaciones que usen sip:
 
 Para actualizar a webpacker 6, webpack 5 y bootstrap 5:
 
 * En Gemfile usar 
-En `Gemfile` cambiar  `webpacker` por
 
-    gem 'webpacker', git: 'https://github.com/rails/webpacker'
-
-Ejecutar:
+    gem 'webpacker', '~> 6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
+* Ejecutar:
 
     bundler
-
-Desde directorio con `package.json` ejecutar:
-
+* Desde directorio con `package.json` ejecutar:
     yarn add @rails/webpacker@6.0.0-beta.7 --exact
-
-Edite  `package.json` para quitar el ^ a `@rails/webpacker@6.0.0-beta.7` en caso de haberlo,  y para aumentar versión de `expose-loader` al menos a 3.0.0.  Después actualice con:
+* Edite  `package.json` para:
+  * quitar el ^ a `@rails/webpacker@6.0.0-rc.1` en caso de haberlo,  y para aumentar versión de `expose-loader` al menos a 3.0.0.  
+* Después actualice con:
 
     yarn
     yarn upgrade
