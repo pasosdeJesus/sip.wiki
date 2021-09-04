@@ -14,3 +14,7 @@ y add @popperjs/core
 import * as bootstrap from 'bootstrap'
 ```
 
+Detalles de la implementación del cambio:
+* Webpacker 6 y Webpack 5:  en https://github.com/pasosdeJesus/sip/issues/62
+* Bootstrap 5: 
+
