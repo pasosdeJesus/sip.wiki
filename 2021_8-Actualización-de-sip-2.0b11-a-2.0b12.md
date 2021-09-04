@@ -5,7 +5,7 @@ Verlas en
 
 # Procedimiento de actualización de motores o aplicaciones que usen sip:
 
-Para actualizar su aplicación que usa sip a la versión 2.0b12 junto con uso de kt-paperclip y actualización a webpacker 6, webpack 5 y bootstrap 5:
+Para actualizar su aplicación que usa sip a la versión 2.0b12 junto con uso de `kt-paperclip` y actualización a `webpacker 6`, `webpack 5` y `bootstrap 5`:
 
 * En Gemfile usar la versión más reciente de `sip` en rama `main`, la versión 6.0.0.rc.1 de `webpacker` y la gema `kt-paperclip` en lugar de `paperclip`
 
