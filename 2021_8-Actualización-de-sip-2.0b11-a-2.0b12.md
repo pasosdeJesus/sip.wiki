@@ -5,14 +5,16 @@ Verlas en
 
 # Procedimiento de actualización de motores o aplicaciones que usen sip:
 
-Para actualizar su aplicación que usa sip a webpacker 6, webpack 5 y bootstrap 5:
+Para actualizar su aplicación que usa sip a kt-paperclip, webpacker 6, webpack 5 y bootstrap 5:
 
-* En Gemfile usar la versión más reciente de `sip` en rama `main`y la versión 6.0.0.rc.1 de `webpacker`
+* En Gemfile usar la versión más reciente de `sip` en rama `main`, la versión 6.0.0.rc.1 de `webpacker` y la gema `kt-paperclip` en lugar de `paperclip`
 
       gem 'sip',  
         git: 'https://github.com/pasosdeJesus/sip.git', branch: :main
 
       gem 'webpacker', '~> 6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
+
+      gem `kt-paperclip, git: 'https://github.com/kreeti/kt-paperclip.git'
 * Ejecutar:
 
       bundler
