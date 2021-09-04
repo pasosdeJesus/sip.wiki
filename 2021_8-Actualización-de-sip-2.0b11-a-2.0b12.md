@@ -9,7 +9,8 @@ Para actualizar a webpacker 6, webpack 5 y bootstrap 5:
 
 * En Gemfile usar 
 
-    gem 'webpacker', '~> 6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
+      gem 'webpacker', '~> 6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
+
 * Ejecutar:
 
     bundler
