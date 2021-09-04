@@ -38,29 +38,25 @@ Para actualizar su aplicación que usa sip a la versión 2.0b12 junto con uso de
       git mv app/packs/packs app/packs/entrypoints
       mv config/webpack config/webpack-ant
       git rm config/webpack/environment.js
-* E instale lo nuevo de webpacker 6 con:
+* E instale lo nuevo de `webpacker 6` con:
 
       bin/rails webpacker:install
   remplazando archivos anteriores por los nuevos. 
 * Mezcle configuraciones que tuviera en `config/webpack-ant` en `config/webpack` teniendo en cuenta:
   * ya no se usa `environment.js` sino  `base.js`
-  * no es necesario configurar jquery en esos archivos.
+  * no es necesario configurar `jquery en esos archivos.
   * renombrar `environment` por `webpackConfig`
 
 * También es importante:
 
       git add config/webpack/base.js
 * En `app/packs/entrypoints/application.js`
-  1. Cambie
+  1. Cambie `import {$, jQuery} from "jquery"`
+    por la nueva sintaxis soportada por `expose-loader` 3 (la cual ya no requiere modificación en `config/webpack/`):
+    `import $ from "expose-loader?exposes=$,jQuery!jquery"`
+  2. Cargar bootstrap con: `import * as bootstrap from 'bootstrap'`
 
-        import {$, jQuery} from "jquery"
-    por la nueva sintaxis soportada por `expose-loader` 2 (la cual ya no requiere modificación en `config/webpack/`):
-
-        import $ from "expose-loader?exposes=$,jQuery!jquery"
-  2. Cargar bootstrap con:
-        import * as bootstrap from 'bootstrap'
-
-* Si en algún layout o vista llama `javascript_pack_tag 'application'` debe ser con   
+* Si en algún archivo de maquetación (layout) o vista llama `javascript_pack_tag 'application'` debe ser con   
 
       javascript_pack_tag 'application', 'data-turbolinks-track': 'reload',  defer: false`.
 * Edite nuevamente `package.json` para agregar en la sección `browserslistrc` el contenido del archivo `.browserslistrc` y después:
