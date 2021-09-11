@@ -5,14 +5,14 @@ Por favor revisa
 
 # Procedimiento de actualización de motores o aplicaciones que usen sip:
 
-Para actualizar tu aplicación que usa sip a la versión 2.0b12, usar `kt-paperclip` en lugar de `paperclip`  y actualizar a `webpacker 6`, `webpack 5` y `bootstrap 5`:
+Para actualizar tu aplicación que usa sip a la versión 2.0b12, usar `kt-paperclip` en lugar de `paperclip`  y actualizar a `webpacker 6.0.0.rc.1`, `webpack 5` y `bootstrap 5`:
 
 * En Gemfile usa la versión más reciente de `sip` en rama `main`, la versión 6.0.0.rc.1 de `webpacker` y la gema `kt-paperclip` en lugar de `paperclip`
 
       gem 'sip',  
         git: 'https://github.com/pasosdeJesus/sip.git', branch: :main
 
-      gem 'webpacker', '~> 6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
+      gem 'webpacker', '6.0.0.rc.1' #git: 'https://github.com/rails/webpacker'
 
       gem `kt-paperclip, git: 'https://github.com/kreeti/kt-paperclip.git'
 * Ejecuta:
@@ -73,6 +73,6 @@ Para actualizar tu aplicación que usa sip a la versión 2.0b12, usar `kt-paperc
 
 # Detalles de la implementación del cambio en sip
 
-* Webpacker 6 y Webpack 5  en https://github.com/pasosdeJesus/sip/issues/62
+* Webpacker 6.0.0.rc.1 y Webpack 5  en https://github.com/pasosdeJesus/sip/issues/62
 * Bootstrap 5: https://github.com/pasosdeJesus/sip/issues/65
 
