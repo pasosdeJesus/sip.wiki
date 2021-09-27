@@ -63,7 +63,16 @@ Para actualizar tu aplicación que usa sip a la versión 2.0b12, usar `kt-paperc
 * Si en algún archivo de maquetación (layout) o vista llamas `javascript_pack_tag 'application'` debes hacerlo con   
 
       javascript_pack_tag 'application', 'data-turbolinks-track': 'reload',  defer: false`.
-* Edita nuevamente `package.json` para agregar a la sección `browserslistrc` el contenido del archivo `.browserslistrc` y después:
+* Edita nuevamente `package.json` para agregar a la sección `browserslistrc` el contenido del archivo `.browserslistrc` de manera que quede algo como:
+```json
+{
+...
+  "browserslist": [
+    "defaults"
+  ]
+}       
+```
+ y después elimina `.browserslistrc`:
   
       git rm .browserslistrc
 * Ejecuta
