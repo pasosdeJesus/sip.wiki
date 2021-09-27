@@ -29,6 +29,7 @@ Para actualizar tu aplicación que usa sip a la versión 2.0b12, usar `kt-paperc
   * Aumentar versión de `bootstrap`  a  `^5.1.0`
   * Asegurar que tiene `"popper.js": "^2.0.0-next.4"`
   * Asegurar que los nuevos paquetes `@popperjs/core` y `babel-plugin-macros` quedan en la sección `dependencies` (y no en `devDependencies`)
+  * Quitar `webpack` (pues la versíon apropiada será requerida por `webpacker`)
 
 * Después actualiza con:
 
