@@ -1,5 +1,5 @@
 * [Actualización de sip 2.0b12 a 2.1a1](https://github.com/pasosdeJesus/sip/wiki/2021_11-Actualizaci%C3%B3n-de-sip-2.0b11-a-2.1a1)
-* [Actualización de sip 2.0b11 a 2.0b12](https://github.com/pasosdeJesus/sip/wiki/2021_2-Actualizaci%C3%B3n-de-sip-2.0b11-a-2.0b12)
+* [Actualización de sip 2.0b11 a 2.0b12](https://github.com/pasosdeJesus/sip/wiki/2021_8-Actualizaci%C3%B3n-de-sip-2.0b11-a-2.0b12)
 * [Actualización de sip 2.0b10 a 2.0b11](https://github.com/pasosdeJesus/sip/wiki/2021_2-Actualizaci%C3%B3n-de-sip-2.0b10-a-2.0b11)
 * [Actualización de Rails 6.0 a Rails 6.1](https://github.com/pasosdeJesus/sip/wiki/2020_12-Actualizaci%C3%B3n-de-rails-6.0-a-rails-6.1)
 * [Resumen ejecutivo de la actualización a DIVIPOLA 2019
