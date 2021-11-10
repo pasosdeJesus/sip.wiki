@@ -1,7 +1,7 @@
-Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2018 al DIVIPOLA 2019 en el motor sip. Motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
+Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor sip --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
 
-Puede consultar un resumen ejecutivo de los resultados y sin los detalles técnicos en  
-https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2019
+Puede consultar un resumen ejecutivo de los resultado, sin los detalles técnicos en  
+https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020
 
 La actualización del DIVIPOLA se concreta en dos migraciones que hacen las modificaciones a la base de datos: <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
 y <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200723133542_deshabilita_algunos_tclase.rb>.
@@ -11,11 +11,11 @@ A continuación se detalla como se hicieron esas migraciones.
 
 # 1. Fuente de datos
 
-Se descargó de http://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-historicos-de-codificacion-divipola/
+Dado que el goportal DANE estaba caido, se descargó de <https://www.datos.gov.co/api/views/xaxy-8nri/rows.csv?accessType=DOWNLOAD>
 
-Se hizo copia de lo descargado en:  https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/Listado_2019.xlsx
+Se hizo copia de lo descargado en:  <https://github.com/pasosdeJesus/sip/blob/datos2021/geografia/DIVIPOLA_-_C_digos_cabeceras_-_Centros_poblados.csv>
 
-Se trata de 33 departamentos, 1121 municipios y 7978 centros poblados (39 menos que en el DIVIPOLA 2018).  
+Se trata de 33 departamentos, 1121 municipios y 7978 centros poblados.
 
 Los centros poblados se organizan en columnas:
 - Código del departamento (2 dígitos puede empezar con 0)
@@ -24,9 +24,9 @@ Los centros poblados se organizan en columnas:
 - Nombre del municipio (mayúsculas)
 - Código del centro poblado (8 dígitos comenzando con los 5 del código del municipio)
 - Nombre del centro poblado (mayúsculas)
-- Sigla del tipo de centro poblado (CM, CM*, CP y CP* --CM* y CP* solo usada en 5 centros poblados de Barrancominas / Guianía que entraron en rigor desde el 1.Dic.2019 como explica el documento)
+- Sigla del tipo de centro poblado (CM, CP)
 
-Notamos el cambio en el tipo de centro poblado pues en 2018 se usaban C, CAS, CP, IPD, y en la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
+En la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
 
 # 2. Preparación de datos
  
