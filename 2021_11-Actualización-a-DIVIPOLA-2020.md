@@ -45,7 +45,7 @@ El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-poli
 El CSV se importó a una base de datos de sip así:
 
 ```sql
-CREATE TABLE divipola_oficial_2019_corregido (
+CREATE TABLE divipola_oficial_2020 (
         coddep integer,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
         codmun integer,
@@ -55,9 +55,9 @@ CREATE TABLE divipola_oficial_2019_corregido (
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2019_corregido FROM '/tmp/DIVIPOLA_2019_cp_corregido.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2020 FROM '/tmp/DIVIPOLA_DANE_2020_08.csv' DELIMITER ',' CSV HEADER;
 ```
-Que da una cuenta de 7978 registros.
+Que da una cuenta de 7884 registros.
 
 
 Se hizo la vista:
@@ -82,21 +82,21 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   ORDER BY 2, 4, 6 );
 ```
 
-Esta daba una cuenta de 8016 registros correspondientes a los vigentes en 2018.
+Esta daba una cuenta de 7978 registros correspondientes a los vigentes en 2018.
 
 
 # 4. Comparación de departamentos con los de sip
 
 En ambos se contaron 33 departamentos:
 ```sql
-SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2019_corregido ;
+SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2020;
 SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
 ```
 
 Se constató que los códigos eran iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
-  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2019_corregido as d);
+  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2020 as d);
 
 SELECT d.coddep FROM divipola_oficial_2019_corregido AS d   
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
@@ -105,33 +105,29 @@ SELECT d.coddep FROM divipola_oficial_2019_corregido AS d
 Se compararon nombres:
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
-  JOIN divipola_oficial_2019_corregido as d
+  JOIN divipola_oficial_2020 as d
   ON s.coddep=d.coddep
   WHERE s.departamento<>d.departamento
 ;
 ```
-En sip faltaba tilde en QUINDÍO y faltaba coma en BOGOTÁ, D.C.
 
 # 5. Comparación de municipios con los de sip
 
-
-
-Se contaron municipios:
+Se contaron 1121 municipios en ambos:
 ```sql
-SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2019_corregido ;
+SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2020 ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
-En sip había 1122 de 2018 y DIVIPOLA 2019 uno menos 1121:
 
-Se compararon códigos:
+Se compararon códigos sin encontrar diferencias:
 ```sql
 SELECT DISTINCT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
         SELECT DISTINCT codmun
-        FROM divipola_oficial_2019_corregido as d
+        FROM divipola_oficial_2020 as d
 );
 
-SELECT DISTINCT d.codmun FROM divipola_oficial_2019_corregido AS d
+SELECT DISTINCT d.codmun FROM divipola_oficial_2020 AS d
   WHERE d.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_sip as s
@@ -142,30 +138,18 @@ Con lo que se encontró que el municipio de más en el DIVIPOLA 2018 era el 9466
 Se buscaron diferencias en nombres
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2019_corregido as d
+  JOIN divipola_oficial_2020 as d
   ON s.codmun=d.codmun
   WHERE s.municipio<>d.municipio
 ;
 ```
-Se encontraron diferencias en 10, se propuso nombre nuevo en sip teniendo en cuenta:
-* Privilegiar nombre nuevo de DIVIPOLA 2019 pero dejar nombre anterior de DIVIPOLA 2018 entre paréntesis para guiar usuarios
-* Nombres con esa convención del año anterior se dejan ahora sólo con nuevo nombre
-* Si hay un nombre en DIVIPOLA 2019 que parece erroneo, emplear el que consideramos correcto y consultar al DANE
+Se encontraron diferencias en 2 se deja en sip el nombre que aprece en DIVIPOLA2020:
 
 
-|codmun |    sip 2019     |      divipola 2019  | sip 2020 |
+|codmun |    sip 2020     |      divipola 2020  | sip 2021 |
 |-------|-----------------|---------------------|------|
-|  13468 | SANTA CRUZ DE MOMPÓX (MOMPÓS) | SANTA CRUZ DE MOMPÓX | SANTA CRUZ DE MOMPÓX |
-|  13655 | SAN JACINTO public.DEL CAUCA  | SAN JACINTO DEL CAUCA | SAN JACINTO DEL CAUCA |
-|  19318 | GUAPÍ                         | GUAPI            | GUAPI            | 
-|  19760 | SOTARA                        | SOTARÁ - PAISPAMBA |  SOTARÁ - PAISPAMBA |  
-|  52036 | ANCUYÁ                        | ANCUYA              | ANCUYA              | 
-|  52224 | CUASPÚD                       | CUASPUD CARLOSAMA    | CUASPUD CARLOSAMA    |
-|  68235 | EL CARMEN DE CHUCURÍ          | EL CARMEN DE CHUCURI  | EL CARMEN DE CHUCURÍ          | 
-|  70823 | TOLÚ VIEJO                    | SAN JOSÉ DE TOLUVIEJO | SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO) |                                                                                               
-|  73055 | ARMERO (ARMERO GUAYABAL)      | ARMERO         | ARMERO         |                                                                                              
-|  94343 | BARRANCO MINAS                | BARRANCOMINAS* | BARRANCOMINAS |
-
+|  70823 | SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO) | SAN JOSÉ DE TOLUVIEJO | SAN JOSÉ DE TOLUVIEJO |
+|  13468 | SANTA CRUZ DE MOMPÓX               | SANTA CRUZ DE MOMPOX | SANTA CRUZ DE MOMPOX |
 
 # 6. Comparación de centros poblados con los de sip
 
