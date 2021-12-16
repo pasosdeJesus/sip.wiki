@@ -280,14 +280,6 @@ FROM divipola_sip AS s
 ) ORDER BY s.codcp;
 ```
 
-la cual comienza con:
-```sql
-UPDATE sip_clase SET observaciones=completa_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='14023'; -- 5129014 LA CORRALITA
-```
-y termina con 
-```sql
-UPDATE sip_clase SET observaciones=completa_obs(observaciones, 'No está en DIVIPOLA 2019.'),  fechadeshabilitacion='2020-07-23'   WHERE id='11879'; -- 76130044 ZAINERA
-```
 
 Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
 
@@ -329,9 +321,9 @@ Encontramos 4 con nuevos códigos:
 
 Que se agregan con ayuda de:
 ```sql
-SELECT 'INSERT INTO sip_clase (id, id_municipio, nombre, observaciones, fechacreacion, created_at, updated_at)' ||
+SELECT 'INSERT INTO sip_clase (id, id_municipio, nombre, id_clalocal, observaciones, fechacreacion, created_at, updated_at)' ||
   'VALUES (x, ' || mun.id || ', ''' || d.centropoblado || 
-  ''', ''Aparece en DIVIPOLA 2020'', ''2021-12-16'', ''2021-12-16'', ''2021-12-16'')' 
+  ''', ' || d.codcp%1000 || ', ''Aparece en DIVIPOLA 2020'', ''2021-12-16'', ''2021-12-16'', ''2021-12-16'')' 
   FROM divipola_oficial_2020 AS d
   JOIN sip_departamento AS dep ON
     d.coddep = dep.id_deplocal
@@ -358,7 +350,6 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ```
 
 
-
 |Código  	| sip2020	| Divipola2020 |
 |---------------|-----------------------|----------------|
 | 5129006 |   LA PRIMAVERA| LA PRIMAVERA SANTA CRUZ |
@@ -368,7 +359,7 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 | 94343005 | PUERTO ZANCUDO* | PUERTO ZANCUDO |
 
 
- que se revisaron y se actualizan en sip.
+Se revisaron y se actualizan en sip.
 
 
 ## 6.4 Cambio en tipo de centro poblado
@@ -386,19 +377,4 @@ SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM
 # 7. Verificación de la migración
 
 Se aplica la migración completa y se vuelven a ejecutar las comparaciones de este documento para asegurar (1) que la cantidad de departamentos, municipios y centros poblados es la misma, (2) que no hay cambio en los códigos y (3) que los cambios en nombres son intencionales, (4) que no hay diferencia en los tipos de centro poblados.
-
-# 8. Retroalimentación al DANE
-
-Se preparó derecho de petición con correcciones:
-* <https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf>
-
-Referencia al derecho de petición en Twitter: 
-* <https://twitter.com/pasosdeJesus/status/1286716754685841408>
-
-Respuesta del DANE del 10.Ago.2020: 
-* Reconoció 3 de los errores que les informamos en el DIVIPOLA vigente hasta entonces: https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf
-* Nuevo DIVIPOLA resultante: <https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/Listados_DIVIPOLA%20(6).xlsx>
-
-Agradecimiento por respuesta:
-* Por correo y por Twitter: <https://twitter.com/pasosdeJesus/status/1293845244459585538>
 
