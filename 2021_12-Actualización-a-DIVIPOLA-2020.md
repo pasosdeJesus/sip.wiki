@@ -317,122 +317,15 @@ CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
 ```
 ## 6.2 Centros poblados que se agregaron respecto a los conocidos por sip
 
-Examinando los nuevos de DIVIPOLA 2019:
+Examinando los nuevos de DIVIPOLA 2020:
 ```sql
-SELECT d.codcp, d.centropoblado FROM divipola_oficial_2019_corregido AS d
+SELECT d.codcp, d.centropoblado FROM divipola_oficial_2020 AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
-Encontramos 26 y notamos cambios en código de unos centros poblados de DIVIPOLA 2018 (incluimos los 2 detectados con el cambio de BARRANCOMINAS):
-| Código anterior | Código Nuevo | Nombre del centro poblado |
-|---|---|---|
-| 5129014 | 5129005 | LA CORRALITA |
-| 5490017 | 5490018 | VALE PAVA |
-| 94663000 | 94343001 | MAPIRIPANA |
-| 94663001 |  94343005 | PUERTO ZANCUDO |
-
-
-De estos identificamos 18 códigos que estaban deshabilitados en sip y volvieron a habilitarse en DIVIPOLA 2019:
-```sql
-SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
-  JOIN (
-    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
-      sip_municipio.id_munlocal*1000+  
-      sip_clase.id_clalocal AS codcp,
-      sip_clase.nombre AS centropoblado
-    FROM sip_departamento
-      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-    WHERE
-      sip_departamento.id_pais=170
-      AND sip_clase.fechadeshabilitacion IS NOT NULL
-  ) AS cd ON d.codcp=cd.codcp ORDER BY d.codcp;
-```
-
-De esos 18 tenían exactamente el mismo nombre 11:
-```sql
-SELECT d.codcp, d.centropoblado, cd.centropoblado FROM divipola_oficial_2019_corregido AS d
-  JOIN (
-    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
-      sip_municipio.id_munlocal*1000+  
-      sip_clase.id_clalocal AS codcp,
-      sip_clase.nombre AS centropoblado
-    FROM sip_departamento
-      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-    WHERE
-      sip_departamento.id_pais=170
-      AND sip_clase.fechadeshabilitacion IS NOT NULL
-  ) AS cd ON d.codcp=cd.codcp 
-  WHERE d.centropoblado=cd.centropoblado
-  ORDER BY d.codcp;
-```
-que son:
-
-|  codcp   |     nombre     |
-|----------|----------------|
-|  5284001 | CARAUTA               |               
-| 15693002 | EL IMPERIO            | 
-| 15757000 | SOCHA                 | 
-| 23660024 | LOS BARRILES          | 
-| 25183001 | EL SISGA              | 
-| 47745001 | BUENAVISTA            | 
-| 47745002 | NUEVA VENECIA         | 
-| 52001058 | EL ROSARIO            | 
-| 52001087 | LA CALDERA            | 
-| 76109044 | CABECERA RÍO SAN JUAN |
-| 76890003 | JIGUALES              |
-
-que se preparan para habilitar con:
-```sql
-SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL,' || 
-  ' observaciones=completa_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23.'')' ||
-  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp || ' ' || d.centropoblado 
-FROM divipola_oficial_2019_corregido AS d
-  JOIN (
-    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
-      sip_municipio.id_munlocal*1000+  
-      sip_clase.id_clalocal  AS codcp,
-      sip_clase.nombre AS centropoblado,
-      sip_clase.id AS sip_idcp
-    FROM sip_departamento
-      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-    WHERE
-      sip_departamento.id_pais=170
-      AND sip_clase.fechadeshabilitacion IS NOT NULL
-  ) AS cd ON d.codcp=cd.codcp 
-  WHERE d.centropoblado=cd.centropoblado
-  ORDER BY d.codcp;
-```
-
-Los otros 7 se habilitan y se les actualiza nombre después de verificar:
-
-```sql
-SELECT 'UPDATE sip_clase SET fechadeshabilitacion=NULL, nombre=''' || d.centropoblado || ''', ' || 
-  ' observaciones=completa_obs(observaciones, ''Rehabilitado por DIVIPOLA 2019 el 2020-07-23, nombre anterior: ' ||
-  cd.centropoblado || '.'')' ||
-  ' WHERE id=''' || cd.sip_idcp || '''; -- ' || d.codcp
-FROM divipola_oficial_2019_corregido AS d
-  JOIN (
-    SELECT DISTINCT sip_departamento.id_deplocal*1000000+
-      sip_municipio.id_munlocal*1000+  
-      sip_clase.id_clalocal AS codcp,
-      sip_clase.nombre AS centropoblado,
-      sip_clase.id AS sip_idcp
-    FROM sip_departamento
-      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-    WHERE
-      sip_departamento.id_pais=170
-      AND sip_clase.fechadeshabilitacion IS NOT NULL
-  ) AS cd ON d.codcp=cd.codcp
-  WHERE d.centropoblado<>cd.centropoblado
-  ORDER BY d.codcp;
-```
-
+Encontramos 4 con nuevos códigos:
 Finalmente los 8 restantes deben insertarse:
 ```sql
 SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
