@@ -326,6 +326,15 @@ SELECT d.codcp, d.centropoblado FROM divipola_oficial_2020 AS d
 ) ORDER BY codcp;
 ```
 Encontramos 4 con nuevos códigos:
+
+| coddep | Departamento | codmun | Municipio | codcp | Centro Poblado | 
+-------------|----------|-------------|---------------------------|----------|---------------|
+|          19 | CAUCA    |         142 | CALOTO                    | 19142051 | MORALES       |
+|          23 | CÓRDOBA  |         586 | PURÍSIMA DE LA CONCEPCIÓN | 23586007 | CERROPETRONA  |
+|          52 | NARIÑO   |         224 | CUASPUD CARLOSAMA         | 52224001 | MACAS         |
+|          95 | GUAVIARE |           1 | SAN JOSÉ DEL GUAVIARE     | 95001046 | LA CATALINA   |
+
+
 Finalmente los 8 restantes deben insertarse:
 ```sql
 SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
