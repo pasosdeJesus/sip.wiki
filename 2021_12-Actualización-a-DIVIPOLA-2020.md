@@ -334,58 +334,48 @@ Encontramos 4 con nuevos códigos:
 |          52 | NARIÑO   |         224 | CUASPUD CARLOSAMA         | 52224001 | MACAS         |
 |          95 | GUAVIARE |           1 | SAN JOSÉ DEL GUAVIARE     | 95001046 | LA CATALINA   |
 
-
-Finalmente los 8 restantes deben insertarse:
+Que se agregan con ayuda de:
 ```sql
-SELECT 'INSERT INTO sip_clase (id, id_municipio, id_clalocal, ' || 
-  'nombre, id_tclase, observaciones, ' || 
-  'fechacreacion, created_at, updated_at) ' ||
-  'VALUES (' || 15300+row_number() over (order by d.codcp) || ', ' || m.id::TEXT || ', ''' || RIGHT(d.codcp, 3) || ''', ''' ||
-  d.centropoblado  || ''', ''' || UPPER(d.tipocp) || ''', ' ||  '''Aparece en DIVIPOLA 2019.'', ' ||
-  '''2020-07-23'', ''2020-07-23'', ''2020-07-23'');' 
-  FROM divipola_oficial_2019_corregido AS d 
+SELECT 'INSERT INTO sip_clase (id, id_municipio, nombre, observaciones, fechacreacion, created_at, updated_at)' ||
+  'VALUES (x, ' || mun.id || ', ''' || d.centropoblado || 
+  ''', ''Aparece en DIVIPOLA 2020'', ''2021-12-16'', ''2021-12-16'', ''2021-12-16'')' 
+  FROM divipola_oficial_2020 AS d
   JOIN sip_departamento AS dep ON
     d.coddep = dep.id_deplocal
     AND id_pais = 170
-  JOIN sip_municipio AS m ON
-    dep.id = m.id_departamento AND (d.coddep*1000+m.id_munlocal) = d.codmun  
-  WHERE d.codcp NOT IN (SELECT codcp FROM divipola_sip  UNION
-  SELECT DISTINCT sip_departamento.id_deplocal*1000000+
-      sip_municipio.id_munlocal*1000+  
-      sip_clase.id_clalocal AS codcp
-    FROM sip_departamento
-      JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-      JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-    WHERE
-      sip_departamento.id_pais=170
-      AND sip_clase.fechadeshabilitacion IS NOT NULL
-  )
-  ORDER BY d.codcp;
+  JOIN sip_municipio AS mun ON
+    dep.id = mun.id_departamento AND (d.coddep*1000+mun.id_munlocal) = d.codmun 
+  WHERE d.codcp NOT IN (
+        SELECT DISTINCT codcp
+        FROM divipola_sip as s
+) ORDER BY codcp;
 ```
 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentran 57 diferencias que se revisaron y en general se actualizan.  
+Se encuentran 5 diferencias
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
-  divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
+  divipola_sip AS s JOIN divipola_oficial_2020 AS d 
   ON s.codcp=d.codcp
   WHERE s.centropoblado != d.centropoblado
   ORDER BY s.codcp
 ;
 ```
 
-La que no se aplicaron y se reportan al DANE son:
 
 
-|Código  	|Nombre DIVIPOLA 2019	| SIP 2020 |
+|Código  	| sip2020	| Divipola2020 |
 |---------------|-----------------------|----------------|
-| 68235000 | EL CARMEN DE CHUCURI                                                     | EL CARMEN DE CHUCURÍ|
-| 94343000 | BARRANCOMINAS*                                                           | BARRANCOMINAS |
-| 13066 | 94343001 | MAPIRIPANA           | MAPIRIPANA* |
-| 94343002 | ARRECIFAL*                                                               | ARRECIFAL|
-| 94343004 | MINITAS*                                                                 | MINITAS |
+| 5129006 |   LA PRIMAVERA| LA PRIMAVERA SANTA CRUZ |
+| 13468000 | SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO | SANTA CRUZ DE MOMPOX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO |
+| 68081000| BARRANCABERMEJA | BARRANCABERMEJA, DISTRITO ESPECIAL, PORTUARIO, BIODIVERSO, INDUSTRIAL Y TURÍSTICO |
+| 76109102 | LOS LIMONES | LIMONES |
+| 94343005 | PUERTO ZANCUDO* | PUERTO ZANCUDO |
+
+
+ que se revisaron y se actualizan en sip
 
 
 ```sql
