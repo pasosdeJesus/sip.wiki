@@ -3,19 +3,16 @@ Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 201
 Puede consultar un resumen ejecutivo de los resultado, sin los detalles técnicos en  
 https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020
 
-La actualización del DIVIPOLA se concreta en dos migraciones que hacen las modificaciones a la base de datos: <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200722210144_actualiza_divipola_2019.rb>
-y <https://github.com/pasosdeJesus/sip/blob/master/db/migrate/20200723133542_deshabilita_algunos_tclase.rb>.
+La actualización del DIVIPOLA se concreta en dos migraciones que hacen las modificaciones a la base de datos: 
 
 A continuación se detalla como se hicieron esas migraciones.
 
 
 # 1. Fuente de datos
 
-Dado que el goportal DANE estaba caido, se descargó de <https://www.datos.gov.co/api/views/xaxy-8nri/rows.csv?accessType=DOWNLOAD>
+Dado que el goportal DANE ha estado fuera de servicio a final de 2021, se empleó un DIVIPOLA de Agosto de 2020 suministrado por el DANE en respuesta a derecho de petición y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/tree/main/Colombia/2020>
 
-Se hizo copia de lo descargado en:  <https://github.com/pasosdeJesus/sip/blob/datos2021/geografia/DIVIPOLA_-_C_digos_cabeceras_-_Centros_poblados.csv>
-
-Se trata de 33 departamentos, 1121 municipios y 7978 centros poblados.
+Se trata de 33 departamentos, 1121 municipios y 7884 centros poblados (94 centros poblados menos que en el DIVIPOLA 2019).
 
 Los centros poblados se organizan en columnas:
 - Código del departamento (2 dígitos puede empezar con 0)
@@ -24,29 +21,23 @@ Los centros poblados se organizan en columnas:
 - Nombre del municipio (mayúsculas)
 - Código del centro poblado (8 dígitos comenzando con los 5 del código del municipio)
 - Nombre del centro poblado (mayúsculas)
-- Sigla del tipo de centro poblado (CM, CP)
-
-En la nota al pie de este dice CM (Cabecera Municipal), CP (Centro Poblado), ANM (Área no municipalizada) --aunque no hay dato con tipo ANM.
+- Sigla del tipo de centro poblado (CM, CP).  Hay 1103 con tipo CM (Cabecera Municipal) y 6781 con tipo CP (Centro Poblado).
 
 # 2. Preparación de datos
  
 Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.
 
-De la hoja de centros poblados, las filas de centros poblados se convirtieron a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `departamento_codigo`, `departamento_nombre`, `municipio_codigo`, `municipio_nombre`, `centro_poblado_codigo`, `centro_poblado_nombre`	y `tipo`.  Se eliminó la columna con * que marcaba sólo los centros poblados de Barracominas/Guanía y se cambio el CP* por CP y el CM* por CM de ese municipio.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
+La hoja de centros poblados se convirtió a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `cod_departamento`, `departamento`, `cod_municipio`, `municipio`, `cod_centropoblado`, `centropoblado`	y `tipo_centropoblado`.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
 # 2.1. Búsqueda de errores comunes 
 
-Buscamos errores análogos a los que reportamos el año anterior (ver http://bit.ly/2OwFi9M), pero evidenciamos que ya fueron corregidos: 
+Buscamos errores análogos a unos reportados anteriormente (ver http://bit.ly/2OwFi9M y <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2019/correcciones/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf>), pero evidenciamos que ya fueron corregidos: 
 * Espacios faltantes o sobrantes antes y después de paréntesis. Sin problema.
 * Espacios faltantes o sobrantes antes y después de guion. Sin problema.
 * Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. 
 * Punto final sobrante. Sin problema
 
-Sólo resultó extraño uno que también está así en el el DIVIPOLA 2018 y que no habíamos reportado el año pasado:
-*  `76109102, EL LIMONES`  en BUENAVENTURA / VALLE DEL CAUCA.
-Por el momento lo cambiamos a `LOS LIMONES`
-
-El CSV resultante se ha dejado en https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/DIVIPOLA_2019_cp_corregido.csv
+El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/DIVIPOLA_DANE_2020_08.csv>
 
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
