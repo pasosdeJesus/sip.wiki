@@ -1,33 +1,26 @@
-Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor sip --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
+Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor [sip](https://github.com/pasosdeJesus/sip/) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
 
 Puede consultar un resumen ejecutivo de los resultado, sin los detalles técnicos en  
 https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020
 
-La actualización del DIVIPOLA se concreta en dos migraciones que hacen las modificaciones a la base de datos: 
+La actualización del DIVIPOLA se concreta en una migración que hace las modificaciones a la base de datos: 
 
-A continuación se detalla como se hicieron esas migraciones.
-
+A continuación se detalla como se hizo esa migración.
 
 # 1. Fuente de datos
 
-Dado que el goportal DANE ha estado fuera de servicio a final de 2021, se empleó un DIVIPOLA de Agosto de 2020 suministrado por el DANE en respuesta a derecho de petición y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/tree/main/Colombia/2020>
+Dado que el geoportal DANE ha estado fuera de servicio a final de 2021, se empleó un DIVIPOLA de Agosto de 2020 suministrado por el DANE en respuesta a derecho de petición de Jul.2020 y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/tree/main/Colombia/2020>
 
 Se trata de 33 departamentos, 1121 municipios y 7884 centros poblados (94 centros poblados menos que en el DIVIPOLA 2019).
 
-Los centros poblados se organizan en columnas:
-- Código del departamento (2 dígitos puede empezar con 0)
-- Nombre del Departamento (mayúsculas)
-- Código del municipio (5 dígitos empezando con los 2 del código del departamento)
-- Nombre del municipio (mayúsculas)
-- Código del centro poblado (8 dígitos comenzando con los 5 del código del municipio)
-- Nombre del centro poblado (mayúsculas)
-- Sigla del tipo de centro poblado (CM, CP).  Hay 1103 con tipo CM (Cabecera Municipal) y 6781 con tipo CP (Centro Poblado).
+Se trata de un listado de centros poblados, cada uno con código, departamento, municpio y tipo de centro poblado 
+--son 1103 con tipo CM (Cabecera Municipal) y 6781 con tipo CP (Centro Poblado).
 
 # 2. Preparación de datos
  
-Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.
+Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.  Lo consignamos aquí porque no hemos visto una publicación del DANE donde se aclare esto.
 
-La hoja de centros poblados se convirtió a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `cod_departamento`, `departamento`, `cod_municipio`, `municipio`, `cod_centropoblado`, `centropoblado`	y `tipo_centropoblado`.  Notamos que la conversión (con LibreOffice 6.3) dejó como enteros (sin los ceros iniciales) las columnas con código.
+La hoja de centros poblados se convirtió a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `cod_departamento`, `departamento`, `cod_municipio`, `municipio`, `cod_centropoblado`, `centropoblado`	y `tipo_centropoblado`.  Notamos que la conversión (con LibreOffice 7) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
 # 2.1. Búsqueda de errores comunes 
 
@@ -82,7 +75,7 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   ORDER BY 2, 4, 6 );
 ```
 
-Esta daba una cuenta de 7978 registros correspondientes a los vigentes en 2018.
+Esta daba una cuenta de 7978 registros correspondientes a los vigentes en 2019.
 
 
 # 4. Comparación de departamentos con los de sip
@@ -102,7 +95,7 @@ SELECT d.coddep FROM divipola_oficial_2019_corregido AS d
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
 ```
 
-Se compararon nombres:
+Se compararon nombres y resultaron todos iguales:
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
   JOIN divipola_oficial_2020 as d
@@ -142,7 +135,7 @@ SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
   WHERE s.municipio<>d.municipio
 ;
 ```
-Se encontraron diferencias en 2. Se propone dejar en sip el nombre que aparece en DIVIPOLA2020:
+Se encontraron diferencias en 2 nombres. Se propone dejar en sip el nombre que aparece en DIVIPOLA2020:
 
 |codmun |    sip 2020     |      divipola 2020  | sip 2021 |
 |-------|-----------------|---------------------|------|
