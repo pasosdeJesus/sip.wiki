@@ -300,8 +300,7 @@ CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
       END; $$
       LANGUAGE PLPGSQL;
 ```
-## 6.2 Centros poblados que se agregaron respecto a los conocidos por sip
-
+## 6.2 Centros poblados que se agregaron 
 Examinando los nuevos de DIVIPOLA 2020:
 ```sql
 SELECT d.codcp, d.centropoblado FROM divipola_oficial_2020 AS d
@@ -310,7 +309,7 @@ SELECT d.codcp, d.centropoblado FROM divipola_oficial_2020 AS d
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
-Encontramos 4 con nuevos códigos:
+Encontramos 4:
 
 | coddep | Departamento | codmun | Municipio | codcp | Centro Poblado | 
 -------------|----------|-------------|---------------------------|----------|---------------|
@@ -319,22 +318,7 @@ Encontramos 4 con nuevos códigos:
 |          52 | NARIÑO   |         224 | CUASPUD CARLOSAMA         | 52224001 | MACAS         |
 |          95 | GUAVIARE |           1 | SAN JOSÉ DEL GUAVIARE     | 95001046 | LA CATALINA   |
 
-Que se agregan con ayuda de:
-```sql
-SELECT 'INSERT INTO sip_clase (id, id_municipio, nombre, id_clalocal, observaciones, fechacreacion, created_at, updated_at)' ||
-  'VALUES (x, ' || mun.id || ', ''' || d.centropoblado || 
-  ''', ' || d.codcp%1000 || ', ''Aparece en DIVIPOLA 2020'', ''2021-12-16'', ''2021-12-16'', ''2021-12-16'')' 
-  FROM divipola_oficial_2020 AS d
-  JOIN sip_departamento AS dep ON
-    d.coddep = dep.id_deplocal
-    AND id_pais = 170
-  JOIN sip_municipio AS mun ON
-    dep.id = mun.id_departamento AND (d.coddep*1000+mun.id_munlocal) = d.codmun 
-  WHERE d.codcp NOT IN (
-        SELECT DISTINCT codcp
-        FROM divipola_sip as s
-) ORDER BY codcp;
-```
+De estos, ya estaban en sip MORALES Y MACAS con  códigos internos 2197 y 8117. Sus códigos DIVIPOLA son los mismos y según el comentario fueron deshabilitados por el DIVIPOLA 2018.
 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
