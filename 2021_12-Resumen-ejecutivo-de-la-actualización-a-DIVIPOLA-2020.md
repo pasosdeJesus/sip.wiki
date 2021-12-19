@@ -2,6 +2,7 @@ Respecto al DIVIPOLA 2019 las novedades en el DIVIPOLA 2020 publicado por el DAN
 
 * El municipio SANTA CRUZ DE MOMPÓX en BOLÍVAR pierde la tilde y pasa a ser SANTA CRUZ DE MOMPOX
 * Se añaden 4 centros poblados, 2 de los cuales estaban en el DIVIPOLA 2017 pero habían sido retirados por el DIVIPOLA 2018 (preservan los códigos que tenían en el DIVIPOLA 2018):
+
 | coddep | Departamento | codmun | Municipio | codcp | Centro Poblado | Estaba en DIVIPOLA 2017 |
 -------------|----------|-------------|---------------------------|----------|---------------|---|
 |          19 | CAUCA    |         142 | CALOTO                    | 19142051 | MORALES       | SI |
@@ -10,6 +11,7 @@ Respecto al DIVIPOLA 2019 las novedades en el DIVIPOLA 2020 publicado por el DAN
 |          95 | GUAVIARE |           1 | SAN JOSÉ DEL GUAVIARE     | 95001046 | LA CATALINA   | |
 
 * Se corrige el nombre de 5 centros poblados:
+
 |Código  	| DIVIPOLA 2019	| DIVIPOLA 2020 |
 |---------------|-----------------------|----------------|
 | 5129006 |   LA PRIMAVERA| LA PRIMAVERA SANTA CRUZ |
