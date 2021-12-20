@@ -122,3 +122,6 @@ Respecto al DIVIPOLA 2019 las novedades en el DIVIPOLA 2020 publicado por el DAN
 | 97001001 | VAUPÉS             | MITÚ                    | BOCAS DE QUERARÍ|
 | 97001003 | VAUPÉS             | MITÚ                    | MACUANA|
 | 97001004 | VAUPÉS             | MITÚ                    | TRINIDAD DEL TIQUIÉ|
+
+
+Puede verse en detalle como se implementó el cambio en sip en https://github.com/pasosdeJesus/sip/wiki/2021_12-Actualizaci%C3%B3n-a-DIVIPOLA-2020
