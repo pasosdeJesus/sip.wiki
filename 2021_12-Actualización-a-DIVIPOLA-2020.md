@@ -1,11 +1,20 @@
-Describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor [sip](https://github.com/pasosdeJesus/sip/) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.   
+Si ha desarrollado un motor o una aplicación sobre sip, para realizar esta actualización en la base de datos de su aplicación
+basta que actualice gemas y que corra migraciones:
+```
+bundle update; bundle
+bin/rails db:migrate
+```
 
-Puede consultar un resumen ejecutivo de los resultado, sin los detalles técnicos en  
-https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020
+En este documento, describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor [sip](<https://github.com/pasosdeJesus/sip/>) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.
 
-La actualización del DIVIPOLA se concreta en una migración que hace las modificaciones a la base de datos: 
+Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOLA 2019 a DIVIPOLA 2020 puede consultar un resumen ejecutivo en  
+<https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020>
 
-A continuación se detalla como se hizo esa migración.
+En sip la actualización del DIVIPOLA se concreta en:
+1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/20211216125250_divipola2020.rb>
+2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/5fa1165e82482fc83e4efa5cec3fd1497d6c2056).
+
+La edición 2020 del DIVIPOLA respecto al 2019 tuvo menos cambios y más simples que los de la edición 2019 respecto al 2018 (ver <https://github.com/pasosdeJesus/sip/wiki/2020_08-Actualizaci%C3%B3n-a-DIVIPOLA-2019> ).
 
 # 1. Fuente de datos
 
@@ -362,3 +371,4 @@ SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM
 
 Se aplica la migración completa y se vuelven a ejecutar las comparaciones de este documento para asegurar (1) que la cantidad de departamentos, municipios y centros poblados es la misma, (2) que no hay cambio en los códigos y (3) que los cambios en nombres son intencionales, (4) que no hay diferencia en los tipos de centro poblados.
 
+# 8. 
