@@ -25,6 +25,37 @@ A. Actualización de lo que correo al lado del servidor
         require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
         require "bootsnap/setup" # Acelerar tiempo de arranque dejando en colchón operaciones costosas                                                   
         $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
-
+* Cambiar versión en `lib/motor/version.rb`
+* En test/dummy/config/application.rb cambiar config_defaults por 7.0 y agregar g add test/dummy/config/initializers/new_framework_defaults_7_0.rb
 
 B. Actualización de lo que corre al lado del cliente
+
+* En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`
+* `g rm -rf test/dummy/config/webpack*`
+* `mkdir test/dummy/app/assets/builds/; touch test/dummy/app/assets/builds/.mantiene; git add test/dummy/app/assets/builds/.mantiene`
+* Agregar `test/dummy/app/assets/builds/` a `.gitignore`
+* Cambiar `test/dummy/app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
+```
+//= link_tree ../images
+//= link_directory ../javascripts .js
+//= link_directory ../stylesheets .css
+//= link_directory ../../../node_modules/chosen-js .png
+
+//= link application.css
+//= link_tree ../builds
+```
+* `git mv test/dummy/app/assets/javascripts/application.js test/dummy/app/assets/javascripts/recursos_globales.js`
+* `git mv test/dummy/app/packs/entrypoints test/dummy/app/javascript`
+* Editar `test/dummy/app/javascript/application.js` para quitar import expose_loader e import de jquery-ui y reemplazar por:
+```
+import './jquery'
+import 'jquery-ui'
+```
+* Crear `test/dummy/app/javascript/jquery.js` para que sea:
+```
+import jquery from 'jquery';                                                     
+window.jQuery = jquery;                                                          
+window.$ = jquery;     
+```
+* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `test/dummy/app/javascript/jquery.js`
+
