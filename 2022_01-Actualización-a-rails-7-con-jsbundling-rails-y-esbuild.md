@@ -8,8 +8,9 @@ Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` y anota
 1. Convertir coffeescript a Javascript
 2. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elmento `datalist` en HTML5.
-    * 2.2 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
-    * 2.3 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
+    * 2.2 Cambiar uso de `cooccon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo+actioncable
+    * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
+    * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
 
 Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes:
 
