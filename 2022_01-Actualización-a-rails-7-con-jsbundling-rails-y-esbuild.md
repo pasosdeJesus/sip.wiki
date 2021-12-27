@@ -14,25 +14,31 @@ Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` y anota
 
 Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes:
 
-A. Actualización de lo que correo al lado del servidor
+A. Actualización de lo que corre al lado del servidor
 
-* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`
-* En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
-* En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: false`. Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
-* Buscar `require_dependency` y cambiar por `require`. Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
+* Emplear rama `rails7`
+* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Ejecutar `bundle update; bundle`
+* Cambiar versión en `lib/motor/version.rb`
+* Cambiar en fuentes lo que requiere cambios en rails 7 al lado del servidor
+  * En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
+  * En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: false`. 
+    Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
+  * Buscar `require_dependency` y cambiar por `require`. 
+    Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
 * Ejecutar `bin/rails app:update`. Tras esto, en motores se deja en `config/boot.rb`:
 
         ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../../../Gemfile", __dir__)
         require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
         require "bootsnap/setup" # Acelerar tiempo de arranque dejando en colchón operaciones costosas                                                   
         $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
-* Cambiar versión en `lib/motor/version.rb`
-* En test/dummy/config/application.rb cambiar confi.load_defaults por 7.0 y agregar 
+* En `test/dummy/config/application.rb` cambiar `config.load_defaults` por 7.0 y agregar 
   `g add test/dummy/config/initializers/new_framework_defaults_7_0.rb`
+* Verificar que pasan pruebas de regresión con minitest
+
 
 B. Actualización de lo que corre al lado del cliente
 
-* En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`. Ejecutar bundle
+* En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`. Ejecutar `bundle update; bundle`
 * En `test/dummy/package.json` quitar toda referencia a `webpacker` y `webpack` y agregar
 ```
 "scripts": {
