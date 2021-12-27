@@ -19,8 +19,12 @@ A. Actualización de lo que correo al lado del servidor
 * En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
 * En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: false`. Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
 * Buscar `require_dependency` y cambiar por `require`. Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
-* Ejecutar `bin/rails app:update`
+* Ejecutar `bin/rails app:update`. Tras esto, en motores se deja en `config/boot.rb`:
 
+        ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../../../Gemfile", __dir__)
+        require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
+        require "bootsnap/setup" # Acelerar tiempo de arranque dejando en colchón operaciones costosas                                                   
+        $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
 
 
 B. Actualización de lo que corre al lado del cliente
