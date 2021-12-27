@@ -25,7 +25,7 @@ A. Actualización de lo que corre al lado del servidor
     Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
   * Buscar `require_dependency` y cambiar por `require`. 
     Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
-* Ejecutar `bin/rails app:update`. Tras esto, en motores se deja en `config/boot.rb`:
+* Ejecutar `bin/rails app:update`. Tras esto, si es un motor, en `test/dummy/config/boot.rb` dejar:
 
         ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../../../Gemfile", __dir__)
         require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
@@ -33,7 +33,7 @@ A. Actualización de lo que corre al lado del servidor
         $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
 * En directorio de aplicación `config/application.rb` cambiar `config.load_defaults` por 7.0 y agregar 
   `g add config/initializers/new_framework_defaults_7_0.rb`
-* Verificar que pasan pruebas de regresión con minitest
+* Verificar que pasan pruebas de regresión con `minitest`
 
 
 B. Actualización de lo que corre al lado del cliente
@@ -64,7 +64,7 @@ B. Actualización de lo que corre al lado del cliente
 * Editar `app/javascript/application.js` para quitar import expose_loader e import de jquery-ui y reemplazar por:
 ```
 import './jquery'
-import 'jquery-ui'
+import '../../vendor/assets/javascripts/jquery-ui'   
 ```
 * Crear `app/javascript/jquery.js` para que sea:
 ```
@@ -72,6 +72,6 @@ import jquery from 'jquery';
 window.jQuery = jquery;                                                          
 window.$ = jquery;     
 ```
-* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `app/javascript/jquery.js`
+* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `vendor/assets/javascripts/jquery-ui.js`
 * Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
 * Si es el caso ejecutar en modo de ensayo/producción
