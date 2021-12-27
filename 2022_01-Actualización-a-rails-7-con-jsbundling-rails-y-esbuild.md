@@ -73,4 +73,5 @@ window.jQuery = jquery;
 window.$ = jquery;     
 ```
 * De la distribución de `jquery-ui` copiar `jquery-ui.js` en `test/dummy/app/javascript/jquery.js`
-
+* Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
+* Si es el caso ejecutar en modo de ensayo/producción
