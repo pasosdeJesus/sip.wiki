@@ -31,25 +31,25 @@ A. Actualización de lo que corre al lado del servidor
         require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
         require "bootsnap/setup" # Acelerar tiempo de arranque dejando en colchón operaciones costosas                                                   
         $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
-* En `test/dummy/config/application.rb` cambiar `config.load_defaults` por 7.0 y agregar 
-  `g add test/dummy/config/initializers/new_framework_defaults_7_0.rb`
+* En directorio de aplicación `config/application.rb` cambiar `config.load_defaults` por 7.0 y agregar 
+  `g add config/initializers/new_framework_defaults_7_0.rb`
 * Verificar que pasan pruebas de regresión con minitest
 
 
 B. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`. Ejecutar `bundle update; bundle`
-* En `test/dummy/package.json` quitar toda referencia a `webpacker` y `webpack` y agregar
+* En directorio de aplicación `package.json` quitar toda referencia a `webpacker` y `webpack` y agregar
 ```
 "scripts": {
   "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds"
 }
 ```
 * Correr `yarn add esbuild`. 
-* `git rm -rf test/dummy/config/webpack*`
-* `mkdir test/dummy/app/assets/builds/; touch test/dummy/app/assets/builds/.mantiene; git add test/dummy/app/assets/builds/.mantiene`
-* Agregar `test/dummy/app/assets/builds/` a `.gitignore`
-* Cambiar `test/dummy/app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
+* `git rm -rf config/webpack*`
+* `mkdir app/assets/builds/; touch app/assets/builds/.mantiene; git add app/assets/builds/.mantiene`
+* Agregar `app/assets/builds/` a `.gitignore`
+* Cambiar `app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
 ```
 //= link_tree ../images
 //= link_directory ../javascripts .js
@@ -59,19 +59,19 @@ B. Actualización de lo que corre al lado del cliente
 //= link application.css
 //= link_tree ../builds
 ```
-* `git mv test/dummy/app/assets/javascripts/application.js test/dummy/app/assets/javascripts/recursos_globales.js`
-* `git mv test/dummy/app/packs/entrypoints test/dummy/app/javascript`
-* Editar `test/dummy/app/javascript/application.js` para quitar import expose_loader e import de jquery-ui y reemplazar por:
+* `git mv app/assets/javascripts/application.js app/assets/javascripts/recursos_globales.js`
+* `git mv app/packs/entrypoints app/javascript`
+* Editar `app/javascript/application.js` para quitar import expose_loader e import de jquery-ui y reemplazar por:
 ```
 import './jquery'
 import 'jquery-ui'
 ```
-* Crear `test/dummy/app/javascript/jquery.js` para que sea:
+* Crear `app/javascript/jquery.js` para que sea:
 ```
 import jquery from 'jquery';                                                     
 window.jQuery = jquery;                                                          
 window.$ = jquery;     
 ```
-* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `test/dummy/app/javascript/jquery.js`
+* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `app/javascript/jquery.js`
 * Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
 * Si es el caso ejecutar en modo de ensayo/producción
