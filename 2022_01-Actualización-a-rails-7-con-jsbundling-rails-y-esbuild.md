@@ -17,7 +17,7 @@ A. Actualización de lo que correo al lado del servidor
 
 * Gemas: En `Gemfile` actualizar rails a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`
 * En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
-* En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: true`. Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
+* En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: false`. Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
 * Buscar `require_dependency` y cambiar por `require`. Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
 * Ejecutar `bin/rails app:update`
 
