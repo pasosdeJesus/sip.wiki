@@ -31,7 +31,7 @@ A. Actualización de lo que correo al lado del servidor
 B. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`
-* `g rm -rf test/dummy/config/webpack*`
+* `git rm -rf test/dummy/config/webpack*`
 * `mkdir test/dummy/app/assets/builds/; touch test/dummy/app/assets/builds/.mantiene; git add test/dummy/app/assets/builds/.mantiene`
 * Agregar `test/dummy/app/assets/builds/` a `.gitignore`
 * Cambiar `test/dummy/app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
