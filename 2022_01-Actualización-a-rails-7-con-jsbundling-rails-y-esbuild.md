@@ -46,7 +46,7 @@ B. Actualización de lo que corre al lado del cliente
 }
 ```
 * Correr `yarn add esbuild`. 
-* `git rm -rf config/webpack*`
+* `git rm -rf config/webpack* public/packs`
 * `mkdir app/assets/builds/; touch app/assets/builds/.mantiene; git add app/assets/builds/.mantiene`
 * Agregar `app/assets/builds/` a `.gitignore`
 * Cambiar `app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
