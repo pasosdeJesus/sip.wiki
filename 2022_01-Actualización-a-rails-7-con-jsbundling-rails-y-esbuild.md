@@ -39,7 +39,7 @@ A. Actualización de lo que corre al lado del servidor
 B. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`. Ejecutar `bundle update; bundle`
-* En directorio de aplicación `package.json` quitar toda referencia a `webpacker` y `webpack` y agregar
+* En directorio de aplicación `package.json` quitar toda referencia a `webpacker`, `webpack` y `expose-loader` y agregar
 ```
 "scripts": {
   "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds"
