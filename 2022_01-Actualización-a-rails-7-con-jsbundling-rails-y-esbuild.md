@@ -12,9 +12,9 @@ Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` y anota
     * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
 
-Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes:
+Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
-A. Actualización de lo que corre al lado del servidor
+# A. Actualización de lo que corre al lado del servidor
 
 * Emplear rama `rails7`
 * Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Ejecutar `bundle update; bundle`
@@ -36,7 +36,7 @@ A. Actualización de lo que corre al lado del servidor
 * Verificar que pasan pruebas de regresión con `minitest`
 
 
-B. Actualización de lo que corre al lado del cliente
+# B. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y agregar `sprockets-rails` y `jsbundling-rails`. Ejecutar `bundle update; bundle`
 * En directorio de aplicación `package.json` quitar toda referencia a `webpacker`, `webpack` y `expose-loader` y agregar
