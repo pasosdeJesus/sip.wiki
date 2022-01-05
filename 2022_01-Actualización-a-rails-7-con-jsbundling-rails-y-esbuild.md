@@ -64,7 +64,7 @@ Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transit
 * Editar `app/javascript/application.js` para quitar `import expose_loader...` e `import` de `jquery-ui` para reemplazar por:
 ```
 import './jquery'
-import '../../vendor/recursos/javascripts/jquery-ui'   
+import '../../vendedor/recursos/javascripts/jquery-ui'   
 ```
 * Crear `app/javascript/jquery.js` para que sea:
 ```
@@ -72,6 +72,6 @@ import jquery from 'jquery';
 window.jQuery = jquery;                                                          
 window.$ = jquery;     
 ```
-* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `vendor/recursos/javascripts/jquery-ui.js`
+* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `vendedor/recursos/javascripts/jquery-ui.js`
 * Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
 * Si es el caso ejecutar en modo de ensayo/producción
