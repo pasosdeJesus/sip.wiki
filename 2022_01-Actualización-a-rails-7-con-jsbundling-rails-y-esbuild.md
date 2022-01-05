@@ -61,7 +61,7 @@ Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transit
 ```
 * `git mv app/assets/javascripts/application.js app/assets/javascripts/recursos_globales.js`
 * `git mv app/packs/entrypoints app/javascript`
-* Editar `app/javascript/application.js` para quitar import expose_loader e import de jquery-ui y reemplazar por:
+* Editar `app/javascript/application.js` para quitar `import expose_loader...` e `import` de `jquery-ui` para reemplazar por:
 ```
 import './jquery'
 import '../../vendor/recursos/javascripts/jquery-ui'   
