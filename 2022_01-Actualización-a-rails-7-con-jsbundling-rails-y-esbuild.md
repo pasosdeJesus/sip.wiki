@@ -17,7 +17,7 @@ Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transit
 # A. Actualización de lo que corre al lado del servidor
 
 * Emplear rama `rails7`
-* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Ejecutar `bundle update; bundle`
+* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
 * Cambiar versión en `lib/motor/version.rb`
 * Cambiar en fuentes lo que requiere cambios en rails 7 al lado del servidor
   * En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
