@@ -11,7 +11,7 @@ Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` y anota
     * 2.2 Cambiar uso de `cooccon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo+actioncable
     * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
-3. En lo nuevo que se haga evitar jQuery
+3. En lo nuevo que se haga evitar jQuery.  
 
 Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
