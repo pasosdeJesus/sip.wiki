@@ -2,26 +2,31 @@ Nos pareció importante:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
 * Experimentar con importmaps.  Encontramos que el transito a este requiere bastante esfuerzo en cambios (no soporta coffeescript y la mayoría de motores usan este lenguaje). 
 * Encontrar una solución intermedia que permita: 
-  * Emplear módulos, ES6, Turbo, mrujs y Stimulus de manera que se facilite migrar lo existente en CoffeScript y jQuery
-  * En lo posible seguir distribuyendo Javascript de motores a aplicación mediante sprockets que nos parece simplifica respecto a publicar paquetes npm.
-  * Seguir usando lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery) y que queremos ir convirtiendo paulatinamente
+  * Emplear módulos, ES6, Turbo, mrujs y Stimulus de manera que se facilite migrar a esas tecnologías lo existente en CoffeScript y jQuery
+  * En lo posible seguir distribuyendo Javascript de motores a aplicación mediante sprockets que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
+  * Para migrar paulatinamente, seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
 
-Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` y anotamos varios componentes que deben irse cambiando para simplificar el transito a importmaps en sip y otros motores y aplicaciones que dependen de este:
+Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild`, así como añadir mrujs, turbo y stimulus y anotamos varios componentes que deben irse cambiando para simplificar el transito a importmaps en sip y otros motores y aplicaciones que dependen de este:
 
 1. Convertir coffeescript a Javascript
 2. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elemento `datalist` en HTML5.
-    * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo+actioncable
+    * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo
     * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
-    * 2.5 Cambiar $.ajax, $.post y demás por fetch --que es más complejo de lo esperado requiriendo cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
+    * 2.5 Cambiar $.ajax, $.post y demás por fetch --que es más complejo de lo esperado, pudiendo requerir cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
+    * 2.6 En controladores cambiar uso de format.js con uno de los siguientes:
+      * turbo
+      * El fetch de mrujs (que en lo investigado hasta ahora requiere cambiar forma de manejar parámetros en controladores) o
+      * El envio de formularios que tienen data-remote=true por parte de mrujs.
 
 3. En lo nuevo que se haga:
   * Evitar jQuery
   * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
-  * En el caso de motores agregar `babel-transpiler` y agregar como módulo en `app/javascript/motor_es6.es6` que posiblemente facilitará futuro empaquetamiento npm
+  * En el caso de motores agregar `babel-transpiler` y agregar como módulo en `app/javascript/motor_es6.es6` que posiblemente facilitará futuro paso a app/javascript o empaquetamiento npm
   * Usar `jsbundling-rails` con `esbuild`
   * Usar `turbo-rails` y quitar `turbolinks` pasando de turbolinks a turbo los eventos
+  * Agregar `stimulus-rails` para asegurar que no presenta conflictos
 
 Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
