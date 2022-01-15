@@ -1,4 +1,4 @@
-# Experimento para transito a rails7
+# 1. Experimento para transito a rails7
 
 Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo son muchas opciones mutuamente excluyentes por lo que experimentamos con:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
@@ -9,7 +9,7 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 * Seguir distribuyendo javascript de motores a aplicaciones mediante sprockets (que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
 * Pruebas al sistema con cuprite
 
-# Conclusiones de los experimentos:
+# 2. Conclusiones de los experimentos:
 
 * Importmaps: es un objetivo a largo plazo interesante, pero requiere bastante esfuerzo en cambios (no soporta coffeescript y la mayoría de motores usan este lenguaje). 
 * En lugar de webpacker, encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` --posteriormente encontramos esa recomendación en <https://noelrappin.com/blog/2021/09/rails-7-and-javascript/>
@@ -22,7 +22,7 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
   * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
-# Ruta de acción recomendada
+# 3. Ruta de acción recomendada
 
 1. En lo existente pasar a rails7 con las opciones elegidas tras experimentación
   * Cambiar `webpacker` por `jsbundling-rails` + `esbuild` (que es efectivamente rápido y liviano)
@@ -51,11 +51,11 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 
 4. Convertir coffeescript a Javascript
 
-# Detalle de actualización a rails7 con opciones elegidas tras experimentación
+# 4. Detalle de actualización a rails7 con opciones elegidas tras experimentación
 
 Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
-## A. Actualización de lo que corre al lado del servidor
+## 4.1. Actualización de lo que corre al lado del servidor
 
 * Emplear rama `rails7`
 * Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
@@ -77,7 +77,7 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
 * Verificar que pasan pruebas de regresión con `minitest`
 
 
-## B. Actualización de lo que corre al lado del cliente
+## 4.2. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y `turbolinks` y agregar `babel-transpiler`, `jsbundling-rails`, `sprockets-rails` y `turbo-rails`. Ejecutar `bundle update; bundle`
 * En directorio de aplicación `package.json` quitar toda referencia a `webpacker`, `webpack` y `expose-loader` y agregar
