@@ -2,7 +2,8 @@
 
 Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo son muchas opciones mutuamente excluyentes por lo que experimentamos con:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
-* Importmaps
+  * Importmaps
+  * `jsbundling-rails` y `esbuild`
 * mrujs como remplazo a @rails/ujs  (a futuro sería interesante experimentar con StimulusReflex)
 * Módulos y más ES6
 * Turbo y Stimulus
@@ -21,6 +22,8 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
   * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
   * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
+
+Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema meta-request es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).
 
 # 3. Ruta de acción recomendada
 
