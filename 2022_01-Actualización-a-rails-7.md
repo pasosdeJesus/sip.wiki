@@ -1,14 +1,37 @@
-Nos pareció importante:
+Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo da muchas opciones mutuamente excluyentes, experimentamos con:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
-* Experimentar con importmaps.  Encontramos que el transito a este requiere bastante esfuerzo en cambios (no soporta coffeescript y la mayoría de motores usan este lenguaje). 
-* Encontrar una solución intermedia que permita: 
-  * Emplear módulos, ES6, Turbo, mrujs y Stimulus de manera que se facilite migrar a esas tecnologías lo existente en CoffeScript y jQuery
-  * En lo posible seguir distribuyendo Javascript de motores a aplicación mediante sprockets que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
-  * Para migrar paulatinamente, seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
+* Importmaps. 
+* mrujs como remplazo a @rails/ujs  (a futuro sería interesante experimentar con StimulusReflex)
+* Módulos y más ES6
+* Turbo y Stimulus
+* Seguir distribuyendo javascript de motores a aplicaciones mediante sprockets (que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
+* Pruebas al sistema con cuprite
 
-Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild`, así como añadir mrujs, turbo y stimulus y anotamos varios componentes que deben irse cambiando para simplificar el transito a importmaps en sip y otros motores y aplicaciones que dependen de este:
+Como resultados de los experimentos:
+* Importmaps: es un objetivo a largo plazo interesante, pero requiere bastante esfuerzo en cambios (no soporta coffeescript y la mayoría de motores usan este lenguaje). 
+* En lugar de webpacker, encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` --posteriormente encontramos esa recomendación en https://noelrappin.com/blog/2021/09/rails-7-and-javascript/.
+* mrujs: aunque es interesante y se avanzó por el momento descartamos su uso (ver https://github.com/pasosdeJesus/sivel2_gen/issues/647)
+* Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado) e ir migrando paulatinamente
+* stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
+* Módulos y ES6: resultó posible usarlo con sprockets 4, junto con ayudas para generar mapas usables por navegador.
+* Continuar usando sprockets es importante para:
+  * Migrar paulatinamente, seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
+  * Ir organizando lo que vale la pena publicar como paquete npm y módulo.
+* cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
-1. Convertir coffeescript a Javascript
+
+Como ruta de acción recomendamos:
+
+1. En lo nuevo que se haga:
+  * Evitar jQuery
+  * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
+  * En el caso de motores agregar nuevas funcionalidad como módulo en `app/javascript/motor_es6.es6` para facilitar futuro paso a `app/javascript` o empaquetamiento npm
+  * Usar `jsbundling-rails` con `esbuild`
+  * Usar `turbo-rails` y quitar `turbolinks` pasando de turbolinks a turbo los eventos
+  * Agregar `stimulus-rails` 
+  * Usar `gridstack` como módulo (y no con sprockets)
+  * Agregar `cuprite` y al menos una prueba al sistema de ingreso
+
 2. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elemento `datalist` en HTML5.
     * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo
@@ -21,14 +44,7 @@ Encontramos viable el transito y uso de `jsbundling-rails` con `esbuild`, así c
       * El envio de formularios que tienen data-remote=true por parte de mrujs.
     * 2.7 Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post.  Pero sería mejor usar fetch.
     * 2.8 El envio automático de formularios con remote=true que antes se hacía con @rails/ujs ahora se hace con mrujs que ya no soporta script.
-
-3. En lo nuevo que se haga:
-  * Evitar jQuery
-  * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
-  * En el caso de motores agregar `babel-transpiler` y agregar como módulo en `app/javascript/motor_es6.es6` que posiblemente facilitará futuro paso a app/javascript o empaquetamiento npm
-  * Usar `jsbundling-rails` con `esbuild`
-  * Usar `turbo-rails` y quitar `turbolinks` pasando de turbolinks a turbo los eventos
-  * Agregar `stimulus-rails` para asegurar que no presenta conflictos
+2. Convertir coffeescript a Javascript
 
 Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
