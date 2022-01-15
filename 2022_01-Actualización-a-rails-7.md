@@ -23,7 +23,7 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
   * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
-Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema meta-request es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).
+Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema `meta-request` (al menos hasta su versión 0.7.3) es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).  El soporte de la comunidad rails ha sido efectivo.  
 
 # 3. Ruta de acción recomendada
 
