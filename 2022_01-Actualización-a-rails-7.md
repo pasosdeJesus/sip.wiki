@@ -1,38 +1,42 @@
-Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo da muchas opciones mutuamente excluyentes, experimentamos con:
+# Experimento para transito a rails7
+
+Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo son muchas opciones mutuamente excluyentes por lo que experimentamos con:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
-* Importmaps. 
+* Importmaps
 * mrujs como remplazo a @rails/ujs  (a futuro sería interesante experimentar con StimulusReflex)
 * Módulos y más ES6
 * Turbo y Stimulus
 * Seguir distribuyendo javascript de motores a aplicaciones mediante sprockets (que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
 * Pruebas al sistema con cuprite
 
-Como resultados de los experimentos:
+# Conclusiones de los experimentos:
+
 * Importmaps: es un objetivo a largo plazo interesante, pero requiere bastante esfuerzo en cambios (no soporta coffeescript y la mayoría de motores usan este lenguaje). 
-* En lugar de webpacker, encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` --posteriormente encontramos esa recomendación en https://noelrappin.com/blog/2021/09/rails-7-and-javascript/.
+* En lugar de webpacker, encontramos viable el transito y uso de `jsbundling-rails` con `esbuild` --posteriormente encontramos esa recomendación en <https://noelrappin.com/blog/2021/09/rails-7-and-javascript/>
 * mrujs: aunque es interesante y se avanzó por el momento descartamos su uso (ver https://github.com/pasosdeJesus/sivel2_gen/issues/647)
 * Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado) e ir migrando paulatinamente
 * stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
-* Módulos y ES6: resultó posible usarlo con sprockets 4, junto con ayudas para generar mapas usables por navegador.
+* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con trucos para generar mapas usables por navegador.
 * Continuar usando sprockets es importante para:
-  * Migrar paulatinamente, seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
-  * Ir organizando lo que vale la pena publicar como paquete npm y módulo.
+  * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
+  * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
+# Ruta de acción recomendada
 
-Como ruta de acción recomendamos:
+1. En lo existente pasar a rails7 con las opciones elegidas tras experimentación
+  * Cambiar `webpacker` por `jsbundling-rails` + `esbuild` (que es efectivamente rápido y liviano)
+  * Agregar gema y paquete `turbo-rails` y quitar `turbolinks` pasando eventos y atributos de `turbolinks` a `turbo`
+  * Agregar gema `stimulus-rails` 
+  * Usar `gridstack` como módulo (y no mediante sprockets)
+  * Agregar gema `cuprite` y al menos una prueba al sistema de ingreso
 
-1. En lo nuevo que se haga:
-  * Evitar jQuery
+2. En lo nuevo que se haga:
+  * Evitar jQuery y coffescript
   * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
-  * En el caso de motores agregar nuevas funcionalidad como módulo en `app/javascript/motor_es6.es6` para facilitar futuro paso a `app/javascript` o empaquetamiento npm
-  * Usar `jsbundling-rails` con `esbuild`
-  * Usar `turbo-rails` y quitar `turbolinks` pasando de turbolinks a turbo los eventos
-  * Agregar `stimulus-rails` 
-  * Usar `gridstack` como módulo (y no con sprockets)
-  * Agregar `cuprite` y al menos una prueba al sistema de ingreso
+  * En el caso de motores agregar nuevas funcionalidad como módulo y con sintaxis y opciones moderna (e.g promesas) en `app/javascript/motor_es6.es6` para facilitar futuro paso a `app/javascript` o empaquetamiento npm
 
-2. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
+3. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elemento `datalist` en HTML5.
     * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo
     * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
@@ -44,11 +48,14 @@ Como ruta de acción recomendamos:
       * El envio de formularios que tienen data-remote=true por parte de mrujs.
     * 2.7 Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post.  Pero sería mejor usar fetch.
     * 2.8 El envio automático de formularios con remote=true que antes se hacía con @rails/ujs ahora se hace con mrujs que ya no soporta script.
-2. Convertir coffeescript a Javascript
 
-Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
+4. Convertir coffeescript a Javascript
 
-# A. Actualización de lo que corre al lado del servidor
+# Detalle de actualización a rails7 con opciones elegidas tras experimentación
+
+Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
+
+## A. Actualización de lo que corre al lado del servidor
 
 * Emplear rama `rails7`
 * Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
@@ -70,7 +77,7 @@ Por lo pronto para actualizar a rails7 nos ha resultado útil dividir el transit
 * Verificar que pasan pruebas de regresión con `minitest`
 
 
-# B. Actualización de lo que corre al lado del cliente
+## B. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y `turbolinks` y agregar `babel-transpiler`, `jsbundling-rails`, `sprockets-rails` y `turbo-rails`. Ejecutar `bundle update; bundle`
 * En directorio de aplicación `package.json` quitar toda referencia a `webpacker`, `webpack` y `expose-loader` y agregar
