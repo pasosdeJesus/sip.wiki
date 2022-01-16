@@ -142,3 +142,35 @@ window.$ = jquery;
 
 
 ## 4.3 Pruebas al sistema con cuprite
+
+* En grupo de gemas `:test` agregar
+ 
+        gem 'cuprite'
+* Crear directorio `test/system`
+* Crear archivo de configuración `test/application_system_test_case` con:
+```
+require "test_helper"                                                            
+require "capybara/cuprite"                                                       
+                                                                                 
+class ApplicationSystemTestCase < ActionDispatch::SystemTestCase                 
+  Capybara.javascript_driver = :cuprite                                          
+  Capybara.register_driver(:cuprite) do |app|                                    
+    Capybara::Cuprite::Driver.new(app, window_size: [1200, 800])                 
+  end                                                                            
+                                                                                 
+  driven_by :cuprite                                                             
+end   
+```
+* Crear una primera prueba por ejemplo de ingreso al sistema en `test/system/iniciar_sesion_test.rb` con:
+```
+require "application_system_test_case"                                           
+                                                                                 
+class IniciarSesionTest < ApplicationSystemTestCase                              
+                                                                                 
+  test "iniciar sesión" do                                                       
+    Sip::CapybaraHelper.iniciar_sesion(                                          
+      self, Rails.configuration.relative_url_root, 'usuario', 'clave')        
+  end                                                                            
+                                                                                 
+end         
+```
