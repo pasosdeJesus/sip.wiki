@@ -18,7 +18,7 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 * Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado, ver ) e ir migrando paulatinamente
 * stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
 * Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con trucos para generar mapas usables por navegador.
-* Continuar usando sprockets es importante para:
+* Continuar usando sprockets unificado en `app/assets/javascripts/recursos_globales.js`,  es importante para:
   * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
   * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
@@ -32,6 +32,7 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
   * Agregar gema y paquete `turbo-rails` y quitar `turbolinks` pasando eventos y atributos de `turbolinks` a `turbo`
   * Agregar gema `stimulus-rails` 
   * Usar `gridstack` como módulo (y no mediante sprockets)
+  * Reconfigurar javascript centralizando lo manejado por esbuild en `app/javascript/application.js` y lo del espacio global manejado por sprockets en `app/assets/javascripts/recursos_globales.js`
   * Agregar gema `cuprite` y al menos una prueba al sistema de ingreso
 
 2. En lo nuevo que se haga:
@@ -60,23 +61,21 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
 
 ## 4.1. Actualización de lo que corre al lado del servidor
 
-* Emplear rama `rails7`
-* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
+* Emplear rama `rails7esjs`
+* Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7esjs`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
 * Cambiar versión en `lib/motor/version.rb`
 * Cambiar en fuentes lo que requiere cambios en rails 7 al lado del servidor
   * En `bin/gc.sh` actualizar `db:structure:dump` por `db:schema:dump`
   * En modelos en relaciones `belongs_to` que no tienen `optional` agregar `optional: false`. 
     Ayuda: `find . -name "*rb" -exec grep -l "belongs_to" {} ';'`
-  * Buscar `require_dependency` y cambiar por `require`. 
-    Ayuda: `find . -name "*rb" -exec grep -l "require_dependency" {} ';'`
 * Ejecutar `bin/rails app:update`. Tras esto, si es un motor, en `test/dummy/config/boot.rb` dejar:
 
         ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../../../Gemfile", __dir__)
         require "bundler/setup" # Configurar gemas listadas en Gemfile                                  
         require "bootsnap/setup" # Acelerar tiempo de arranque dejando en colchón operaciones costosas                                                   
         $LOAD_PATH.unshift File.expand_path('../../../../lib', __FILE__)  
-* En directorio de aplicación `config/application.rb` cambiar `config.load_defaults` por 7.0 y agregar 
-  `g add config/initializers/new_framework_defaults_7_0.rb`
+* En directorio de aplicación `config/application.rb` cambiar `config.load_defaults` por 7.0 y ejecutar
+  `git add config/initializers/new_framework_defaults_7_0.rb`
 * Verificar que pasan pruebas de regresión con `minitest`
 
 
@@ -89,11 +88,14 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
   "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds"
 }
 ```
-* Correr `yarn add esbuild`. 
-* `git rm -rf config/webpack* public/packs`
-* `mkdir app/assets/builds/; touch app/assets/builds/.mantiene; git add app/assets/builds/.mantiene`
-* Agregar `app/assets/builds/` a `.gitignore`
-* Cambiar `app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
+* Correr `yarn add esbuild @hotwired/turbo-rails @rails/ujs`
+* Reorganizar directorios 
+    * `git rm -rf config/webpack* public/packs`
+    * `mkdir app/assets/builds/; touch app/assets/builds/.mantiene; git add app/assets/builds/.mantiene`
+    * Agregar `app/assets/builds/` a `.gitignore`
+    * `git mv app/assets/javascripts/application.js app/assets/javascripts/recursos_globales.js`
+    * `git mv app/packs/entrypoints app/javascript`
+* Reconfigurar sprockets cambiando `app/assets/config/manifest.js` para que sea al menos el siguiente pero agregar otros que se requieran globalmente y preparados por sprockets:
 ```
 //= link_tree ../images
 //= link_directory ../javascripts .js
@@ -103,19 +105,40 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
 //= link application.css
 //= link_tree ../builds
 ```
-* `git mv app/assets/javascripts/application.js app/assets/javascripts/recursos_globales.js`
-* `git mv app/packs/entrypoints app/javascript`
-* Editar `app/javascript/application.js` para quitar `import expose_loader...` e `import` de `jquery-ui` para reemplazar por:
+* Reconfigurar lo de `app/javascript`
+    * Editar `app/javascript/application.js` para quitar `import expose_loader...`, quitar `import` de `jquery-ui`, quitar referencias a `Turbolinks` y  para asegurar que tiene al comienzo:
 ```
+import Rails from "@rails/ujs";
+import "@hotwired/turbo-rails";
+Rails.start();
+window.Rails = Rails
+
 import './jquery'
 import '../../vendedor/recursos/javascripts/jquery-ui'   
+
+import 'gridstack' //Solo en caso de que el motor o aplicación incluya a mr519_gen
 ```
-* Crear `app/javascript/jquery.js` para que sea:
+    * Crear `app/javascript/jquery.js` para que sea:
 ```
 import jquery from 'jquery';                                                     
 window.jQuery = jquery;                                                          
 window.$ = jquery;     
 ```
-* De la distribución de `jquery-ui` copiar `jquery-ui.js` en `vendedor/recursos/javascripts/jquery-ui.js`
+    * De la distribución de `jquery-ui` copiar `jquery-ui.js` en `vendedor/recursos/javascripts/jquery-ui.js`
+* Para asegurar que se generan mapas utiles para depuración en navegador:
+  * En `config/environments/development.rb` agregar:
+
+        config.assets.debug = true
+        config.assets.resolv_with = %i[manifest]
+  * En `app/assets/config/manifest.js` agregar:
+ 
+        //= link recursos_globales.js
+        //= link recursos_globales.js.map
+* Buscar usos de turbolinks y cambiar por turbo.  Ayudas: `find app -exec grep -li turbolinks {} ';'` y `find test -exec grep -li turbolinks {} ';'`
+* Buscar posibles `root = exports` para cambiar por `root = window`. Ayuda: `find app -exec grep -li "root.*=.*exports" {} ';'`  y ` find test -exec grep -li "root.*=.*exports" {} ';'`
+* Buscar botones submit sin `data-turbo=false` y agregarlo. Ayudas: `find app -name  "*html*" -exec grep -l "submit" {} ';`  y `find test -name  "*html*" -exec grep -l "submit" {} ';'` 
 * Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
 * Si es el caso ejecutar en modo de ensayo/producción
+
+
+## 4.3 Pruebas al sistema con cuprite
