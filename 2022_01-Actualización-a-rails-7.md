@@ -1,14 +1,15 @@
-# 1. Experimento para transito a rails7
+# 1. Experimentos para transito a rails7
 
 Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo son muchas opciones mutuamente excluyentes por lo que experimentamos con:
 * Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja
   * Importmaps
   * `jsbundling-rails` y `esbuild`
 * mrujs como remplazo a @rails/ujs  (a futuro sería interesante experimentar con StimulusReflex)
-* Módulos y más ES6
+* Módulos y más ES6 tanto en lo manejado por jsbundling-rails como en lo manejado por sprockets
 * Turbo y Stimulus
-* Seguir distribuyendo javascript de motores a aplicaciones mediante sprockets (que nos parece simplifica respecto a publicar paquetes npm --que nos parece ruta interesante cuando tengamos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
+* Seguir distribuyendo javascript de motores a aplicaciones mediante sprockets, pues consideramos simplifica respecto a publicar paquetes npm. Publicar paquetes npm sigue siendo ruta interesante cuando refactoricemos librerías javascript con más utilidad que sólo la requerida por nuestros motores y aplicaciones.
 * Pruebas al sistema con cuprite
+
 
 # 2. Conclusiones de los experimentos:
 
@@ -17,10 +18,10 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 * mrujs: aunque es interesante y se avanzó por el momento descartamos su uso (ver https://github.com/pasosdeJesus/sivel2_gen/issues/647)
 * Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado, ver ) e ir migrando paulatinamente
 * stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
-* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con trucos para generar mapas usables por navegador.
+* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con trucos para generar mapas usables por navegador.   Como se compilan primero los módulos de `app/javascript` y despues los de `app/assets/javascripts`, es posible en `app/javascript` usar lo de `app/assets/javascripts` guardando en window el módulo o módulos.
 * Continuar usando sprockets unificado en `app/assets/javascripts/recursos_globales.js`,  es importante para:
   * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
-  * Ir organizando lo que vale la pena publicar como módulo y posible futuro paquete npm
+  * Ir organizando como módulos y cuando se requiera refactorizando en paquete npm
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
 Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema `meta-request` (al menos hasta su versión 0.7.3) es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).  El soporte de la comunidad rails ha sido efectivo.  
@@ -38,7 +39,7 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
 2. En lo nuevo que se haga:
   * Evitar jQuery y coffescript
   * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
-  * En el caso de motores agregar nuevas funcionalidad como módulo y con sintaxis y opciones moderna (e.g promesas) en `app/javascript/motor_es6.es6` para facilitar futuro paso a `app/javascript` o empaquetamiento npm
+  * En el caso de motores agregar nuevas funcionalidad como módulo y con sintaxis y opciones moderna (e.g promesas) en `app/javascript/*.es6` cargando e inicializando en app/javascript/mimotor/motor.js para facilitar futuro paso a `app/javascript` o empaquetamiento npm
 
 3. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elemento `datalist` en HTML5.
