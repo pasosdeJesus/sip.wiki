@@ -18,12 +18,11 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 * mrujs: aunque es interesante y se avanzó por el momento descartamos su uso (ver https://github.com/pasosdeJesus/sivel2_gen/issues/647)
 * Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado, ver ) e ir migrando paulatinamente
 * stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
-* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con configuraciones para generar mapas usables por navegador.   Como se compilan primero los módulos de `app/javascript` y despues los de `app/assets/javascripts`, es posible en `app/assets/javascripts` usar lo de `app/javascript` usar lo de  guardando en window el módulo o módulos. 
-* Continuar usando sprockets unificado en `app/assets/javascripts/recursos_globales.js`,  es importante para:
+* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con configuraciones para generar mapas usables por navegador.   Como se compilan primero los módulos de `app/javascript` y despues los de `app/assets/javascripts`, es posible en `app/assets/javascripts` usar lo de `app/javascript` empleando el objeto global window (por eso en `app/javascript/application.rb` se hace `windows.Rails = Rails`).
+* Continuar usando sprockets unificado en `app/assets/javascripts/recursos_sprockets.js`,  es importante para:
   * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
   * Ir organizando como módulos y cuando se requiera refactorizando en paquete npm
-  * Encontramos que `turbo:load` se puede ejecutar muchas veces, así que para asegurar ejecución una sola vez de código durante el arranque nos parece mejor centralizar inicialización en `app/javascript/application.js`.  Como convención `app/assets/javascripts/recursos_globales.js` o los archivos que este incluye como inicialización sólo deben ejecutar una sola vez `sip_iniciar_eventos_comunes`  para establecer `window.puntomontaje`.  Esto se esperará desde `app/javascript/application.rb`  como una promesa  y una vez cumpliada se inicializarán el resto de motores desde
-`app/javascript/application.rb`.
+  * De cambiarse la inicialización en javascript para centralizarla en `app/javascript/application.rb` sin depender de eventos como `DOMContentLoaded`,  `load` (que son alterados por Turbo) ni `turbo:load` como recomienda la documentación de Turbo, pues encontramos que puede dispararse varias veces.
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
 Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema `meta-request` (al menos hasta su versión 0.7.3) es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).  El soporte de la comunidad rails ha sido efectivo.  
@@ -58,7 +57,44 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
 
 4. Convertir coffeescript a Javascript
 
-# 4. Detalle de actualización a rails7 con opciones elegidas tras experimentación
+# 4. Conceptos útiles
+Para rediseñar la inicialización nos ha servido repasar conceptos de ES6, que refraseamos de Javascript Definitive Guide edición 7: En los módulos, el alcance de las declaraciones de nivel superior (top level o que están fuera de funciones o clases en el archivo) es el módulo mismo, lo que se requiera fuera del módulo debe exportarse explicitamente. Sin embargo, en los scripts que no son módulos, el alcance de las declaraciones de nivel superior es el documento completo, y las declaraciones son compartidas por todos los scripts en el documento. Las declaraciones hechas con `function` y `var` (al estilo antiguo)  se comparten a través de propiedades del objeto global (`window`). Las declaraciones hechas con `const`, `let` y `class` también se comparten y tienen el mismo alcance del documento, pero no existen como propiedades del objeto global ni de objeto alguno al cual el código Javascript tenga acceso.
+
+La inicialización de lo escrito en Javascript comienza en `app/javascript/application.rb`  donde preferimos usar la sintaxis moderna y modular de javascript con el espacio de nombres global.  Los recursos manejados por sprockets tipicamente estarán en el objeto global y los cargamos después de cargar lo de `app/javascript/application.rb`  (difiriendo la ejecución de ambos tras la carga del HTML completo).
+
+En aplicaciones que usen `cor1440_gen` ahora debe:
+1. Actualizar a `cor1440_gen` 2.0a1
+2. Agregar paquete para campos de autocompletación con `yarn add https://gitlab.com/pasosdeJesus/autocompleta_ajax.git`
+3. El evento `turbo:load` se podría ejecutar varias veces por eso no se recomienda para inicialización, mover inicializaciones a `app/javascript/application`.    En el caso de inicializaciones manejadas por sprockets dejar en `app/assets/javascripts/recursos_sprockets.js` las inclusiones de `sip/motor` y de otros motores, pero mover las inicializaciones a  `app/javascript/application.js` en la sección que se ejecuta después de la carga de los recursos sprockets:
+```
+let esperarRecursosSprocketsYDocumento = function (resolver) {                             
+  if (typeof window.puntomontaje == 'undefined') {                               
+    setTimeout(esperarRecursosSprocketsYDocumento, 100, resolver)                          
+    return false                                                                 
+  }                                                                              
+  if (document.readyState !== 'complete') { 
+    setTimeout(esperarRecursosSprocketsYDocumento, 100, resolver)                          
+    return false                                                                 
+  }                                                                              
+
+  resolver("Recursos sprockets cargados y documento presentado en navegador")                             
+  return true                                                                    
+}                                                                                
+                                                                                 
+let promesaRecursosSprocketsYDocumento = new Promise((resolver, rechazar) => {             
+  esperarRecursosSprocketsYDocumento(resolver)             
+})                                                                               
+                                                                                 
+promesaRecursosSprocketsYDocumento.then((mensaje) => {                                     
+                                                                                 
+  console.log(mensaje)                                     
+  var root;                                                                      
+  root = window;                                                                 
+  sip_prepara_eventos_comunes(root);                                             
+})            
+```
+
+# 5. Detalle de actualización a rails7 con opciones elegidas tras experimentación
 
 Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
