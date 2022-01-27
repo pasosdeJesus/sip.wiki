@@ -34,7 +34,10 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
   * Agregar gema y paquete `turbo-rails` y quitar `turbolinks` pasando eventos y atributos de `turbolinks` a `turbo`
   * Agregar gema `stimulus-rails` 
   * Usar `gridstack` como módulo (y no mediante sprockets)
-  * Reconfigurar javascript centralizando lo manejado por esbuild en `app/javascript/application.js` y lo del espacio global manejado por sprockets en `app/assets/javascripts/recursos_globales.js`
+  * Reconfigurar javascript centralizando lo manejado por esbuild en `app/javascript/application.js` y lo del espacio global manejado por sprockets en `app/assets/javascripts/recursos_sprockets.js`
+    * Eenvío automático de formularios con remote=true ya no soporta format.script en controlador. En controladores cambiar uso de format.js (que sólo funcionaría con jQuery) respondiendo con HTML y con javascript remplazar  
+  * Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post. 
+  * Cambiar inicialización.  Los eventos `DOMContentLoaded` y `loaded` no operan como es típico debido a Turbo. Turbo provee el evento `turbo:load` pero la documentación sugiere no usarlo. Hemos notado que suele dispararse varias veces.  Lo que deba cargarse una sola vez para toda la aplicación dejarlo en `app/javascript/application.js`  si es el caso dentro del bloque que se ejecuta tras la carga completa de los recursos sprockets y la presentación del documento.   Lo que deba ejecutarse cada vez que turbo cambie página asegurar que no falla al ejecutarse varias veces consecutivas y dejarlo en un escuchador de `turbo:load`
   * Agregar gema `cuprite` y al menos una prueba al sistema de ingreso
 
 2. En lo nuevo que se haga:
@@ -48,11 +51,6 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
     * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro, chosen no ofrece un camino de cambio, ver <https://github.com/harvesthq/chosen/issues/3118>. Se trata de un paquete de 208K con fuentes Javascript para jQuery de 46K sin más dependencias.
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
     * 2.5 Cambiar `$.ajax`, `$.post` a corto plazo por `Rails.ajax` pero preferible por `window.fetch` --que es más complejo de lo esperado, pudiendo requerir cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
-    * 2.6 En controladores cambiar uso de format.js (que sólo funcionaría con jQuery) con uno de los siguientes:
-      * turbo
-      * Responser con HTML y con javascript remplazar  
-    * 2.7 Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post. 
-    * 2.8 El envio automático de formularios con remote=true ya no soporta script.
 
 4. Convertir coffeescript a Javascript
 
