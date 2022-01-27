@@ -18,10 +18,12 @@ Rails 7 da nuevas posibilidades para integración con Javascript al lado del cli
 * mrujs: aunque es interesante y se avanzó por el momento descartamos su uso (ver https://github.com/pasosdeJesus/sivel2_gen/issues/647)
 * Turbo: Nos parece viable pero de manera cauta (mayormente deshabilitado, ver ) e ir migrando paulatinamente
 * stimulus: viable incluirlo de manera pre-determinada e ir migrando gradualmente.
-* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con trucos para generar mapas usables por navegador.   Como se compilan primero los módulos de `app/javascript` y despues los de `app/assets/javascripts`, es posible en `app/javascript` usar lo de `app/assets/javascripts` guardando en window el módulo o módulos.
+* Módulos y ES6: resultó posible usarlo con sprockets 4, `babel-transpiler` y emulando minimamente CommonJS, junto con configuraciones para generar mapas usables por navegador.   Como se compilan primero los módulos de `app/javascript` y despues los de `app/assets/javascripts`, es posible en `app/assets/javascripts` usar lo de `app/javascript` usar lo de  guardando en window el módulo o módulos. 
 * Continuar usando sprockets unificado en `app/assets/javascripts/recursos_globales.js`,  es importante para:
   * Migrar paulatinamente. Es decir seguir usando tanto como sea posible lo que se ha legado para el ambiente global de Javascript (incluyendo lo que hay en CoffeeScript y jQuery).
   * Ir organizando como módulos y cuando se requiera refactorizando en paquete npm
+  * Encontramos que `turbo:load` se puede ejecutar muchas veces, así que para asegurar ejecución una sola vez de código durante el arranque nos parece mejor centralizar inicialización en `app/javascript/application.js`.  Como convención `app/assets/javascripts/recursos_globales.js` o los archivos que este incluye como inicialización sólo deben ejecutar una sola vez `sip_iniciar_eventos_comunes`  para establecer `window.puntomontaje`.  Esto se esperará desde `app/javascript/application.rb`  como una promesa  y una vez cumpliada se inicializarán el resto de motores desde
+`app/javascript/application.rb`.
 * cuprite: vuelve a hacer viables pruebas al sistema con minitest y capybara.
 
 Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se usen. Por ejemplo encontramos de la manera dura que la gema `meta-request` (al menos hasta su versión 0.7.3) es incompatible con rails7 (ver <https://github.com/rails/rails/issues/44157>).  El soporte de la comunidad rails ha sido efectivo.  
