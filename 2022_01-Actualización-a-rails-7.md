@@ -40,12 +40,12 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
 2. En lo nuevo que se haga:
   * Evitar jQuery y coffescript
   * En el caso de aplicaciones agregar funcionalidad en `app/javascript` de una vez como módulo. 
-  * En el caso de motores agregar nuevas funcionalidad como módulo y con sintaxis y opciones moderna (e.g promesas) en `app/javascript/*.es6` cargando e inicializando en app/javascript/mimotor/motor.js para facilitar futuro paso a `app/javascript` o empaquetamiento npm
+  * En el caso de motores agregar nuevas funcionalidad como módulo y con sintaxis y opciones moderna (e.g promesas) en `app/javascript/*.es6` cargando e inicializando en  función `*eventos_comunes*` de `app/javascript/mimotor/motor.js` para facilitar futuro paso a `app/javascript` o empaquetamiento npm (como se ha hecho con [autocompleta_ajax](https://gitlab.com/pasosdeJesus/autocompleta_ajax) ).
 
 3. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
-    * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con algún éxito con un control implementado desde ceros con el elemento `datalist` en HTML5.
+    * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con éxito con un control implementado desde ceros con el elemento `datalist` en HTML5. Ver [autocompleta_ajax](https://gitlab.com/pasosdeJesus/autocompleta_ajax).
     * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo
-    * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro y chosen no tiene un camino de cambio.
+    * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro, chosen no ofrece un camino de cambio (se trata de un paquete de 208K con fuentes Javascript para jQuery de 46K sin más dependencias).
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
     * 2.5 Cambiar $.ajax, $.post y demás por fetch --que es más complejo de lo esperado, pudiendo requerir cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
     * 2.6 En controladores cambiar uso de format.js (que sólo funcionaría con jQuery) con uno de los siguientes:
