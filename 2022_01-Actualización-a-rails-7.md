@@ -45,27 +45,21 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
 3. Quitar la dependencia de `jQuery` que tiene como pre-requisitos cambiar los plugins y las funcionalidades de jQuery:
     * 2.1 Cambiar control de autocompletación que en este momento está con `jquery-ui` desde `sip`. No encontramos un remplazo, aunque se ha experimentando con éxito con un control implementado desde ceros con el elemento `datalist` en HTML5. Ver [autocompleta_ajax](https://gitlab.com/pasosdeJesus/autocompleta_ajax).
     * 2.2 Cambiar uso de `cocoon` que depende de jquery.  Para esto se ha empezado a experimentar con stimulus+turbo
-    * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro, chosen no ofrece un camino de cambio (se trata de un paquete de 208K con fuentes Javascript para jQuery de 46K sin más dependencias).
+    * 2.3 Cambiar uso de `chosen` en diversos cuadros de selección desde `sip`.  No hemos encontrado un reemplazo equivalente en Javascript puro, chosen no ofrece un camino de cambio, ver <https://github.com/harvesthq/chosen/issues/3118>. Se trata de un paquete de 208K con fuentes Javascript para jQuery de 46K sin más dependencias.
     * 2.4 Cambiar uso de `gridstack` desde `mr519_gen`. Encontramos que las versiones recientes posteriores a 1.0.0 no requieren `jQuery` por lo que se propone actualizar a la versión más reciente.
-    * 2.5 Cambiar $.ajax, $.post y demás por fetch --que es más complejo de lo esperado, pudiendo requerir cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
+    * 2.5 Cambiar `$.ajax`, `$.post` a corto plazo por `Rails.ajax` pero preferible por `window.fetch` --que es más complejo de lo esperado, pudiendo requerir cambios en controladores porque fetch no soporta el método js (que permitía al controlador enviar un javascript que era ejecutado en el cliente), llamando más al envio de HTML.
     * 2.6 En controladores cambiar uso de format.js (que sólo funcionaría con jQuery) con uno de los siguientes:
       * turbo
-      * El fetch de mrujs (que en lo investigado hasta ahora requiere cambiar forma de manejar parámetros en controladores) o
-      * El envio de formularios que tienen data-remote=true por parte de mrujs.
-    * 2.7 Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post.  Pero sería mejor usar fetch.
-    * 2.8 El envio automático de formularios con remote=true que antes se hacía con @rails/ujs ahora se hace con mrujs que ya no soporta script.
+      * Responser con HTML y con javascript remplazar  
+    * 2.7 Hemos notado que rails7 es más exigente con el token CSRF en las peticiones AJAX, es fácil de agregar como encabezado en peticiones jQuery $.ajax y como parte de los parámetros en $.post. 
+    * 2.8 El envio automático de formularios con remote=true ya no soporta script.
 
 4. Convertir coffeescript a Javascript
 
 # 4. Conceptos útiles
 Para rediseñar la inicialización nos ha servido repasar conceptos de ES6, que refraseamos de Javascript Definitive Guide edición 7: En los módulos, el alcance de las declaraciones de nivel superior (top level o que están fuera de funciones o clases en el archivo) es el módulo mismo, lo que se requiera fuera del módulo debe exportarse explicitamente. Sin embargo, en los scripts que no son módulos, el alcance de las declaraciones de nivel superior es el documento completo, y las declaraciones son compartidas por todos los scripts en el documento. Las declaraciones hechas con `function` y `var` (al estilo antiguo)  se comparten a través de propiedades del objeto global (`window`). Las declaraciones hechas con `const`, `let` y `class` también se comparten y tienen el mismo alcance del documento, pero no existen como propiedades del objeto global ni de objeto alguno al cual el código Javascript tenga acceso.
 
-La inicialización de lo escrito en Javascript comienza en `app/javascript/application.rb`  donde preferimos usar la sintaxis moderna y modular de javascript con el espacio de nombres global.  Los recursos manejados por sprockets tipicamente estarán en el objeto global y los cargamos después de cargar lo de `app/javascript/application.rb`  (difiriendo la ejecución de ambos tras la carga del HTML completo).
-
-En aplicaciones que usen `cor1440_gen` ahora debe:
-1. Actualizar a `cor1440_gen` 2.0a1
-2. Agregar paquete para campos de autocompletación con `yarn add https://gitlab.com/pasosdeJesus/autocompleta_ajax.git`
-3. El evento `turbo:load` se podría ejecutar varias veces por eso no se recomienda para inicialización, mover inicializaciones a `app/javascript/application`.    En el caso de inicializaciones manejadas por sprockets dejar en `app/assets/javascripts/recursos_sprockets.js` las inclusiones de `sip/motor` y de otros motores, pero mover las inicializaciones a  `app/javascript/application.js` en la sección que se ejecuta después de la carga de los recursos sprockets:
+La inicialización de lo escrito en Javascript comienza en `app/javascript/application.rb`  donde preferimos usar la sintaxis moderna y modular de javascript con el espacio de nombres global.  Los recursos manejados por sprockets tipicamente estarán en el objeto global y los cargamos después de cargar lo de `app/javascript/application.rb`  (difiriendo la ejecución de ambos tras la carga del HTML completo):
 ```
 let esperarRecursosSprocketsYDocumento = function (resolver) {                             
   if (typeof window.puntomontaje == 'undefined') {                               
@@ -140,7 +134,8 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
 //= link_directory ../javascripts .js
 //= link_directory ../stylesheets .css
 //= link_directory ../../../node_modules/chosen-js .png
-
+//= link recursos_sprockets.js
+//= link recursos_sprockets.js.map
 //= link application.css
 //= link_tree ../builds
 ```
@@ -156,6 +151,33 @@ import './jquery'
 import '../../vendedor/recursos/javascripts/jquery-ui'   
 
 import 'gridstack' //Solo en caso de que el motor o aplicación incluya a mr519_gen
+
+// Al final agregar:
+let esperarRecursosSprocketsYDocumento = function (resolver) {                             
+  if (typeof window.puntomontaje == 'undefined') {                               
+    setTimeout(esperarRecursosSprocketsYDocumento, 100, resolver)                          
+    return false                                                                 
+  }                                                                              
+  if (document.readyState !== 'complete') { 
+    setTimeout(esperarRecursosSprocketsYDocumento, 100, resolver)                          
+    return false                                                                 
+  }                                                                              
+
+  resolver("Recursos sprockets cargados y documento presentado en navegador")                             
+  return true                                                                    
+}                                                                                
+                                                                                 
+let promesaRecursosSprocketsYDocumento = new Promise((resolver, rechazar) => {             
+  esperarRecursosSprocketsYDocumento(resolver)             
+})                                                                               
+                                                                                 
+promesaRecursosSprocketsYDocumento.then((mensaje) => {                                     
+                                                                                 
+  console.log(mensaje)                                     
+  var root;                                                                      
+  root = window;                                                                 
+  sip_prepara_eventos_comunes(root);                                             
+})            
 ```
     * Crear `app/javascript/jquery.js` para que sea:
 ```
@@ -175,7 +197,8 @@ window.$ = jquery;
         //= link recursos_globales.js.map
 * Buscar usos de turbolinks y cambiar por turbo.  Ayudas: `find app -exec grep -li turbolinks {} ';'` y `find test -exec grep -li turbolinks {} ';'`
 * Buscar posibles `root = exports` para cambiar por `root = window`. Ayuda: `find app -exec grep -li "root.*=.*exports" {} ';'`  y ` find test -exec grep -li "root.*=.*exports" {} ';'`
-* Buscar botones submit sin `data-turbo=false` y agregarlo. Ayudas: `find app -name  "*html*" -exec grep -l "submit" {} ';`  y `find test -name  "*html*" -exec grep -l "submit" {} ';'` 
+* Buscar botones submit sin `data-turbo=false` y agregarlo. Ayudas: `find app -name  "*html*" -exec grep -l "submit" {} ';`  y `find test -name  "*html*" -exec grep -l "submit" {} ';'`
+* Mover inicializaciones manejadas por sprockets en escuchadores de evento `turbo:load` a la nueva sección para esto en `app/javascript/applicaiton.js`.
 * Ejecutar en modo desarrollo, realizar pruebas de usuarios, asegurar que corren pruebas con sideex
 * Si es el caso ejecutar en modo de ensayo/producción
 
