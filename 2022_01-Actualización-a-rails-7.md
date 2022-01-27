@@ -98,7 +98,7 @@ promesaRecursosSprocketsYDocumento.then((mensaje) => {
 
 Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al lado del servidor y al lado del cliente.
 
-## 4.1. Actualización de lo que corre al lado del servidor
+## 5.1. Actualización de lo que corre al lado del servidor
 
 * Emplear rama `rails7esjs`
 * Gemas: En `Gemfile` actualizar `rails` a >~ 7.0 y actualizar gemas dependientes de sip a rama `rails7esjs`. Cambiar `#gem 'byebug'` por `gem 'debug'`. Ejecutar `bundle update; bundle`
@@ -118,7 +118,7 @@ Nos ha resultado útil dividir el transito en dos grandes partes que llamamos al
 * Verificar que pasan pruebas de regresión con `minitest`
 
 
-## 4.2. Actualización de lo que corre al lado del cliente
+## 5.2. Actualización de lo que corre al lado del cliente
 
 * En `Gemfile` quitar `webpacker` y `turbolinks` y agregar `babel-transpiler`, `jsbundling-rails`, `sprockets-rails` y `turbo-rails`. Ejecutar `bundle update; bundle`
 * En directorio de aplicación `package.json` quitar toda referencia a `webpacker`, `webpack` y `expose-loader` y agregar
