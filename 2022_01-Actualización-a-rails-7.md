@@ -88,7 +88,7 @@ promesaRecursosSprocketsYDocumento.then((mensaje) => {
 document.addEventListener('turbo:load', (e) => {                                 
  /* Lo que debe ejecutarse cada vez que turbo cargue una página,                 
  * tener cuidado porque puede dispararse el evento turbo varias                  
- * veces consecutivas al cargarse  la misma página.                              
+ * veces consecutivas al cargar una página.                              
  */                                                                              
 ··                                                                               
   console.log('Escuchador turbo:load')                 
