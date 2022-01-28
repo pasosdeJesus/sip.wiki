@@ -187,7 +187,7 @@ window.$ = jquery;
 * Si es el caso ejecutar en modo de ensayo/producción
 
 
-## 4.3 Pruebas al sistema con cuprite
+## 5.3 Pruebas al sistema con cuprite
 
 * En grupo de gemas `:test` agregar
  
