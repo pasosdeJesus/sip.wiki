@@ -58,7 +58,7 @@ Es un transito dificil y puede toparse con fallas en rails7 o en gemas que se us
 Para rediseñar la inicialización nos ha servido repasar conceptos de ES6, que refraseamos de Javascript Definitive Guide edición 7: En los módulos, el alcance de las declaraciones de nivel superior (top level o que están fuera de funciones o clases en el archivo) es el módulo mismo, lo que se requiera fuera del módulo debe exportarse explicitamente. Sin embargo, en los scripts que no son módulos, el alcance de las declaraciones de nivel superior es el documento completo, y las declaraciones son compartidas por todos los scripts en el documento. Las declaraciones hechas con `function` y `var` (al estilo antiguo)  se comparten a través de propiedades del objeto global (`window`). Las declaraciones hechas con `const`, `let` y `class` también se comparten y tienen el mismo alcance del documento, pero no existen como propiedades del objeto global ni de objeto alguno al cual el código Javascript tenga acceso.
 
 La inicialización de lo escrito en Javascript comienza en `app/javascript/application.rb`  donde preferimos usar la sintaxis moderna y modular de javascript con el espacio de nombres global.  Los recursos manejados por sprockets tipicamente estarán en el objeto global y los cargamos después de cargar lo de `app/javascript/application.rb`  (difiriendo la ejecución de ambos tras la carga del HTML completo):
-```
+```js
 let esperarRecursosSprocketsYDocumento = function (resolver) {                             
   if (typeof window.puntomontaje == 'undefined') {                               
     setTimeout(esperarRecursosSprocketsYDocumento, 100, resolver)                          
@@ -83,7 +83,17 @@ promesaRecursosSprocketsYDocumento.then((mensaje) => {
   var root;                                                                      
   root = window;                                                                 
   sip_prepara_eventos_comunes(root);                                             
-})            
+})
+
+document.addEventListener('turbo:load', (e) => {                                 
+ /* Lo que debe ejecutarse cada vez que turbo cargue una página,                 
+ * tener cuidado porque puede dispararse el evento turbo varias                  
+ * veces consecutivas al cargarse  la misma página.                              
+ */                                                                              
+··                                                                               
+  console.log('Escuchador turbo:load')                 
+  sip_ejecutarAlCargarPagina(window) 
+})
 ```
 
 # 5. Detalle de actualización a rails7 con opciones elegidas tras experimentación
