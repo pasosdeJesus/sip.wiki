@@ -5,22 +5,22 @@ bundle update; bundle
 bin/rails db:migrate
 ```
 
-En este documento, describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2019 al DIVIPOLA 2020 en el motor [sip](<https://github.com/pasosdeJesus/sip/>) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.
+En este documento, describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2020 al DIVIPOLA 2021 en el motor [sip](<https://github.com/pasosdeJesus/sip/>) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.
 
-Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOLA 2019 a DIVIPOLA 2020 puede consultar un resumen ejecutivo en  
-<https://github.com/pasosdeJesus/sip/wiki/Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2020>
+Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOLA 2020 a DIVIPOLA 2021 puede consultar un resumen ejecutivo en  
+<https://github.com/pasosdeJesus/sip/wiki/2022_02 Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2021>
 
 En sip la actualización del DIVIPOLA se concreta en:
-1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/20211216125250_divipola2020.rb>
-2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/5fa1165e82482fc83e4efa5cec3fd1497d6c2056).
+1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/>
+2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/).
 
-La edición 2020 del DIVIPOLA respecto al 2019 tuvo menos cambios y más simples que los de la edición 2019 respecto al 2018 (ver <https://github.com/pasosdeJesus/sip/wiki/2020_08-Actualizaci%C3%B3n-a-DIVIPOLA-2019> ).
+La edición 2021 del DIVIPOLA respecto al 2020 tuvo menos cambios y más simples que los de la edición 2020 respecto al 2019 (ver <https://github.com/pasosdeJesus/sip/wiki/2021_12-Actualizaci%C3%B3n-a-DIVIPOLA-2020> ).
 
 # 1. Fuente de datos
 
-Dado que el geoportal DANE ha estado fuera de servicio a final de 2021, se empleó un DIVIPOLA de Agosto de 2020 suministrado por el DANE en respuesta a derecho de petición de Jul.2020 y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/tree/main/Colombia/2020>
+Dado que el geoportal DANE ha estado fuera de servicio desde finales de 2021, se empleó un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre.2021 y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>
 
-Se trata de 33 departamentos, 1121 municipios y 7884 centros poblados (94 centros poblados menos que en el DIVIPOLA 2019).
+Se trata de 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (son 1101 pero el DIVIPOLA cuenta como municipios 20 áreas no municipalizadas y la Isla de San Andrés) y 7884 centros poblados (xx centros poblados menos que en el DIVIPOLA 2019).
 
 Se trata de un listado de centros poblados, cada uno con código, departamento, municpio y tipo de centro poblado 
 --son 1103 con tipo CM (Cabecera Municipal) y 6781 con tipo CP (Centro Poblado).
@@ -39,7 +39,7 @@ Buscamos errores análogos a unos reportados anteriormente (ver http://bit.ly/2O
 * Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. 
 * Punto final sobrante. Sin problema
 
-El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/DIVIPOLA_DANE_2020_08.csv>
+El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2021/DIVIPOLA_DANE_2021.csv>
 
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
@@ -47,7 +47,7 @@ El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-poli
 El CSV se importó a una base de datos de sip así:
 
 ```sql
-CREATE TABLE divipola_oficial_2020 (
+CREATE TABLE divipola_oficial_2021 (
         coddep integer,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
         codmun integer,
@@ -57,7 +57,7 @@ CREATE TABLE divipola_oficial_2020 (
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2020 FROM '/tmp/DIVIPOLA_DANE_2020_08.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2021 FROM '/tmp/DIVIPOLA_DANE_2021.csv' DELIMITER ',' CSV HEADER;
 ```
 Que da una cuenta de 7884 registros.
 
