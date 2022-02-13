@@ -334,7 +334,7 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 
 
 |Código  	| sip2020	| Divipola2020 | sip2021 |
-|---------------|-----------------------|----------------|
+|---------------|-----------------------|----------------|--|
 | 76828004 | DOSQUEBRADAS  | DOS QUEBRADAS | DOS QUEBRADAS |
 
 Se revisaron y se actualizan en sip.
