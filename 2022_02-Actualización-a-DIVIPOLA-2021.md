@@ -317,7 +317,18 @@ y encontramos uno
 y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAs del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
 
 Vuelve a habilitarse y se insertan los demás
-
+```
+SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, observaciones) 
+  VALUES (,' || (d.codcp%1000)::varchar, d.codcp, d.codmun,  dep.id, mun.id, dep.nombre, mun.nombre, mun.id_munlocal,
+          d.departamento, d.municipio, d.centropoblado 
+  FROM divipola_oficial_2021 AS d 
+  JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170
+  JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
+  WHERE d.codcp NOT IN (
+        SELECT DISTINCT codcp
+        FROM divipola_sip as s
+) ORDER BY codcp;
+```
  
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
@@ -355,6 +366,8 @@ SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipo
 | sip_idcp |  codcp   | departamento |     municipio     | centropoblado | tipocp | tipocp  |
 |----------|----------|--------------|-------------------|---------------|--------|--------|
 |     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
+
+
 
 
 # 7. Verificación de la migración
