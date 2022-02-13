@@ -7,37 +7,28 @@ bin/rails db:migrate
 
 En este documento, describimos a nivel técnico como se realizó la actualización del DIVIPOLA 2020 al DIVIPOLA 2021 en el motor [sip](<https://github.com/pasosdeJesus/sip/>) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información.
 
-Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOLA 2020 a DIVIPOLA 2021 puede consultar un resumen ejecutivo en  
-<https://github.com/pasosdeJesus/sip/wiki/2022_02 Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2021>
+Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOLA 2020 a DIVIPOLA 2021 puede consultar un [resumen ejecutivo](https://github.com/pasosdeJesus/sip/wiki/2022_02-Resumen-ejecutivo-de-la-actualizaci%C3%B3n-a-DIVIPOLA-2021)
 
 En sip la actualización del DIVIPOLA se concreta en:
-1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/>
+1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/20220213031520_divipola_2021.rb>
 2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/).
 
-La edición 2021 del DIVIPOLA respecto al 2020 tuvo menos cambios y más simples que los de la edición 2020 respecto al 2019 (ver <https://github.com/pasosdeJesus/sip/wiki/2021_12-Actualizaci%C3%B3n-a-DIVIPOLA-2020> ).
+La edición 2021 del DIVIPOLA respecto al 2020 tuvo pocos cambios --fueron muchos más de 2019 a 2021..
 
 # 1. Fuente de datos
 
-Dado que el geoportal DANE ha estado fuera de servicio desde finales de 2021, se empleó un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre.2021 y disponible en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>
+Dado que el geoportal DANE ha estado fuera de servicio desde finales de 2021, se empleó un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre 2021 (ver <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>)
 
-Se trata de 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (son 1101 pero el DIVIPOLA cuenta como municipios 20 áreas no municipalizadas y la Isla de San Andrés) y 7884 centros poblados (xx centros poblados menos que en el DIVIPOLA 2019).
+Se trata de un listado de centros poblados cada uno con código, departamento, municipio y tipo de centro poblado.
+ 
+Cuenta con 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (son 1101 pero el DIVIPOLA cuenta como municipios 20 áreas no municipalizadas y la Isla de San Andrés), 7845 centros poblados (58 menos que en el DIVIPOLA 2020) de los cuales 1103 tienen tipo CM (Cabecera Municipal) y 6742 con tipo CP (Centro Poblado).
 
-Se trata de un listado de centros poblados, cada uno con código, departamento, municpio y tipo de centro poblado 
---son 1103 con tipo CM (Cabecera Municipal) y 6781 con tipo CP (Centro Poblado).
 
 # 2. Preparación de datos
  
 Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.  Lo consignamos aquí porque no hemos visto una publicación del DANE donde se aclare esto.
 
 La hoja de centros poblados se convirtió a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `cod_departamento`, `departamento`, `cod_municipio`, `municipio`, `cod_centropoblado`, `centropoblado`	y `tipo_centropoblado`.  Notamos que la conversión (con LibreOffice 7) dejó como enteros (sin los ceros iniciales) las columnas con código.
-
-# 2.1. Búsqueda de errores comunes 
-
-Buscamos errores análogos a unos reportados anteriormente (ver http://bit.ly/2OwFi9M y <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2019/correcciones/Derecho_de_peticion_correcciones_DIVIPOLA_2019.pdf>), pero evidenciamos que ya fueron corregidos: 
-* Espacios faltantes o sobrantes antes y después de paréntesis. Sin problema.
-* Espacios faltantes o sobrantes antes y después de guion. Sin problema.
-* Consistencia plural. `[^A-Z]EL [ A-Z]*S[^A-Z]`, `[^A-Z]LA [^,]*S[^A-Z]`, `[^A-Z]LAS [^,]*[^S],` `[^A-Z]LOS [^,]*[^S],`. 
-* Punto final sobrante. Sin problema
 
 El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2021/DIVIPOLA_DANE_2021.csv>
 
@@ -148,7 +139,7 @@ Se encontró 1 diferencia:
 
 |codmun |    sip 2021     |      divipola 2021  | sip 2022 |
 |-------|-----------------|---------------------|------|
-| 50683 | SAN JUAN DE ARAMA | SAN JUANITO | SAN JUANITO | 
+| 50683 | SAN JUAN DE ARAMA | SAN JUANITO | SAN JUANITO (SAN JUAN DE ARAMA) | 
 
 # 6. Comparación de centros poblados con los de sip
 
@@ -166,7 +157,7 @@ SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2021 ;
 
 Ubicamos los que están en sip pero no en DIVIPOLA 2021:
 ```sql
-SELECT s.codcp, s.centropoblado FROM divipola_sip AS s
+SELECT s.codcp, s.departamento, s.municipio, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_oficial_2021 as d
@@ -238,18 +229,17 @@ Dan 58 registros:
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2020.''),' || 
-'  fechadeshabilitacion=''2021-12-16'' ' ||
+SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2021.''),' || 
+'  fechadeshabilitacion=''2022-02-13'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2020 as d
+        FROM divipola_oficial_2021 as d
 ) ORDER BY s.codcp;
 ```
 
-
-Con \copy este resultado se envía a un archivo en el sistema de archivo para posteriormente agregarlo a la migración.
+Con \copy este resultado se envía a un archivo en el sistema de archivos para posteriormente agregarlo a la migración.
 
 ```
 \COPY (SELECT ...) TO '/tmp/deshabilita.sql';
@@ -269,32 +259,71 @@ CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
       LANGUAGE PLPGSQL;
 ```
 ## 6.2 Centros poblados que se agregaron 
-Examinando los nuevos de DIVIPOLA 2020:
+Examinando los nuevos de DIVIPOLA 2021:
 ```sql
-SELECT d.codcp, d.centropoblado FROM divipola_oficial_2020 AS d
+SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola_oficial_2021 AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
-Encontramos 4:
+Encontramos 19:
 
-| coddep | Departamento | codmun | Municipio | codcp | Centro Poblado | 
--------------|----------|-------------|---------------------------|----------|---------------|
-|          19 | CAUCA    |         142 | CALOTO                    | 19142051 | MORALES       |
-|          23 | CÓRDOBA  |         586 | PURÍSIMA DE LA CONCEPCIÓN | 23586007 | CERROPETRONA  |
-|          52 | NARIÑO   |         224 | CUASPUD CARLOSAMA         | 52224001 | MACAS         |
-|          95 | GUAVIARE |           1 | SAN JOSÉ DEL GUAVIARE     | 95001046 | LA CATALINA   |
+|  codcp   | departamento |       municipio        |       centropoblado       |
+|----------+--------------+------------------------+---------------------------|
+|  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA|
+| 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS |                  
+| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA|
+| 18753034 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | VILLA CARMONA|
+| 27077034 | CHOCÓ        | BAJO BAUDÓ             | TOCASINA - DUBASA|
+| 27372009 | CHOCÓ        | JURADÓ                 | CUPICA|
+| 41357006 | HUILA        | ÍQUIRA                 | SAN MIGUEL|
+| 50573015 | META         | PUERTO LÓPEZ           | PUEBLO NUEVO - GETSEMANÍ|
+| 50686003 | META         | SAN JUANITO            | SAN JOSÉ|
+| 52520007 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY|
+| 52520015 | NARIÑO       | FRANCISCO PIZARRO      | OLIVO CURAY|
+| 52520016 | NARIÑO       | FRANCISCO PIZARRO      | SANDER CURAY|
+| 52520017 | NARIÑO       | FRANCISCO PIZARRO      | SOLEDAD CURAY I|
+| 52520018 | NARIÑO       | FRANCISCO PIZARRO      | SOLEDAD CURAY II|
+| 68575031 | SANTANDER    | PUERTO WILCHES         | INVASIÓN LA INDEPENDENCIA|
+| 86571014 | PUTUMAYO     | PUERTO GUZMÁN          | LOS GUADUALES|
+| 97001011 | VAUPÉS       | MITÚ                   | MARGEN IZQUIERDO|
+| 97001012 | VAUPÉS       | MITÚ                   | 12 DE OCTUBRE|
+| 97001013 | VAUPÉS       | MITÚ                   | TAPURUCUARA|
 
-De estos, ya estaban en sip MORALES Y MACAS con  códigos internos 2197 y 8117. Sus códigos DIVIPOLA son los mismos y según el comentario fueron deshabilitados por el DIVIPOLA 2018.
 
+Buscamos entre los ya registrados en sip:
+```
+SELECT sc.id, sc.id_clalocal+sm.id_munlocal*1000+sd.id_deplocal*1000000 as codantiguo, sd.nombre, sm.nombre, sc.nombre, sc.fechadeshabilitacion, sc.observaciones
+ FROM sip_clase AS sc 
+ JOIN sip_municipio AS sm ON sc.id_municipio=sm.id 
+ JOIN sip_departamento AS sd ON sm.id_departamento=sd.id 
+ WHERE (sc.nombre, sd.id_deplocal*1000 + sm.id_munlocal) IN 
+  (SELECT d.centropoblado, d.codmun FROM divipola_oficial_2021 AS d
+    WHERE d.codcp NOT IN (
+        SELECT DISTINCT codcp
+        FROM divipola_sip as s
+    ) ORDER BY codcp
+  )
+;
+```
+
+y encontramos uno
+
+|  id  | codantiguo | nombre  |         nombre         |  nombre   | fechadeshabilitacion |        observaciones        |
+|------+------------+---------+------------------------+-----------+----------------------+-----------------------------|
+| 1872 |   18753011 | CAQUETÁ | SAN VICENTE DEL CAGUÁN | LOS POZOS | 2019-03-31           |   No está en DIVIPOLA 2018. |
+
+y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAS del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
+
+ 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentran 5 diferencias
+Se encuentra 1 diferencia
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
-  divipola_sip AS s JOIN divipola_oficial_2020 AS d 
+  divipola_sip AS s JOIN divipola_oficial_2021 AS d 
   ON s.codcp=d.codcp
   WHERE s.centropoblado != d.centropoblado
   ORDER BY s.codcp
@@ -302,29 +331,29 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ```
 
 
-|Código  	| sip2020	| Divipola2020 |
+|Código  	| sip2020	| Divipola2020 | sip2021 |
 |---------------|-----------------------|----------------|
-| 5129006 |   LA PRIMAVERA| LA PRIMAVERA SANTA CRUZ |
-| 13468000 | SANTA CRUZ DE MOMPÓX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO | SANTA CRUZ DE MOMPOX, DISTRITO ESPECIAL, TURÍSTICO, CULTURAL E HISTÓRICO |
-| 68081000| BARRANCABERMEJA | BARRANCABERMEJA, DISTRITO ESPECIAL, PORTUARIO, BIODIVERSO, INDUSTRIAL Y TURÍSTICO |
-| 76109102 | LOS LIMONES | LIMONES |
-| 94343005 | PUERTO ZANCUDO* | PUERTO ZANCUDO |
-
+| 76828004 | DOSQUEBRADAS  | DOS QUEBRADAS | DOS QUEBRADAS |
 
 Se revisaron y se actualizan en sip.
 
 
 ## 6.4 Cambio en tipo de centro poblado
 
-No se encuentran diferencias:
+Se encuentra uno introducido con DIVIPOLA 2020 pero que nos había hecho falta cambiar:
 ```sql
-SELECT s.sip_idcp, s.codcp, s.tipocp, d.tipocp FROM 
-  divipola_sip AS s JOIN divipola_oficial_2019_corregido AS d 
+SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipocp, d.tipocp FROM 
+  divipola_sip AS s JOIN divipola_oficial_2021 AS d 
   ON s.codcp=d.codcp
   WHERE s.tipocp != UPPER(d.tipocp)
   ORDER BY s.codcp
 ;
 ```
+
+| sip_idcp |  codcp   | departamento |     municipio     | centropoblado | tipocp | tipocp  |
+|----------+----------+--------------+-------------------+---------------+--------+--------|
+|     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
+
 
 # 7. Verificación de la migración
 
