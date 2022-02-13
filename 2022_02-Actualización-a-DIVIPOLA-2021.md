@@ -166,7 +166,7 @@ SELECT s.codcp, s.departamento, s.municipio, s.centropoblado FROM divipola_sip A
 Dan 58 registros:
 
 |  codcp   |  departamento   |       municipio       |     centropoblado      |
-|----------+-----------------+-----------------------+------------------------|
+|----------|-----------------|-----------------------|------------------------|
 |  5001012 | ANTIOQUIA       | MEDELLÍN              | LA LOMA|
 |  5040003 | ANTIOQUIA       | ANORÍ                 | MONTEFRÍO|
 |  5045007 | ANTIOQUIA       | APARTADÓ              | LOS NARANJALES|
@@ -270,7 +270,7 @@ SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola_ofici
 Encontramos 19:
 
 |  codcp   | departamento |       municipio        |       centropoblado       |
-|----------+--------------+------------------------+---------------------------|
+|----------|--------------|------------------------|---------------------------|
 |  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA|
 | 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS |                  
 | 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA|
@@ -311,7 +311,7 @@ SELECT sc.id, sc.id_clalocal+sm.id_munlocal*1000+sd.id_deplocal*1000000 as codan
 y encontramos uno
 
 |  id  | codantiguo | nombre  |         nombre         |  nombre   | fechadeshabilitacion |        observaciones        |
-|------+------------+---------+------------------------+-----------+----------------------+-----------------------------|
+|------|------------|---------|------------------------|-----------|----------------------|-----------------------------|
 | 1872 |   18753011 | CAQUETÁ | SAN VICENTE DEL CAGUÁN | LOS POZOS | 2019-03-31           |   No está en DIVIPOLA 2018. |
 
 y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAs del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
@@ -353,7 +353,7 @@ SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipo
 ```
 
 | sip_idcp |  codcp   | departamento |     municipio     | centropoblado | tipocp | tipocp  |
-|----------+----------+--------------+-------------------+---------------+--------+--------|
+|----------|----------|--------------|-------------------|---------------|--------|--------|
 |     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
 
 
