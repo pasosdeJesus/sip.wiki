@@ -59,7 +59,7 @@ CREATE TABLE divipola_oficial_2021 (
 
 COPY divipola_oficial_2021 FROM '/tmp/DIVIPOLA_DANE_2021.csv' DELIMITER ',' CSV HEADER;
 ```
-Que da una cuenta de 7884 registros.
+Que da una cuenta de 7845 registros.
 
 
 Se hizo la vista:
@@ -84,30 +84,30 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   ORDER BY 2, 4, 6 );
 ```
 
-Esta daba una cuenta de 7978 registros correspondientes a los vigentes en 2019.
+Esta daba una cuenta de 7884 registros correspondientes a los vigentes en 2020.
 
 
 # 4. Comparación de departamentos con los de sip
 
 En ambos se contaron 33 departamentos:
 ```sql
-SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2020;
+SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2021;
 SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
 ```
 
 Se constató que los códigos eran iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
-  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2020 as d);
+  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2021 as d);
 
-SELECT d.coddep FROM divipola_oficial_2019_corregido AS d   
+SELECT d.coddep FROM divipola_oficial_2021 AS d   
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
 ```
 
 Se compararon nombres y resultaron todos iguales:
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
-  JOIN divipola_oficial_2020 as d
+  JOIN divipola_oficial_2021 as d
   ON s.coddep=d.coddep
   WHERE s.departamento<>d.departamento
 ;
@@ -117,7 +117,7 @@ SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s
 
 Se contaron 1121 municipios en ambos:
 ```sql
-SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2020 ;
+SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2021 ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
 
