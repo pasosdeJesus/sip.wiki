@@ -126,10 +126,10 @@ Se compararon códigos sin encontrar diferencias:
 SELECT DISTINCT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
         SELECT DISTINCT codmun
-        FROM divipola_oficial_2020 as d
+        FROM divipola_oficial_2021 as d
 );
 
-SELECT DISTINCT d.codmun FROM divipola_oficial_2020 AS d
+SELECT DISTINCT d.codmun FROM divipola_oficial_2021 AS d
   WHERE d.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_sip as s
@@ -139,142 +139,101 @@ SELECT DISTINCT d.codmun FROM divipola_oficial_2020 AS d
 Se buscaron diferencias en nombres
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2020 as d
+  JOIN divipola_oficial_2021 as d
   ON s.codmun=d.codmun
   WHERE s.municipio<>d.municipio
 ;
 ```
-Se encontraron diferencias en 2 nombres. Se propone dejar en sip el nombre que aparece en DIVIPOLA2020:
+Se encontró 1 diferencia:
 
-|codmun |    sip 2020     |      divipola 2020  | sip 2021 |
+|codmun |    sip 2021     |      divipola 2021  | sip 2022 |
 |-------|-----------------|---------------------|------|
-|  70823 | SAN JOSÉ DE TOLUVIEJO (TOLÚ VIEJO) | SAN JOSÉ DE TOLUVIEJO | SAN JOSÉ DE TOLUVIEJO |
-|  13468 | SANTA CRUZ DE MOMPÓX               | SANTA CRUZ DE MOMPOX | SANTA CRUZ DE MOMPOX |
+| 50683 | SAN JUAN DE ARAMA | SAN JUANITO | SAN JUANITO | 
 
 # 6. Comparación de centros poblados con los de sip
 
-- En sip se cuentan 7978
+- En sip se cuentan 7884
 ```sql
 SELECT COUNT(DISTINCT codcp) FROM divipola_sip;
 ```
 
-- Divipola 2020  cuenta 7884
+- Divipola 2021  cuenta 7845
 ```sql
-SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2020 ;
+SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2021 ;
 ```
 
-## 6.1 Centros poblados que se sacaron de DIVIPOLA 20202 respecto a los que tenía sip
+## 6.1 Centros poblados que se sacaron de DIVIPOLA 2021 respecto a los que tenía sip
 
-Ubicamos los que están en sip pero no en DIVIPOLA 2020:
+Ubicamos los que están en sip pero no en DIVIPOLA 2021:
 ```sql
 SELECT s.codcp, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2020 as d
+        FROM divipola_oficial_2021 as d
 ) ORDER BY 1;
 ```
-Dan 98 registros:
+Dan 58 registros:
 
-|  codcp   |    departamento    |        municipio        |                centropoblado                |
-|----------|--------------------|-------------------------|---------------------------------------------|
-|  5266022 | ANTIOQUIA          | ENVIGADO                | PARCELACIÓN TORRE LUNERA|
-|  5315011 | ANTIOQUIA          | GUADALUPE               | PUENTE ACACÍAS|
-|  5543005 | ANTIOQUIA          | PEQUE                   | TOLDAS|
-|  5615038 | ANTIOQUIA          | RIONEGRO                | PARCELACIÓN CONJUNTO CAMPESTRE LLANO GRANDE|
-|  5615040 | ANTIOQUIA          | RIONEGRO                | PARCELACION LAS BRUMAS|
-|  5615041 | ANTIOQUIA          | RIONEGRO                | PARCELACIÓN LLANOS DE NORMANDÍA|
-|  5615042 | ANTIOQUIA          | RIONEGRO                | PARCELACION NORMANDIA|
-|  5615044 | ANTIOQUIA          | RIONEGRO                | PARCELACIÓN SIERRA ALTA|
-|  5667001 | ANTIOQUIA          | SAN RAFAEL              | SAN JULIÁN|
-|  5893020 | ANTIOQUIA          | YONDÓ                   | LA RINCONADA|
-|  8549004 | ATLÁNTICO          | PIOJÓ                   | PUNTA ASTILLEROS|
-|  8606006 | ATLÁNTICO          | REPELÓN                 | EL PORVENIR (LAS COMPUERTAS)|
-|  8832014 | ATLÁNTICO          | TUBARÁ                  | PUERTO CAIMÁN|
-| 13654010 | BOLÍVAR            | SAN JACINTO             | CASA DE PIEDRA|
-| 13655002 | BOLÍVAR            | SAN JACINTO DEL CAUCA   | BERMÚDEZ|
-| 13673010 | BOLÍVAR            | SANTA CATALINA          | PALMARITO|
-| 15507011 | BOYACÁ             | OTANCHE                 | MIRADOR|
-| 17442007 | CALDAS             | MARMATO                 | LA GARRUCHA|
-| 17495001 | CALDAS             | NORCASIA                | KILÓMETRO 40|
-| 17513014 | CALDAS             | PÁCORA                  | SAN LORENZO|
-| 17513015 | CALDAS             | PÁCORA                  | FILO BONITO|
-| 18753030 | CAQUETÁ            | SAN VICENTE DEL CAGUÁN  | LA CHORRERA|
-| 18756009 | CAQUETÁ            | SOLANO                  | PEÑA ROJA DEL CAGUAN|
-| 18756010 | CAQUETÁ            | SOLANO                  | LA MANÁ|
-| 18785006 | CAQUETÁ            | SOLITA                  | KILÓMETRO 36|
-| 19418015 | CAUCA              | LÓPEZ DE MICAY          | SAN ISIDRO|
-| 19418016 | CAUCA              | LÓPEZ DE MICAY          | SAN PEDRO DE NAYA|
-| 19418033 | CAUCA              | LÓPEZ DE MICAY          | BOCA GRANDE|
-| 19418037 | CAUCA              | LÓPEZ DE MICAY          | CASAS VIEJAS|
-| 20175026 | CESAR              | CHIMICHAGUA             | DARDANELOS DOS|
-| 20175042 | CESAR              | CHIMICHAGUA             | PAJARITO|
-| 23162031 | CÓRDOBA            | CERETÉ                  | CONDOMINIO LAGOS DE SANTA RITA|
-| 23672014 | CÓRDOBA            | SAN ANTERO              | EL TRIBUTO|
-| 23675017 | CÓRDOBA            | SAN BERNARDO DEL VIENTO | BARCELONA|
-| 23807034 | CÓRDOBA            | TIERRALTA               | BONITO VIENTO|
-| 25040005 | CUNDINAMARCA       | ANOLAIMA                | BOQUERÓN DE ILO|
-| 25181001 | CUNDINAMARCA       | CHOACHÍ                 | ALTO DEL PALO|
-| 25183001 | CUNDINAMARCA       | CHOCONTÁ                | EL SISGA|
-| 25293002 | CUNDINAMARCA       | GACHALÁ                 | MONTECRISTO|
-| 25297008 | CUNDINAMARCA       | GACHETÁ                 | LOS LÓPEZ|
-| 25815008 | CUNDINAMARCA       | TOCAIMA                 | SAN CARLOS|
-| 25899023 | CUNDINAMARCA       | ZIPAQUIRÁ               | SAN GABRIEL|
-| 27025002 | CHOCÓ              | ALTO BAUDÓ              | AMPARRADO|
-| 27150005 | CHOCÓ              | CARMEN DEL DARIÉN       | TURRIQUITADÓ|
-| 27425016 | CHOCÓ              | MEDIO ATRATO            | SAN FRANCISCO DE TAUCHIGADO|
-| 27430031 | CHOCÓ              | MEDIO BAUDÓ             | PUERTO CÓRDOBA|
-| 27615034 | CHOCÓ              | RIOSUCIO                | CAMPO ALEGRE|
-| 27745020 | CHOCÓ              | SIPÍ                    | PLAYA RICA|
-| 41001006 | HUILA              | NEIVA                   | ÓRGANOS|
-| 41001035 | HUILA              | NEIVA                   | SANTA BARBARA|
-| 44001037 | LA GUAJIRA         | RIOHACHA                | LA GLORIA|
-| 44090009 | LA GUAJIRA         | DIBULLA                 | RÍO NEGRO|
-| 44430010 | LA GUAJIRA         | MAICAO                  | MARAÑAMANA|
-| 44847024 | LA GUAJIRA         | URIBIA                  | TAGUAYRA|
-| 44847026 | LA GUAJIRA         | URIBIA                  | COMUNIDAD ETDANA|
-| 44847030 | LA GUAJIRA         | URIBIA                  | PASADENA|
-| 47570008 | MAGDALENA          | PUEBLOVIEJO             | ISLA DE CATAQUITA|
-| 50330003 | META               | MESETAS                 | BRISAS DEL DUDA|
-| 50350006 | META               | LA MACARENA             | LA CATALINA|
-| 50350009 | META               | LA MACARENA             | ALTO MORROCOY (NUEVO HORIZONTE)|
-| 50686002 | META               | SAN JUANITO             | LA CANDELARIA|
-| 52696016 | NARIÑO             | SANTA BÁRBARA           | LAS MARÍAS|
-| 52835064 | NARIÑO             | SAN ANDRÉS DE TUMACO    | PAPAYAL LA PLAYA|
-| 52835132 | NARIÑO             | SAN ANDRÉS DE TUMACO    | MILAGROS|
-| 52835165 | NARIÑO             | SAN ANDRÉS DE TUMACO    | VUELTA DEL GALLO|
-| 52835192 | NARIÑO             | SAN ANDRÉS DE TUMACO    | IMBILI EL GUABO|
-| 52835195 | NARIÑO             | SAN ANDRÉS DE TUMACO    | INGUAPI DEL GUAYABO|
-| 52835215 | NARIÑO             | SAN ANDRÉS DE TUMACO    | SAN FRANCISCO|
-| 52835225 | NARIÑO             | SAN ANDRÉS DE TUMACO    | TRUJILLO|
-| 54206001 | NORTE DE SANTANDER | CONVENCIÓN              | BALCONES|
-| 54206014 | NORTE DE SANTANDER | CONVENCIÓN              | HONDURAS LA MOTILONA|
-| 54223005 | NORTE DE SANTANDER | CUCUTILLA               | SAN MIGUEL|
-| 63548001 | QUINDÍO            | PIJAO                   | BARRAGÁN|
-| 66170012 | RISARALDA          | DOSQUEBRADAS            | GAITÁN|
-| 66170013 | RISARALDA          | DOSQUEBRADAS            | LA DIVISA|
-| 70204004 | SUCRE              | COLOSÓ                  | EL CERRO|
-| 70508032 | SUCRE              | OVEJAS                  | ALMAGRA SECTOR LAS PASAS|
-| 70678006 | SUCRE              | SAN BENITO ABAD         | LOS ÁNGELES|
-| 70708022 | SUCRE              | SAN MARCOS              | CUATRO BOCAS|
-| 70717010 | SUCRE              | SAN PEDRO               | RANCHO LARGO|
-| 73001026 | TOLIMA             | IBAGUÉ                  | CHARCO RICO|
-| 76109052 | VALLE DEL CAUCA    | BUENAVENTURA            | CALLE LARGA|
-| 76109072 | VALLE DEL CAUCA    | BUENAVENTURA            | SAN JOAQUÍN|
-| 76109101 | VALLE DEL CAUCA    | BUENAVENTURA            | LAS PALMAS|
-| 76109105 | VALLE DEL CAUCA    | BUENAVENTURA            | PITAL|
-| 76109114 | VALLE DEL CAUCA    | BUENAVENTURA            | CALLE LARGA - RIO MAYORQUIN|
-| 76364035 | VALLE DEL CAUCA    | JAMUNDÍ                 | LA CÁRCEL|
-| 76563019 | VALLE DEL CAUCA    | PRADERA                 | SAN ISIDRO|
-| 81065003 | ARAUCA             | ARAUQUITA               | LOS ANGELITOS|
-| 81736015 | ARAUCA             | SARAVENA                | PUERTO SALCEDO|
-| 81736016 | ARAUCA             | SARAVENA                | QUESQUALITO|
-| 85010011 | CASANARE           | AGUAZUL                 | TURUA|
-| 85430002 | CASANARE           | TRINIDAD                | GUAMAL|
-| 91540016 | AMAZONAS           | PUERTO NARIÑO           | SANTAREN|
-| 95001041 | GUAVIARE           | SAN JOSÉ DEL GUAVIARE   | TIENDA NUEVA|
-| 97001001 | VAUPÉS             | MITÚ                    | BOCAS DE QUERARÍ|
-| 97001003 | VAUPÉS             | MITÚ                    | MACUANA|
-| 97001004 | VAUPÉS             | MITÚ                    | TRINIDAD DEL TIQUIÉ|
+|  codcp   |  departamento   |       municipio       |     centropoblado      |
+|----------+-----------------+-----------------------+------------------------|
+|  5001012 | ANTIOQUIA       | MEDELLÍN              | LA LOMA|
+|  5040003 | ANTIOQUIA       | ANORÍ                 | MONTEFRÍO|
+|  5045007 | ANTIOQUIA       | APARTADÓ              | LOS NARANJALES|
+|  5045008 | ANTIOQUIA       | APARTADÓ              | VIJAGUAL|
+|  5154025 | ANTIOQUIA       | CAUCASIA              | CAMPO ALEGRE|
+|  5543001 | ANTIOQUIA       | PEQUE                 | BARBACOAS|
+|  5656006 | ANTIOQUIA       | SAN JERÓNIMO          | MESTIZAL|
+|  5656007 | ANTIOQUIA       | SAN JERÓNIMO          | POLEAL|
+|  5656011 | ANTIOQUIA       | SAN JERÓNIMO          | EL POMAR|
+|  5660006 | ANTIOQUIA       | SAN LUIS              | EL PRODIGIO|
+|  5736004 | ANTIOQUIA       | SEGOVIA               | EL CENIZO|
+|  5736005 | ANTIOQUIA       | SEGOVIA               | EL CRISTO|
+|  5736007 | ANTIOQUIA       | SEGOVIA               | LA CALIENTE|
+| 13160008 | BOLÍVAR         | CANTAGALLO            | LA ESPERANZA|
+| 13160013 | BOLÍVAR         | CANTAGALLO            | LEJANÍAS|
+| 13160020 | BOLÍVAR         | CANTAGALLO            | YANACUÉ|
+| 19573005 | CAUCA           | PUERTO TEJADA         | PERICO NEGRO|
+| 19701005 | CAUCA           | SANTA ROSA            | SANTA MARTHA|
+| 19701015 | CAUCA           | SANTA ROSA            | SECTOR MANDIYACO|
+| 20001033 | CESAR           | VALLEDUPAR            | VERACRUZ|
+| 23417011 | CÓRDOBA         | LORICA                | SAN ANTERITO|
+|25307001 | CUNDINAMARCA    | GIRARDOT              | SAN LORENZO|
+| 25785011 | CUNDINAMARCA    | TABIO                 | LOURDES|
+| 25839009 | CUNDINAMARCA    | UBALÁ                 | SOYA|
+| 27025015 | CHOCÓ           | ALTO BAUDÓ            | DOCACINA|
+| 27050004 | CHOCÓ           | ATRATO                | REAL DE TANANDÓ|
+| 27075001 | CHOCÓ           | BAHÍA SOLANO          | CUPICA|
+| 27150008 | CHOCÓ           | CARMEN DEL DARIÉN     | APARTADÓ BUENA VISTA|
+| 27413003 | CHOCÓ           | LLORÓ                 | LA VUELTA|
+| 27413010 | CHOCÓ           | LLORÓ                 | OGODÓ
+| 41078010 | HUILA           | BARAYA                | LA UNIÓN
+| 41078011 | HUILA           | BARAYA                | TURQUESTÁN
+| 41396003 | HUILA           | LA PLATA              | MOSCOPÁN
+| 47555022 | MAGDALENA       | PLATO                 | LAS PLANADAS
+| 50001028 | META            | VILLAVICENCIO         | PARCELAS DEL PROGRESO
+| 50001031 | META            | VILLAVICENCIO         | SAN CARLOS|
+| 50245006 | META            | EL CALVARIO           | SAN JOSE|
+| 50350002 | META            | LA MACARENA           | LOS POZOS|
+| 50350011 | META            | LA MACARENA           | LA TUNIA|
+| 50350016 | META            | LA MACARENA           | VILLA CARDONA|
+| 50711001 | META            | VISTAHERMOSA          | CAMPO ALEGRE|
+| 52405005 | NARIÑO          | LEIVA                 | NARIÑO|
+| 52405013 | NARIÑO          | LEIVA                 | FLORIDA BAJA|
+| 52560011 | NARIÑO          | POTOSÍ                | CUASPUD NUCLEO|
+|52573001 | NARIÑO          | PUERRES               | EL PÁRAMO|
+| 52621013 | NARIÑO          | ROBERTO PAYÁN         | PALOSECO|
+| 52683008 | NARIÑO          | SANDONÁ               | BOHÓRQUEZ|
+| 52683019 | NARIÑO          | SANDONÁ               | LA REGADERA|
+| 52835055 | NARIÑO          | SAN ANDRÉS DE TUMACO  | BOCAS DE CURAY|
+| 52835206 | NARIÑO          | SAN ANDRÉS DE TUMACO  | OLIVO CURAY|
+| 52835220 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SANDER CURAY|
+| 52835222 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SOLEDAD CURAY I|
+| 52835223 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SOLEDAD CURAY II|
+| 70523002 | SUCRE           | PALMITO               | GUAIMARAL|
+| 76109094 | VALLE DEL CAUCA | BUENAVENTURA          | KATANGA|
+| 76823003 | VALLE DEL CAUCA | TORO                  | LA PRADERA|
+| 85139006 | CASANARE        | MANÍ                  | SAN JOAQUÍN DE GARIBAY |
+| 95001011 | GUAVIARE        | SAN JOSÉ DEL GUAVIARE | PUERTO OSPINA |
 
 
 Para actualizar información se realiza la consulta:
