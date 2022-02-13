@@ -188,7 +188,7 @@ Dan 58 registros:
 | 19701015 | CAUCA           | SANTA ROSA            | SECTOR MANDIYACO|
 | 20001033 | CESAR           | VALLEDUPAR            | VERACRUZ|
 | 23417011 | CÓRDOBA         | LORICA                | SAN ANTERITO|
-|25307001 | CUNDINAMARCA    | GIRARDOT              | SAN LORENZO|
+| 25307001 | CUNDINAMARCA    | GIRARDOT              | SAN LORENZO|
 | 25785011 | CUNDINAMARCA    | TABIO                 | LOURDES|
 | 25839009 | CUNDINAMARCA    | UBALÁ                 | SOYA|
 | 27025015 | CHOCÓ           | ALTO BAUDÓ            | DOCACINA|
@@ -211,7 +211,7 @@ Dan 58 registros:
 | 52405005 | NARIÑO          | LEIVA                 | NARIÑO|
 | 52405013 | NARIÑO          | LEIVA                 | FLORIDA BAJA|
 | 52560011 | NARIÑO          | POTOSÍ                | CUASPUD NUCLEO|
-|52573001 | NARIÑO          | PUERRES               | EL PÁRAMO|
+| 52573001 | NARIÑO          | PUERRES               | EL PÁRAMO|
 | 52621013 | NARIÑO          | ROBERTO PAYÁN         | PALOSECO|
 | 52683008 | NARIÑO          | SANDONÁ               | BOHÓRQUEZ|
 | 52683019 | NARIÑO          | SANDONÁ               | LA REGADERA|
@@ -314,7 +314,9 @@ y encontramos uno
 |------+------------+---------+------------------------+-----------+----------------------+-----------------------------|
 | 1872 |   18753011 | CAQUETÁ | SAN VICENTE DEL CAGUÁN | LOS POZOS | 2019-03-31           |   No está en DIVIPOLA 2018. |
 
-y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAS del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
+y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAs del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
+
+Vuelve a habilitarse y se insertan los demás
 
  
 ## 6.3 Diferencias en centro poblados con códigos comunes
