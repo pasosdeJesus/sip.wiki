@@ -316,11 +316,10 @@ y encontramos uno
 
 y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAs del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
 
-Vuelve a habilitarse y se insertan los demás
+Vuelve a habilitarse y se insertan los demás con ayuda de:
 ```
-SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, observaciones) 
-  VALUES (,' || (d.codcp%1000)::varchar, d.codcp, d.codmun,  dep.id, mun.id, dep.nombre, mun.nombre, mun.id_munlocal,
-          d.departamento, d.municipio, d.centropoblado 
+SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones) ' || 
+  ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || ', ''Agregado en DIVIPOLA 2021'')'
   FROM divipola_oficial_2021 AS d 
   JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170
   JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
