@@ -291,7 +291,7 @@ Encontramos 19:
 
 
 Buscamos entre los ya registrados en sip con el mismo código:
-```
+```sql
 SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM divipola_oficial_2021_corregido AS d 
   JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170 
   JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
@@ -303,14 +303,14 @@ SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM div
 ```
 Y encontramos 3, uno con nombre idéntico y los otros 2 con leve cambio en el nombre:
 
-| departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior| observación |                                                                     |--------------+------------------------+----------------+----------+-----------------------|
+| departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior| observación |                                                                     |--------------|------------------------|----------------|----------|-----------------------|---|
 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS      | 18753011 | LOS POZOS |  No está en DIVIPOLA 2018 |
 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA       | 18753023 | LA TUNIA (CAQUETANIA) | No está en DIVIPOLA 2018 |
 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY | 52520007 | BOCA DE CURAY | No está en DIVIPOLA 2018 |
 
 
 También buscamos entre los ya registrados en sip con código diferente pero en el mismo municipio y con nombre similar pero no obtuvimos registros adicionales:
-```
+```sql
 SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre 
   FROM divipola_oficial_2021_corregido AS d 
   JOIN sip_departamento AS dep ON dep.id_pais=170 AND dep.id_deplocal=d.coddep 
@@ -329,7 +329,7 @@ SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre
 Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.
 
 Esos 3 se actualizan y se vuelven a habilitar.  Los demás se insertan con ayuda de:
-```
+```sql
 SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones) ' || 
   ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || ', ''Agregado en DIVIPOLA 2021'')'
   FROM divipola_oficial_2021 AS d 
