@@ -1,8 +1,7 @@
 Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DANE son:
 
-* El DIVIPOLA 2021 tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
-
-* El DANE añadió 19 centros poblados uno de los cuales estaban en el DIVIPOLA 2017 pero había sido retirados en el DIVIPOLA 2018 (preservan los códigos que tenían en el DIVIPOLA 2017):
+* Tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
+* Añadió 19 centros poblados uno de los cuales estaban en el DIVIPOLA 2017 pero había sido retirados en el DIVIPOLA 2018 (preservan el código que tenía en el DIVIPOLA 2017):
 
 | coddep | Departamento | Municipio | Centro Poblado | Estaba en DIVIPOLA 2017 |
 ---------|--------------|-----------|----------------|-------------------------|
@@ -26,14 +25,13 @@ Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DAN
 | 97001012 | VAUPÉS       | MITÚ                   | 12 DE OCTUBRE| |
 | 97001013 | VAUPÉS       | MITÚ                   | TAPURUCUARA| |
 
-
-* El DANE corrigió el nombre de 5 centros poblados:
+* Corrigió el nombre de 1 centros poblados:
 
 |Código  	| Divipola2020	| Divipola2021 |
 |---------------|---------------|--------------|
 | 76828004 | DOSQUEBRADAS  | DOS QUEBRADAS |
 
-* El DANE retiró los siguientes 58 centros poblados:
+* Retiró los siguientes 58 centros poblados:
 
 |  codcp   |  departamento   |       municipio       |     centropoblado      |
 |----------|-----------------|-----------------------|------------------------|
