@@ -1,20 +1,20 @@
 Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DANE son:
 
 * Tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
-* Añadió 19 centros poblados.  Uno de estos estaba en el DIVIPOLA 2017 pero había sido retirado del DIVIPOLA 2018 (en el DIVIPOLA 2021 preserva el código que tenía en el DIVIPOLA 2017):
+* Añadió 19 centros poblados.  Tres de estos estaban en el DIVIPOLA 2017, pero creemos que fueron "movidos" de municipio/departamento en el DIVIPOLA 2018 (por la eliminación de 3 centros poblados con los mismos nombres que encontramos en el DIVIPOLA 2021) y a finales de 2020 volvieron a sus municipios y códigos iniciales .:
 
-| coddep | Departamento | Municipio | Centro Poblado | Estaba en DIVIPOLA 2017 |
----------|--------------|-----------|----------------|-------------------------|
-|  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA| |
-| 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS | SI |                  
-| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA| |
+| coddep | Departamento | Municipio | Centro Poblado | Estaba en DIVIPOLA 2017 | Código temporal 2018-2020 |
+---------|--------------|-----------|----------------|-------------------------|-----------------------|
+|  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA| | |
+| 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS | SI | 50350002 |                 
+| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA| | SI (con nombre LA TUNIA (CAQUETANIA)).| 50350011 |
 | 18753034 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | VILLA CARMONA| |
 | 27077034 | CHOCÓ        | BAJO BAUDÓ             | TOCASINA - DUBASA| |
 | 27372009 | CHOCÓ        | JURADÓ                 | CUPICA| |
 | 41357006 | HUILA        | ÍQUIRA                 | SAN MIGUEL| |
 | 50573015 | META         | PUERTO LÓPEZ           | PUEBLO NUEVO - GETSEMANÍ| |
 | 50686003 | META         | SAN JUANITO            | SAN JOSÉ| |
-| 52520007 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY| |
+| 52520007 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY| SI (con nombre BOCA DE CURAY) | 52835055 |
 | 52520015 | NARIÑO       | FRANCISCO PIZARRO      | OLIVO CURAY| |
 | 52520016 | NARIÑO       | FRANCISCO PIZARRO      | SANDER CURAY| |
 | 52520017 | NARIÑO       | FRANCISCO PIZARRO      | SOLEDAD CURAY I| |
