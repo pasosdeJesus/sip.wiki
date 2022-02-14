@@ -7,7 +7,7 @@ Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DAN
 ---------|--------------|-----------|----------------|-------------------------|-----------------------|
 |  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA| | |
 | 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS | SI | 50350002 |                 
-| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA| | SI (con nombre LA TUNIA (CAQUETANIA)).| 50350011 |
+| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA| SI (con nombre LA TUNIA (CAQUETANIA)).| 50350011 |
 | 18753034 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | VILLA CARMONA| |
 | 27077034 | CHOCÓ        | BAJO BAUDÓ             | TOCASINA - DUBASA| |
 | 27372009 | CHOCÓ        | JURADÓ                 | CUPICA| |
