@@ -74,6 +74,7 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   WHERE
   sip_departamento.id_pais=170
   AND sip_clase.fechadeshabilitacion IS NULL
+  AND sip_clase.id < 100000
   ORDER BY 2, 4, 6 );
 ```
 
