@@ -13,13 +13,13 @@ En sip la actualización del DIVIPOLA se concreta en:
 1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/20220213031520_divipola_2021.rb>
 2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/d128b602fc28543e5ba8124351d10affb4a3a108).
 
-La edición 2021 del DIVIPOLA respecto al 2020 tuvo pocos cambios --fueron muchos más de 2019 a 2021..
+La edición 2021 del DIVIPOLA respecto al 2020 tuvo pocos cambios e incluye un error.
 
 # 1. Fuente de datos
 
 Dado que el geoportal DANE ha estuvo fuera de servicio entre Nov.2021 y Ene.2022, comenzamos con un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre 2021 (ver <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>).
 
-Sin embargo este DIVIPOLA tenía un error en el código del municipio del centro poblado SAN JOSÉ, que es SAN JUANITO en META, pero que tenía código de municipio 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
+Sin embargo este DIVIPOLA tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
 
 Por eso como fuente de datos empleamos el DIVIPOLA 2021 suministrado pero con ese error corregido.
  
@@ -28,11 +28,11 @@ Cuenta con 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como
 
 # 2. Preparación de datos
  
-Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf),  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.  Lo consignamos aquí porque no hemos visto una publicación del DANE donde se aclare esto.
+Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf)  el uso de paréntesis y de guiónes en diversos nombres de centros poblados y municipios: los guiones suelen indicar nombres alternativos empleados por moradores y los paréntesis puede contener nombres antiguos o referencias para distinguir la ubicación de otras.  Lo consignamos aquí porque no hemos visto una publicación del DANE donde se aclare esto.
 
 La hoja de centros poblados se convirtió a CSV, se eliminaron filas sin datos y se renombraron las columnas a: `cod_departamento`, `departamento`, `cod_municipio`, `municipio`, `cod_centropoblado`, `centropoblado`	y `tipo_centropoblado`.  Notamos que la conversión (con LibreOffice 7) dejó como enteros (sin los ceros iniciales) las columnas con código.
 
-El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2021/DIVIPOLA_DANE_2021.csv>
+Tras corregir el error mencionado, el CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2021/DIVIPOLA_DANE_2021_corregido.csv>
 
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
