@@ -290,31 +290,45 @@ Encontramos 19:
 | 97001013 | VAUPÉS       | MITÚ                   | TAPURUCUARA|
 
 
-Buscamos entre los ya registrados en sip:
+Buscamos entre los ya registrados en sip con el mismo código:
 ```
-SELECT sc.id, sc.id_clalocal+sm.id_munlocal*1000+sd.id_deplocal*1000000 as codantiguo, sd.nombre, sm.nombre, sc.nombre, sc.fechadeshabilitacion, sc.observaciones
- FROM sip_clase AS sc 
- JOIN sip_municipio AS sm ON sc.id_municipio=sm.id 
- JOIN sip_departamento AS sd ON sm.id_departamento=sd.id 
- WHERE (sc.nombre, sd.id_deplocal*1000 + sm.id_munlocal) IN 
-  (SELECT d.centropoblado, d.codmun FROM divipola_oficial_2021_corregido AS d
-    WHERE d.codcp NOT IN (
+SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM divipola_oficial_2021_corregido AS d 
+  JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170 
+  JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
+  JOIN sip_clase AS cla ON cla.id_municipio=mun.id AND cla.id_clalocal=d.codcp%1000 
+  WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
-    ) ORDER BY codcp
-  )
-;
+  ) ORDER BY d.codcp;
+```
+Y encontramos 3, uno con nombre idéntico y los otros 2 con leve cambio en el nombre:
+
+| departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior| observación |                                                                     |--------------+------------------------+----------------+----------+-----------------------|
+| CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS      | 18753011 | LOS POZOS |  No está en DIVIPOLA 2018 |
+| CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA       | 18753023 | LA TUNIA (CAQUETANIA) | No está en DIVIPOLA 2018 |
+| NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY | 52520007 | BOCA DE CURAY | No está en DIVIPOLA 2018 |
+
+
+También buscamos entre los ya registrados en sip con código diferente pero en el mismo municipio y con nombre similar pero no obtuvimos registros adicionales:
+```
+SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre 
+  FROM divipola_oficial_2021_corregido AS d 
+  JOIN sip_departamento AS dep ON dep.id_pais=170 AND dep.id_deplocal=d.coddep 
+  JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
+  JOIN sip_clase AS cla ON cla.id_municipio=mun.id 
+  WHERE d.codcp NOT IN ( 
+        SELECT DISTINCT codcp
+        FROM divipola_sip as s
+  ) 
+  AND (soundexesp(cla.nombre)=soundexesp(d.centropoblado) OR 
+    cla.nombre LIKE ('%' || d.centropoblado || '%') OR
+    d.centropoblado LIKE ('%' || cla.nombre || '%') ) 
+  ORDER BY d.codcp;
 ```
 
-y encontramos uno
+Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.
 
-|  id  | codantiguo | nombre  |         nombre         |  nombre   | fechadeshabilitacion |        observaciones        |
-|------|------------|---------|------------------------|-----------|----------------------|-----------------------------|
-| 1872 |   18753011 | CAQUETÁ | SAN VICENTE DEL CAGUÁN | LOS POZOS | 2019-03-31           |   No está en DIVIPOLA 2018. |
-
-y revisando listados históricos del DIVIPOLA encontramos que estaba presente con ese código en los DIVIPOLAs del 2008 al 2017 y que fue retirado con el DIVIPOLA 2018.
-
-Vuelve a habilitarse y se insertan los demás con ayuda de:
+Esos 3 se actualizan y se vuelven a habilitar.  Los demás se insertan con ayuda de:
 ```
 SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones) ' || 
   ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || ', ''Agregado en DIVIPOLA 2021'')'
