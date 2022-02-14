@@ -303,7 +303,8 @@ SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM div
 ```
 Y encontramos 3, uno con nombre idéntico y los otros 2 con leve cambio en el nombre:
 
-| departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior | observación |                                                                     |--------------|------------------------|----------------|----------|-----------------------|---|
+| departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior | observación |
+|--------------|------------------------|----------------|----------|-----------------------|---|
 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS      | 18753011 | LOS POZOS |  No está en DIVIPOLA 2018 |
 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA       | 18753023 | LA TUNIA (CAQUETANIA) | No está en DIVIPOLA 2018 |
 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY | 52520007 | BOCA DE CURAY | No está en DIVIPOLA 2018 |
