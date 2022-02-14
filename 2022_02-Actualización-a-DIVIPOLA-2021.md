@@ -17,9 +17,11 @@ La edición 2021 del DIVIPOLA respecto al 2020 tuvo pocos cambios --fueron mucho
 
 # 1. Fuente de datos
 
-Dado que el geoportal DANE ha estado fuera de servicio desde finales de 2021, se empleó un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre 2021 (ver <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>)
+Dado que el geoportal DANE ha estuvo fuera de servicio entre Nov.2021 y Ene.2022, comenzamos con un DIVIPOLA de Diciembre de 2021 suministrado por el DANE en respuesta a derecho de petición de Diciembre 2021 (ver <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2020/correcciones/Derecho_de_peticion_correcciones_Veredal_2020.pdf>).
 
-Se trata de un listado de centros poblados cada uno con código, departamento, municipio y tipo de centro poblado.
+Sin embargo este DIVIPOLA tenía un error en el código del municipio del centro poblado SAN JOSÉ, que es SAN JUANITO en META, pero que tenía código de municipio 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
+
+Por eso como fuente de datos empleamos el DIVIPOLA 2021 suministrado pero con ese error corregido.
  
 Cuenta con 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (son 1101 pero el DIVIPOLA cuenta como municipios 20 áreas no municipalizadas y la Isla de San Andrés), 7845 centros poblados (58 menos que en el DIVIPOLA 2020) de los cuales 1103 tienen tipo CM (Cabecera Municipal) y 6742 con tipo CP (Centro Poblado).
 
@@ -38,7 +40,7 @@ El CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-poli
 El CSV se importó a una base de datos de sip así:
 
 ```sql
-CREATE TABLE divipola_oficial_2021 (
+CREATE TABLE divipola_oficial_2021_corregido (
         coddep integer,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
         codmun integer,
@@ -48,7 +50,7 @@ CREATE TABLE divipola_oficial_2021 (
         tipocp VARCHAR(6)
 );
 
-COPY divipola_oficial_2021 FROM '/tmp/DIVIPOLA_DANE_2021.csv' DELIMITER ',' CSV HEADER;
+COPY divipola_oficial_2021_corregido FROM '/tmp/DIVIPOLA_DANE_2021_corregido.csv' DELIMITER ',' CSV HEADER;
 ```
 Que da una cuenta de 7845 registros.
 
@@ -82,23 +84,23 @@ Esta daba una cuenta de 7884 registros correspondientes a los vigentes en 2020.
 
 En ambos se contaron 33 departamentos:
 ```sql
-SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2021;
+SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2021_corregido;
 SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
 ```
 
 Se constató que los códigos eran iguales:
 ```sql
 SELECT s.coddep FROM divipola_sip AS s 
-  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2021 as d);
+  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2021_corregido as d);
 
-SELECT d.coddep FROM divipola_oficial_2021 AS d   
+SELECT d.coddep FROM divipola_oficial_2021_corregido AS d   
   WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
 ```
 
 Se compararon nombres y resultaron todos iguales:
 ```sql
 SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
-  JOIN divipola_oficial_2021 as d
+  JOIN divipola_oficial_2021_corregido as d
   ON s.coddep=d.coddep
   WHERE s.departamento<>d.departamento
 ;
@@ -108,7 +110,7 @@ SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s
 
 Se contaron 1121 municipios en ambos:
 ```sql
-SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2021 ;
+SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2021_corregido ;
 SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
 ```
 
@@ -117,29 +119,24 @@ Se compararon códigos sin encontrar diferencias:
 SELECT DISTINCT s.codmun FROM divipola_sip AS s
   WHERE s.codmun NOT IN (
         SELECT DISTINCT codmun
-        FROM divipola_oficial_2021 as d
+        FROM divipola_oficial_2021_corregido as d
 );
 
-SELECT DISTINCT d.codmun FROM divipola_oficial_2021 AS d
+SELECT DISTINCT d.codmun FROM divipola_oficial_2021_corregido AS d
   WHERE d.codmun NOT IN (
         SELECT DISTINCT codmun
         FROM divipola_sip as s
 );
 ```
 
-Se buscaron diferencias en nombres
+Se buscaron diferencias en nombres, pero no hay
 ```sql
 SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2021 as d
+  JOIN divipola_oficial_2021_corregido as d
   ON s.codmun=d.codmun
   WHERE s.municipio<>d.municipio
 ;
 ```
-Se encontró 1 diferencia:
-
-|codmun |    sip 2021     |      divipola 2021  | sip 2022 |
-|-------|-----------------|---------------------|------|
-| 50683 | SAN JUAN DE ARAMA | SAN JUANITO | SAN JUANITO (SAN JUAN DE ARAMA) | 
 
 # 6. Comparación de centros poblados con los de sip
 
@@ -150,7 +147,7 @@ SELECT COUNT(DISTINCT codcp) FROM divipola_sip;
 
 - Divipola 2021  cuenta 7845
 ```sql
-SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2021 ;
+SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2021_corregido ;
 ```
 
 ## 6.1 Centros poblados que se sacaron de DIVIPOLA 2021 respecto a los que tenía sip
@@ -160,7 +157,7 @@ Ubicamos los que están en sip pero no en DIVIPOLA 2021:
 SELECT s.codcp, s.departamento, s.municipio, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2021 as d
+        FROM divipola_oficial_2021_corregido as d
 ) ORDER BY 1;
 ```
 Dan 58 registros:
@@ -235,7 +232,7 @@ SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No est�
 FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2021 as d
+        FROM divipola_oficial_2021_corregido as d
 ) ORDER BY s.codcp;
 ```
 
@@ -261,7 +258,7 @@ CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
 ## 6.2 Centros poblados que se agregaron 
 Examinando los nuevos de DIVIPOLA 2021:
 ```sql
-SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola_oficial_2021 AS d
+SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola_oficial_2021_corregido AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
@@ -299,7 +296,7 @@ SELECT sc.id, sc.id_clalocal+sm.id_munlocal*1000+sd.id_deplocal*1000000 as codan
  JOIN sip_municipio AS sm ON sc.id_municipio=sm.id 
  JOIN sip_departamento AS sd ON sm.id_departamento=sd.id 
  WHERE (sc.nombre, sd.id_deplocal*1000 + sm.id_munlocal) IN 
-  (SELECT d.centropoblado, d.codmun FROM divipola_oficial_2021 AS d
+  (SELECT d.centropoblado, d.codmun FROM divipola_oficial_2021_corregido AS d
     WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
@@ -335,7 +332,7 @@ Se encuentra 1 diferencia
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
-  divipola_sip AS s JOIN divipola_oficial_2021 AS d 
+  divipola_sip AS s JOIN divipola_oficial_2021_corregido AS d 
   ON s.codcp=d.codcp
   WHERE s.centropoblado != d.centropoblado
   ORDER BY s.codcp
@@ -347,7 +344,7 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 |---------------|-----------------------|----------------|--|
 | 76828004 | DOSQUEBRADAS  | DOS QUEBRADAS | DOS QUEBRADAS |
 
-Se revisaron y se actualizan en sip.
+Se revisó y se actualizó en sip.
 
 
 ## 6.4 Cambio en tipo de centro poblado
@@ -355,7 +352,7 @@ Se revisaron y se actualizan en sip.
 Se encuentra uno introducido con DIVIPOLA 2020 pero que nos había hecho falta cambiar:
 ```sql
 SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipocp, d.tipocp FROM 
-  divipola_sip AS s JOIN divipola_oficial_2021 AS d 
+  divipola_sip AS s JOIN divipola_oficial_2021_corregido AS d 
   ON s.codcp=d.codcp
   WHERE s.tipocp != UPPER(d.tipocp)
   ORDER BY s.codcp
@@ -365,8 +362,6 @@ SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipo
 | sip_idcp |  codcp   | departamento |     municipio     | centropoblado | tipocp | tipocp  |
 |----------|----------|--------------|-------------------|---------------|--------|--------|
 |     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
-
-
 
 
 # 7. Verificación de la migración
@@ -381,3 +376,5 @@ cd test/dummy
 bin/rails sip:vuelcabasicas
 cp db/datos-basicas.sql ../../db/
 ```
+
+#
