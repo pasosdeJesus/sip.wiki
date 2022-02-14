@@ -327,7 +327,7 @@ SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre
   ORDER BY d.codcp;
 ```
 
-Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.
+Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.  Notamos también que hay 3 centro poblados con los mismos nombres pero en diferente municipio que eliminaron en el DIVIPOLA 2021.  Por lo visto fueron movidos erradamente de municipio desde 2018 hasta mediados de 2020.
 
 Esos 3 se actualizan y se vuelven a habilitar.  Los demás se insertan con ayuda de:
 ```sql
