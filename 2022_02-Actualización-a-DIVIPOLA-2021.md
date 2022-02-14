@@ -11,7 +11,7 @@ Si no está interesado en los detalles técnicos sino en los cambios del DIVIPOL
 
 En sip la actualización del DIVIPOLA se concreta en:
 1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/20220213031520_divipola_2021.rb>
-2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/).
+2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](https://github.com/pasosdeJesus/sip/commit/d128b602fc28543e5ba8124351d10affb4a3a108).
 
 La edición 2021 del DIVIPOLA respecto al 2020 tuvo pocos cambios --fueron muchos más de 2019 a 2021..
 
