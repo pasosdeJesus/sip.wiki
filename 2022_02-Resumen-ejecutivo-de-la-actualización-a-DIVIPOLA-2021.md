@@ -25,7 +25,7 @@ Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DAN
 | 97001012 | VAUPÉS       | MITÚ                   | 12 DE OCTUBRE| |
 | 97001013 | VAUPÉS       | MITÚ                   | TAPURUCUARA| |
 
-* Corrigió el nombre de 1 centros poblados:
+* Corrigió el nombre de un centro poblado:
 
 |Código  	| Divipola2020	| Divipola2021 |
 |---------------|---------------|--------------|
