@@ -36,7 +36,7 @@ El DANE reconoció los 3 errores en el DIVIPOLA vigente a 10.Ago.2020 y publicó
 * Respuesta del 10.Ago: https://github.com/pasosdeJesus/sip/blob/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/20202400198471%20-%20CARLOS%20DURAN%20-%20Posibles%20errores%20en%20DIVIPOLA%20vigente%20y%202019.pdf
 * Nuevo DIVIPOLA resultante: https://github.com/pasosdeJesus/sip/raw/datos2020/geografia/respuesta_derecho_de_peticion_DIVIPOLA/Listados_DIVIPOLA%20(6).xlsx
 
-Si usa un sistema de información basado en sip (como CRECER, SIVeL o SI-JRSCOL), una vez actualice podrá ver el detalle de los cambios así:
+Si usa un sistema de información basado en sip (como SIVeL o SI-JRSCOL), una vez actualice podrá ver el detalle de los cambios así:
 * Dirigase a Tablas Básicas, eliga Municipio, en el filtro Observaciones escriba DIVIPOLA 2019 y presione el botón Filtrar, verá un resultado con 10 registros modificados.
 ![10 Cambios a Municipios](https://user-images.githubusercontent.com/701221/88420629-cb791300-cdac-11ea-84bb-f08ee228406a.png)
 * Dirigase a Tablas Básicas, eliga Centro Poblado, en el filtro Observaciones escriba DIVIPOLA 2019 y presiones el botón Filtrar, verá un resultado con 4807 registros modificados.
