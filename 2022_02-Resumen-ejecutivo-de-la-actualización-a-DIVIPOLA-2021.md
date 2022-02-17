@@ -1,9 +1,9 @@
 Respecto al DIVIPOLA 2020 las novedades en el DIVIPOLA 2021 publicado por el DANE son:
 
 * Tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
-* Añadió 19 centros poblados.  Tres de estos estaban en el DIVIPOLA 2017, pero creemos que fueron "movidos" de municipio/departamento en el DIVIPOLA 2018 (por la eliminación de 3 centros poblados con los mismos nombres que encontramos en el DIVIPOLA 2021) y a finales de 2020 volvieron a sus municipios y códigos iniciales .:
+* Añadió 19 centros poblados.  Tres de estos estaban en DIVIPOLAs anteriores (incluso duplicados):
 
-| coddep | Departamento | Municipio | Centro Poblado | Estaba en DIVIPOLA 2017 | Código temporal 2018-2020 |
+| coddep | Departamento | Municipio | Centro Poblado | Estaba en DIVIPOLA 2015 | Código cambiado/duplicado e.g.2018 |
 ---------|--------------|-----------|----------------|-------------------------|-----------------------|
 |  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA| | |
 | 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS | SI | 50350002 |                 
