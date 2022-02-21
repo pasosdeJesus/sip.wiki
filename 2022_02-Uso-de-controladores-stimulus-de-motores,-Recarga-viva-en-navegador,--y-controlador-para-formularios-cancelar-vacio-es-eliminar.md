@@ -32,15 +32,15 @@ Dado esto, para usar los controladores stimulus de los motores:
 2.  `esbuild` podrá operar con estos controladores siempre que al compilar se use la opción 
   `--preserve-symlinks`. Por eso si hace falta edite su archivo `package.json` y cambie la tarea 
   `build` para agregarla. i.e:
-```json
-"scripts": {
-    "build": "esbuild app/javascript/*.* --preserve-symlinks --bundle --sourcemap --outdir=app/assets/builds"
-}
-```
+   ```json
+   "scripts": {
+        "build": "esbuild app/javascript/*.* --preserve-symlinks --bundle --sourcemap --outdir=app/assets/builds"
+    }
+    ```
     o si emplea el API de `esbuild` añada al objeto pasado al método `build`:
-```
-preserveSymlinks: true
-```
+    ```
+    preserveSymlinks: true
+    ```
 
 #  Recarga viva en navegador y uso de `foreman`
 
