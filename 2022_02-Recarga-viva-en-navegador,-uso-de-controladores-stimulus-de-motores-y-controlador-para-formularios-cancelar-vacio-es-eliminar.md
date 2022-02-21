@@ -3,7 +3,7 @@
 
 # Controladores stimulus de motores disponibles en aplicación
 
-* Dejar los controladores stimulus de motoroes en `app/javascript/controllers`
+* Dejar los controladores stimulus de motores en `app/javascript/controllers`
 * En la aplicación donde se vayan a usar, una vez el motor esté en el Gemfile ejecutar
 ```
 bin/rails sip:stimulus_motores
