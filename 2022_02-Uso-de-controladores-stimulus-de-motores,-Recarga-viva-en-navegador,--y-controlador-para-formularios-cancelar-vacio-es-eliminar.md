@@ -12,7 +12,8 @@
   (en un directorio con el nombre del motor) y después ejecutará la tarea `stimulus:manifest:udpate` 
   que regenerará el archivo `app/javascript/controllers/index.js` referenciando los controladores 
   de la aplicación y de los motores.   Así un controlador del motor `sip` de nombre `mi-controlador` se 
-  podrá referenciar como `sip--mi-controlador`.
+  podrá referenciar como `sip--mi-controlador`.  Recomendamos que en `.gitignore` agregue cada directorio
+  enlazado de motores en `app/javascript/controllers`
 * `esbuild` podrá operar con estos controladores siempre que al compilar se use la opción 
   `--preserve-symlinks`. Por eso si hace falta edite su archivo `package.json` y cambie la tarea 
   `build` para agregarla. i.e:
@@ -26,4 +27,6 @@
 preserveSymlinks: true
 ```
 
-#  Recarga viva en navegador
+#  Recarga viva en navegador y uso de `foreman`
+
+Como se explica en el artículo 
