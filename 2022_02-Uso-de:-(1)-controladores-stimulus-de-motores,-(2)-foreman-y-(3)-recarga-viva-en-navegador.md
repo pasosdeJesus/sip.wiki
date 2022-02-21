@@ -33,9 +33,11 @@ Dado esto, para usar los controladores stimulus de los motores:
   `--preserve-symlinks`. Por eso si hace falta edite su archivo `package.json` y cambie la tarea 
   `build` para agregarla. i.e:
 
+     ```
        "scripts": {
             "build": "esbuild app/javascript/*.* --preserve-symlinks --bundle --sourcemap --outdir=app/assets/builds"
         }
+     ```
 
     o si emplea el API de `esbuild` añada al objeto pasado al método `build`:
 
