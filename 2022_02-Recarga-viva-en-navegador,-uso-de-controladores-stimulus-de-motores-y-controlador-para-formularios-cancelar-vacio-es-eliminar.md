@@ -12,7 +12,12 @@ Esta es una tarea rake que enlazará los directorios `app/javascript/controllers
 * esbuild podrá operar con estos siempre que al compilar se use la opción --preserve-symlinks. Por eso si hace falta edit su archivo package.json y cambie la tarea build para agregarla. i.e:
 ```json
 "scripts": {
-    "build": "esbuild app/javascript/*.* --preserve-symlinks --bundle --sourcem
+    "build": "esbuild app/javascript/*.* --preserve-symlinks --bundle --sourcemap --outdir=app/assets/builds"
 }
 ```
+o si emplea el API de esbuild añada al objeto pasado al método build:
+```
+preserveSymlinks: true
+```
 
+```
