@@ -44,4 +44,45 @@ Dado esto, para usar los controladores stimulus de los motores:
 
 #  Recarga viva en navegador y uso de `foreman`
 
+En su archivo .env agregue 
+
+```
+if (test "$MAQRECVIVA" = "") then { # Recarga viva
+￼  export MAQRECVIVA="192.168.10.1"
+} fi;
+if (test "$PUERTORECVIVA" = "") then { # Puerto para recarga viva
+   export PUERTORECVIVA=4600
+} fi;
+```
+
+Copie en el mismo directorio de `package.json` el script `esbuild-des.config.js` así:
+```
+ftp https://raw.githubusercontent.com/pasosdeJesus/cor1440_gen/main/test/dummy/esbuild-des.config.js
+```
+Este script se basa en el de <https://www.colby.so/posts/live-reloading-with-esbuild-and-rails> y lo que hace es:
+* Ejecutará un servidor web en el puerto `PUERTORECVIVA` del computador `MAQRECVIVA` para enviar notificaciones
+  a los clientes que se conecten cada vez que se complete una construycción de fuentes.
+* Ejecutará `esbuild` en modo observación (del inglés watch, que recompila fuentes cada vez que nota un cambio 
+  en las mismas en el sistema de archivos) y a cada empaquetado que produce la agrega un "pie de página" para 
+  conectarse con el servidor web y hacer que el navegador recargue la página cada vez que reciba una 
+  notificación de compilación completada.
+
+foreman es muy útil para tener simultaneamente un proceso para la recompilación de las fuentes javascript y otro con la aplicación rails corriendo, los mensajes que cada uno produzca irán precedidos de un color distintivo.  Para su operación
+requiere un archivo Procfile con el siguiente contenido: 
+```Procfile
+rails: R=f bin/corre                                                             
+js: yarn start --watch  
+```
+
+Debe modificarse `package.json` para agregar en la sección scripts:
+```
+"start": "node esbuild-des.config.js"
+```
+
+Y `bin/corre` también debe modificarse para usar foreman.  Puede copiar el de <https://github.com/pasosdeJesus/cor1440_gen/blob/main/test/dummy/bin/corre> con:
+```
+ftp -o bin/corre https://raw.githubusercontent.com/pasosdeJesus/cor1440_gen/main/test/dummy/bin/corre
+```
+
+
 Como se explica en el artículo 
