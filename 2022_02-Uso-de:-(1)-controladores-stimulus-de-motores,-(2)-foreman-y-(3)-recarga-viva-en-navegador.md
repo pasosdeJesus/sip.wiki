@@ -70,7 +70,14 @@ Este script se basa en el de <https://www.colby.so/posts/live-reloading-with-esb
   conectarse con el servidor web y hacer que el navegador recargue la página cada vez que reciba una 
   notificación de compilación completada.
 
-foreman es muy útil para tener simultaneamente un proceso para la recompilación de las fuentes javascript y otro con la aplicación rails corriendo, los mensajes que cada uno produzca irán precedidos de un color distintivo.  Para su operación
+foreman es muy útil para tener simultaneamente un proceso para la recompilación de las fuentes javascript y otro con la aplicación rails corriendo, los mensajes que cada uno produzca irán precedidos de un color distintivo.  
+Instalelo con
+
+```
+doas gem install foreman
+```
+
+Para su operación
 requiere un archivo Procfile con el siguiente contenido: 
 ```Procfile
 rails: R=f bin/corre                                                             
