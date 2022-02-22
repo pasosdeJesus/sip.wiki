@@ -94,13 +94,13 @@ Y `bin/corre` también debe modificarse para usar foreman.  Puede copiar el de <
 ftp -o bin/corre https://raw.githubusercontent.com/pasosdeJesus/cor1440_gen/main/test/dummy/bin/corre
 ```
 
-Para
+Su uso se resume a continuación.
 
 | orden | Que hace |
 |---|---|
-| bin/corre | Instala dependencias, borra compilaciones pasadas y caches, recompila e inicia aplicacion rails y esbuild obsevador con foreman|
-| R=r bin/corre | Borra compilaciones pasadas y caches, recompila e inicia aplicación rails y esbuild observador con foreman |
-| R=1 bin/corre | Inicia aplicación rails y esbuild observador con foreman |
-| R=f bin/corre | Inicia aplicación rails sin foreman |
+| `bin/corre` | Instala dependencias, borra compilaciones pasadas y caches, recompila e inicia aplicacion rails y esbuild obsevador con foreman|
+| `R=r bin/corre` | Borra compilaciones pasadas y caches, recompila e inicia aplicación rails y esbuild observador con foreman |
+| `R=1 bin/corre` | Inicia aplicación rails y esbuild observador con foreman |
+| `R=f bin/corre` | Inicia aplicación rails sin foreman |
 
 
