@@ -47,7 +47,7 @@ if (test "$MAQRECVIVA" = "") then { # Recarga viva
 ￼  export MAQRECVIVA="192.168.10.1"
 } fi;
 if (test "$PUERTORECVIVA" = "") then { # Puerto para recarga viva
-   export PUERTORECVIVA=4600
+   export PUERTORECVIVA=4500
 } fi;
 ```
 
