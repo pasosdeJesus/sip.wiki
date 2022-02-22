@@ -38,8 +38,6 @@ Dado esto, para usar los controladores stimulus de los motores de una aplicació
         }
      ```
 
-    o si emplea el API de `esbuild` añada al objeto pasado al método `build`:
-
 #  Recarga viva en navegador y uso de `foreman`
 
 En su archivo .env agregue 
