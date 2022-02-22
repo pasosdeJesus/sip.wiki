@@ -53,7 +53,7 @@ if (test "$PUERTORECVIVA" = "") then { # Puerto para recarga viva
 
 Copie en el mismo directorio de `package.json` el script `esbuild-des.config.js` así:
 ```
-ftp https://raw.githubusercontent.com/pasosdeJesus/cor1440_gen/main/test/dummy/esbuild-des.config.js
+ftp https://raw.githubusercontent.com/pasosdeJesus/sip/main/test/dummy/esbuild-des.config.js
 ```
 Este script se basa en el de <https://www.colby.so/posts/live-reloading-with-esbuild-and-rails> y lo que hace es:
 * Ejecutará un servidor web en el puerto `PUERTORECVIVA` del computador `MAQRECVIVA` para enviar notificaciones
@@ -82,18 +82,24 @@ Debe modificarse `package.json` para agregar en la sección scripts:
 "start": "node esbuild-des.config.js"
 ```
 
-Y `bin/corre` también debe modificarse para usar foreman.  Puede copiar el de <https://github.com/pasosdeJesus/cor1440_gen/blob/main/test/dummy/bin/corre> con:
+Y `bin/corre` también debe modificarse para usar foreman.  Puede copiar el de <https://github.com/pasosdeJesus/sip/blob/main/test/dummy/bin/corre> con:
 ```
-ftp -o bin/corre https://raw.githubusercontent.com/pasosdeJesus/cor1440_gen/main/test/dummy/bin/corre
+ftp -o bin/corre https://raw.githubusercontent.com/pasosdeJesus/sip/main/test/dummy/bin/corre
 ```
 
 Su uso se resume a continuación.
 
-| orden | Que hace |
-|---|---|
-| `bin/corre` | Instala dependencias, borra compilaciones pasadas y caches, recompila e inicia aplicacion rails y esbuild obsevador con foreman|
-| `R=r bin/corre` | Borra compilaciones pasadas y caches, recompila e inicia aplicación rails y esbuild observador con foreman |
-| `R=1 bin/corre` | Inicia aplicación rails y esbuild observador con foreman |
-| `R=f bin/corre` | Inicia aplicación rails sin foreman |
+<dl>
+  <dt>Lower cost</dt>
+  <dd>The new version of this product costs significantly less than the previous one!</dd>
+  <dt>Easier to use</dt>
+  <dd>We've changed the product so that it's much easier to use!</dd>
+</dl>
+| Orden | Instala dependencias | Borra compilaciones y recompila | Inicia esbuild y rails con foreman |
+|---|---|--|--|
+| `bin/corre` | Si | Si | Si |
+| `R=r bin/corre` |  | Si | Si |
+| `R=1 bin/corre` |  |  | Si |
+| `R=f bin/corre` |  |  | Solo rails sin foreman |
 
 
