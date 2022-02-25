@@ -7,8 +7,8 @@ de `app/javascript/` con punto de entrada `app/javascript/application.js` para d
 
 También suponemos que en su aplicación usa `stimulus` reciente y que lo instaló con 
 `bin/rails stimullus:install` por lo que tiene:
-* En su `Gemfile` está la gema `stimulus-rails`.
-* Un directorio `app/javascript/controllers` que incluye archivos `index.js` (que carga los controladores existentes) y  
+* `stimulus-rails` en su `Gemfile`.
+* Un directorio `app/javascript/controllers` que incluye los archivos: `index.js` (que carga los controladores existentes) y  
 `app/javascript/controllers/application.js` que inicializa Stimulus.
 * Que el punto de entrada principal `app/javascript/application.js` incluye los controladores Stimulus mediante:
 ```js
