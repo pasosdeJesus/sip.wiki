@@ -74,7 +74,7 @@ Para su operación
 requiere un archivo Procfile con el siguiente contenido: 
 ```Procfile
 rails: R=f bin/corre                                                             
-js: yarn start --watch  
+js: (. .env && yarn start --watch )
 ```
 
 Debe modificarse `package.json` para agregar en la sección scripts:
