@@ -1,7 +1,7 @@
 # 1. Experimentos para actualizar a rails7
 
 Rails 7 da nuevas posibilidades para integración con Javascript al lado del cliente, sin embargo son muchas opciones mutuamente excluyentes por lo que experimentamos con:
-* Alejarnos de webpacker porque requiere bastantes recursos computacionales y su configuración es compleja y en su lugar probar con:
+* Alejarnos de webpacker porque requiere bastantes recursos computacionales, su configuración es compleja y emplea infraestructura de node.js con problemas (ver https://www.youtube.com/watch?v=M3BM9TB-8yA) y en su lugar probar con:
   * Importmaps
   * `jsbundling-rails` y `esbuild`
 * `mrujs` como remplazo a `@rails/ujs`  (a futuro sería interesante experimentar con `StimulusReflex`)
