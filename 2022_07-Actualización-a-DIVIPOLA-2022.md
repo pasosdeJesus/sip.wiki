@@ -79,7 +79,7 @@ SELECT sd.id, id_deplocal, sd.nombre FROM sip_departamento AS sd
 Pero no se encuentran, así que coinciden códigos.
 
 Se buscan departamentos con nombres diferentes, pero no se encuentran, los nombres de todos coinciden:
-```
+```sql
 SELECT coddep, departamento, sd.nombre
   FROM divipola202207_dep AS d 
   JOIN sip_departamento AS sd 
@@ -92,7 +92,7 @@ SELECT coddep, departamento, sd.nombre
 ```
 
 Se miden distancias de la latitud y longitud que vienen ahora en DIVIPOLA con las que tenemos en sip:
-```
+```sql
 SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
   FROM divipola202207_dep AS d 
   JOIN sip_departamento AS sd 
@@ -200,7 +200,7 @@ Que da un registro:
 Que se actualiza en sip.
 
 Se miden distancias de la latitud y longitud que vienen ahora en DIVIPOLA con las que tenemos en sip:
-```
+```sql
 SELECT codmun, departamento, municipio, sqrt((m.latitud-sm.latitud)^2+(m.longitud-sm.longitud)^2) as dist, m.latitud, m.longitud
   FROM divipola202207_mun AS m 
   JOIN sip_departamento AS sd 
@@ -239,7 +239,6 @@ SELECT 'UPDATE sip_municipio SET latitud=''' || m.latitud ||
 El CSV de Centros poblados se importó así:
 ```sql
 CREATE TABLE divipola202207_cp (
-
         coddep integer,
         departamento VARCHAR(512) COLLATE es_co_utf_8,
         codmun integer,
@@ -389,7 +388,7 @@ FROM divipola_sip AS s
 
 Con \copy este resultado se envía a un archivo en el sistema de archivos para posteriormente agregarlo a la migración.
 
-```
+```sql
 \COPY (SELECT ...) TO '/tmp/deshabilita.sql';
 ``` 
 
