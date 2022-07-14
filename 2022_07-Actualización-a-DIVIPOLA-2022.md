@@ -141,7 +141,6 @@ Que importa 1121 registros.
 Se verifica consistencia en los 1121 municipios con departamentos con:
 ```sql
 SELECT count(*) FROM divipola202207_mun AS m JOIN divipola202207_dep AS d ON d.coddep=m.coddep;
-Los códigos del DIVIPOLA ya están en sip:
 ```
 
 Y que todo departamento tenga municipios con:
@@ -235,112 +234,72 @@ SELECT 'UPDATE sip_municipio SET latitud=''' || m.latitud ||
 ;
 ```
 
+## 3.3 Centros poblados 
+
+El CSV de Centros poblados se importó así:
+```sql
+CREATE TABLE divipola202207_cp (
+
+        coddep integer,
+        departamento VARCHAR(512) COLLATE es_co_utf_8,
+        codmun integer,
+        municipio VARCHAR(512) COLLATE es_co_utf_8,
+        codcp integer,
+        centropoblado VARCHAR(512) COLLATE es_co_utf_8,
+        tipocp VARCHAR(16),
+        latitud DOUBLE precision,
+        longitud DOUBLE precision
+);
+
+COPY divipola202207_cp FROM '/var/division-politica/Colombia/2022/DIVIPOLA_CentrosPoblados-2022-07.csv' DELIMITER ';' CSV HEADER;
+```
+
+Que importa 7730 registros.
 
 
+Se verifica consistencia con municipios con:
+```sql
+SELECT count(*) FROM divipola202207_cp AS c JOIN divipola202207_mun AS m ON c.codmun=m.codmun;
+```
 
+Y que todo municipio tenga centros poblados con:
+```sql
+SELECT m.codmun, COUNT(codcp) FROM divipola202207_cp AS c 
+  JOIN divipola202207_mun AS m ON m.codmun=c.codmun 
+  GROUP BY 1 
+  HAVING COUNT(codcp)=0
+```
 
-SELECT coddep, departamento, municipio, sm.nombre, id_deplocal*1000+id_munlocal FROM
-  divipola202207_mun AS m JOIN divipola202207_dep AS d ON d.coddep=m.coddep
- m.nombresqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
-  FROM divipola202207_dep AS d 
-  JOIN sip_departamento AS sd ON d.fechadeshabilitacion IS NULL 
-    AND d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre) AND sd.id_pais=170
-
-Se hizo la vista:
+Se crea vista que facilita comparaciones:
 ```sql
 CREATE OR REPLACE VIEW divipola_sip AS (SELECT
-  sip_departamento.id_deplocal AS coddep,
-  sip_departamento.nombre AS departamento,
-  sip_departamento.id_deplocal*1000+sip_municipio.id_munlocal AS codmun,
-  sip_municipio.nombre AS municipio,
-  sip_departamento.id_deplocal*1000000 +
-  sip_municipio.id_munlocal*1000+sip_clase.id_clalocal AS codcp,
-  sip_clase.nombre AS  centropoblado,
-  sip_clase.id_tclase AS tipocp,
-  sip_clase.id AS sip_idcp
-  FROM
-  sip_departamento
-  JOIN sip_municipio ON sip_municipio.id_departamento=sip_departamento.id
-  JOIN sip_clase ON sip_clase.id_municipio=sip_municipio.id
-  WHERE
-  sip_departamento.id_pais=170
-  AND sip_clase.fechadeshabilitacion IS NULL
-  AND sip_clase.id < 100000
+  sd.id_deplocal AS coddep,
+  sd.nombre AS departamento,
+  sd.id_deplocal*1000+sm.id_munlocal AS codmun,
+  sm.nombre AS municipio,
+  sd.id_deplocal*1000000 +
+  sm.id_munlocal*1000+sc.id_clalocal AS codcp,
+  sc.nombre AS  centropoblado,
+  sc.id_tclase AS tipocp,
+  sc.latitud AS latitud,
+  sc.longitud AS longitud,
+  sc.id AS sip_idcp
+  FROM sip_clase AS sc 
+  JOIN sip_municipio AS sm ON 
+    sc.fechadeshabilitacion IS NULL
+    AND sm.fechadeshabilitacion IS NULL
+    AND sc.id_municipio=sm.id
+  JOIN sip_departamento AS sd ON
+    sd.fechadeshabilitacion IS NULL
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND sm.id_departamento=sd.id
+  WHERE sc.id < 100000
   ORDER BY 2, 4, 6 );
 ```
 
-Esta daba una cuenta de 7884 registros correspondientes a los vigentes en 2020.
+Esta daba una cuenta de 7845 registros correspondientes a los vigentes en 2021 (es decir el DIVIPOLA 2022 tiene 15 menos).
 
-
-# 4. Comparación de departamentos con los de sip
-
-En ambos se contaron 33 departamentos:
-```sql
-SELECT COUNT(DISTINCT coddep) FROM divipola_oficial_2021_corregido;
-SELECT COUNT(DISTINCT coddep) FROM divipola_sip;
-```
-
-Se constató que los códigos eran iguales:
-```sql
-SELECT s.coddep FROM divipola_sip AS s 
-  WHERE s.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_oficial_2021_corregido as d);
-
-SELECT d.coddep FROM divipola_oficial_2021_corregido AS d   
-  WHERE d.coddep NOT IN (SELECT DISTINCT coddep FROM divipola_sip as s);
-```
-
-Se compararon nombres y resultaron todos iguales:
-```sql
-SELECT DISTINCT s.coddep,s.departamento,d.departamento FROM divipola_sip AS s 
-  JOIN divipola_oficial_2021_corregido as d
-  ON s.coddep=d.coddep
-  WHERE s.departamento<>d.departamento
-;
-```
-
-# 5. Comparación de municipios con los de sip
-
-Se contaron 1121 municipios en ambos:
-```sql
-SELECT COUNT(DISTINCT codmun) FROM divipola_oficial_2021_corregido ;
-SELECT COUNT(DISTINCT codmun) FROM divipola_sip;
-```
-
-Se compararon códigos sin encontrar diferencias:
-```sql
-SELECT DISTINCT s.codmun FROM divipola_sip AS s
-  WHERE s.codmun NOT IN (
-        SELECT DISTINCT codmun
-        FROM divipola_oficial_2021_corregido as d
-);
-
-SELECT DISTINCT d.codmun FROM divipola_oficial_2021_corregido AS d
-  WHERE d.codmun NOT IN (
-        SELECT DISTINCT codmun
-        FROM divipola_sip as s
-);
-```
-
-Se buscaron diferencias en nombres, pero no hay
-```sql
-SELECT DISTINCT s.codmun,s.municipio,d.municipio FROM divipola_sip AS s
-  JOIN divipola_oficial_2021_corregido as d
-  ON s.codmun=d.codmun
-  WHERE s.municipio<>d.municipio
-;
-```
-
-# 6. Comparación de centros poblados con los de sip
-
-- En sip se cuentan 7884
-```sql
-SELECT COUNT(DISTINCT codcp) FROM divipola_sip;
-```
-
-- Divipola 2021  cuenta 7845
-```sql
-SELECT COUNT(DISTINCT codcp) FROM divipola_oficial_2021_corregido ;
-```
 
 ## 6.1 Centros poblados que se sacaron de DIVIPOLA 2021 respecto a los que tenía sip
 
@@ -583,5 +542,3 @@ cd test/dummy
 bin/rails sip:vuelcabasicas
 cp db/datos-basicas.sql ../../db/
 ```
-
-#
