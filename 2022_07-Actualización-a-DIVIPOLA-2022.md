@@ -45,7 +45,32 @@ CREATE TABLE divipola202207_dep (
 
 COPY divipola202207_dep FROM '/var/division-politica/Colombia/2022/DIVIPOLA_Departamentos-2022-07.csv' DELIMITER ';' CSV HEADER;
 ```
-Que da una cuenta de 7845 registros.
+Que da una cuenta de 33 registros.  Que al comparar con lo que hay en sip muestra que son iguales:
+```
+SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
+  FROM divipola202207_dep AS d 
+  JOIN sip_departamento AS sd ON d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre) AND sd.id_pais=170
+```
+
+Se compararon ubicaciones con las de sip y se ven coordenadas cercanas o al menos en el mismo departamento.
+
+Con municipios
+```sql
+CREATE TABLE divipola202207_mun (
+
+        coddep integer,
+        departamento VARCHAR(512) COLLATE es_co_utf_8,
+        codmun integer,
+        municipio VARCHAR(512) COLLATE es_co_utf_8,
+        tipomun VARCHAR(512) COLLATE es_co_utf_8,
+        latitud DOUBLE precision,
+        longitud DOUBLE precision
+);
+
+COPY divipola202207_mun FROM '/var/division-politica/Colombia/2022/DIVIPOLA_Municipios-2022-07.csv' DELIMITER ';' CSV HEADER;
+```
+
+que importa 1121 registros, lo cual difiere en 7 registros con los de sip y de la registraduría.
 
 
 Se hizo la vista:
