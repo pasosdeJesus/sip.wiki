@@ -33,7 +33,7 @@ Tras corregir el error mencionado, el CSV resultante se ha dejado en <https://gi
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
 
-El CSV se importó a una base de datos de sip así:
+El CSV de departamentos se importó a una base de datos de sip así:
 
 ```sql
 CREATE TABLE divipola202207_dep (
@@ -49,12 +49,16 @@ Que da una cuenta de 33 registros.  Que al comparar con lo que hay en sip muestr
 ```
 SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
   FROM divipola202207_dep AS d 
-  JOIN sip_departamento AS sd ON d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre) AND sd.id_pais=170
+  JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+  WHERE d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre)
 ```
 
 Se compararon ubicaciones con las de sip y se ven coordenadas cercanas o al menos en el mismo departamento.
 
-Con municipios
+El CSV de municipio se importó así:
 ```sql
 CREATE TABLE divipola202207_mun (
 
@@ -70,8 +74,76 @@ CREATE TABLE divipola202207_mun (
 COPY divipola202207_mun FROM '/var/division-politica/Colombia/2022/DIVIPOLA_Municipios-2022-07.csv' DELIMITER ';' CSV HEADER;
 ```
 
-que importa 1121 registros, lo cual difiere en 7 registros con los de sip y de la registraduría.
+Que importa 1121 registros.
 
+Se verifica consistencia en los 1121 municipios con departamentos con:
+```sql
+SELECT count(*) FROM divipola202207_mun AS m JOIN divipola202207_dep AS d ON d.coddep=m.coddep;
+Los códigos del DIVIPOLA ya están en sip:
+```
+
+y que todo departamento tenga municipios con:
+```sql
+SELECT d.coddep, COUNT(codmun) FROM divipola202207_mun AS m 
+  JOIN divipola202207_dep AS d ON d.coddep=m.coddep 
+  GROUP BY 1 
+  HAVING COUNT(codmun)=0
+```
+
+Se verifica que todo código de municipio esté en sip:
+
+```sql
+SELECT codmun FROM divipola202207_mun 
+  WHERE codmun NOT IN (SELECT DISTINCT id_deplocal*1000+id_munlocal 
+    FROM sip_municipio AS sm 
+    JOIN sip_departamento AS sd 
+      ON sm.id_departamento=sd.id 
+      AND sd.fechadeshabilitacion IS NULL 
+      AND sd.id_pais=170 
+      AND sd.nombre<>'EXTERIOR'
+    WHERE sm.fechadeshabilitacion IS NULL);
+```
+
+Se determina que no hay códigos de municipio de sip que no están en DIVIPOLA con:
+
+```sql
+SELECT sm.id, id_deplocal*1000+id_munlocal, sm.nombre FROM sip_municipio AS sm
+  JOIN sip_departamento AS sd ON sm.id_departamento=sd.id 
+    AND sd.fechadeshabilitacion IS NULL 
+    AND sd.id_pais=170 
+    AND sd.nombre<>'EXTERIOR'
+    AND sm.fechadeshabilitacion IS NULL 
+  WHERE id_deplocal*1000+id_munlocal NOT IN (SELECT codmun FROM divipola202207_mun)
+;
+```
+
+Se ubican nombres de municipios diferentes:
+```sql
+SELECT sm.id, id_deplocal*1000+id_munlocal AS codmun, upper(sm.nombre) AS sip, m.municipio AS div220207 
+  FROM sip_municipio AS sm                                                       
+  JOIN sip_departamento AS sd ON sm.id_departamento=sd.id 
+    AND sd.fechadeshabilitacion IS NULL 
+    AND sd.id_pais=170 
+    AND sd.nombre<>'EXTERIOR'
+    AND sm.fechadeshabilitacion IS NULL 
+  JOIN divipola202207_mun AS m ON id_deplocal*1000+id_munlocal=codmun 
+  WHERE upper(sm.nombre)<>municipio;
+;
+```
+
+Que da un registro:
+|  id  | codmun |       sip        |    div220207     |
+|------|--------|--------------------|------------------|
+| 1230 |  19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
+
+
+
+SELECT coddep, departamento, municipio, sm.nombre, id_deplocal*1000+id_munlocal FROM
+  divipola202207_mun AS m JOIN divipola202207_dep AS d ON d.coddep=m.coddep
+ m.nombresqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
+  FROM divipola202207_dep AS d 
+  JOIN sip_departamento AS sd ON d.fechadeshabilitacion IS NULL 
+    AND d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre) AND sd.id_pais=170
 
 Se hizo la vista:
 ```sql
