@@ -107,8 +107,8 @@ La máxima es 1.99 y hay 5 superiores a 1 que se revisan en un mapa, resultando 
 
 Preferimos usar los puntos de latitud y longitud publicados por el DANE.  Que se facilita con:
 ```sql
-SELECT 'UPDATE sip_departamento SET latitud=''' || sd.latitud || 
-  ''', longitud=''' || sd.longitud || ''' WHERE id=' || sd.id || '; -- ' || sd.nombre 
+SELECT 'UPDATE sip_departamento SET latitud=''' || d.latitud || 
+  ''', longitud=''' || d.longitud || ''' WHERE id=' || sd.id || '; -- ' || sd.nombre 
   FROM divipola202207_dep AS d JOIN sip_departamento AS sd 
     ON sd.fechadeshabilitacion IS NULL 
     AND sd.nombre<>'EXTERIOR'
@@ -215,8 +215,25 @@ SELECT codmun, departamento, municipio, sqrt((m.latitud-sm.latitud)^2+(m.longitu
 ;
 ```
 
-La máxima distancia es 17.9 y 6 mayores que 2 fueron. Esto evidenció un problema con la ubicación en sip de 3 municipios que confirma decisíon de usar latitud y longitud de DIVIPOLA tras verificar las 6 de distancia superior a 2.
+La máxima distancia es 17.9 y 6 mayores que 2 fueron. Esto evidenció un problema con la ubicación en sip de 3 municipios que confirma decisíon de usar latitud y longitud de DIVIPOLA tras verificar las 6 de distancia superior a 2.  Se facilita con:
 
+```sql
+SELECT 'UPDATE sip_municipio SET latitud=''' || m.latitud || 
+  ''', longitud=''' || m.longitud || ''' WHERE id=' || sm.id || 
+  '; -- ' || sm.nombre || ' / ' || sd.nombre 
+  FROM divipola202207_mun AS m
+  JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND m.coddep=sd.id_deplocal
+  JOIN sip_municipio AS sm 
+    ON sm.id_departamento=sd.id 
+    AND sm.fechadeshabilitacion IS NULL 
+    AND m.codmun=id_deplocal*1000+id_munlocal
+    ORDER BY sd.nombre, sm.nombre
+;
+```
 
 
 
