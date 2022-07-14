@@ -33,6 +33,9 @@ Tras corregir el error mencionado, el CSV resultante se ha dejado en <https://gi
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
 
+
+## 3.1 Departamentos
+
 El CSV de departamentos se importó a una base de datos de sip así:
 
 ```sql
@@ -45,7 +48,47 @@ CREATE TABLE divipola202207_dep (
 
 COPY divipola202207_dep FROM '/var/division-politica/Colombia/2022/DIVIPOLA_Departamentos-2022-07.csv' DELIMITER ';' CSV HEADER;
 ```
-Que da una cuenta de 33 registros.  Que al comparar con lo que hay en sip muestra que son iguales:
+Que da una cuenta de 33 registros.
+
+Se verifica que todo código de departamento está en sip:
+
+```sql
+SELECT coddep FROM divipola202207_dep 
+  WHERE coddep NOT IN (SELECT DISTINCT id_deplocal 
+    FROM sip_departamento AS sd 
+      WHERE sd.fechadeshabilitacion IS NULL 
+      AND sd.id_pais=170 
+      AND sd.nombre<>'EXTERIOR'
+  )
+;
+```
+
+Y se buscan códigos de sip que no estén en DIVIPOLA
+```sql
+SELECT sd.id, id_deplocal, sd.nombre FROM sip_departamento AS sd
+    WHERE sd.fechadeshabilitacion IS NULL 
+    AND sd.id_pais=170 
+    AND sd.nombre<>'EXTERIOR'
+    AND id_deplocal NOT IN (SELECT coddep FROM divipola202207_dep)
+;
+```
+
+Pero no se encuentran, así que coinciden códigos.
+
+Se buscan departamentos con nombres diferentes, pero no se encuentran, los nombres de todos coinciden:
+```
+SELECT coddep, departamento, sd.nombre
+  FROM divipola202207_dep AS d 
+  JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND d.coddep=sd.id_deplocal 
+  WHERE d.departamento<>upper(sd.nombre)
+;
+```
+
+Se miden distancias de la latitud y longitud que vienen ahora en DIVIPOLA con las que tenemos en sip:
 ```
 SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longitud)^2) as dist, d.latitud, d.longitud
   FROM divipola202207_dep AS d 
@@ -53,10 +96,15 @@ SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longit
     ON sd.fechadeshabilitacion IS NULL 
     AND sd.nombre<>'EXTERIOR'
     AND sd.id_pais=170
-  WHERE d.coddep=sd.id_deplocal AND d.departamento=upper(sd.nombre)
+  WHERE d.coddep=sd.id_deplocal
+;
 ```
 
-Se compararon ubicaciones con las de sip y se ven coordenadas cercanas o al menos en el mismo departamento.
+La máxima es 1.99 y hay 5 superiores a 1 que se revisan en un mapa, resultando también ubicadas dentro del departamento.
+
+
+
+## 3.2 Municipios
 
 El CSV de municipio se importó así:
 ```sql
@@ -82,7 +130,7 @@ SELECT count(*) FROM divipola202207_mun AS m JOIN divipola202207_dep AS d ON d.c
 Los códigos del DIVIPOLA ya están en sip:
 ```
 
-y que todo departamento tenga municipios con:
+Y que todo departamento tenga municipios con:
 ```sql
 SELECT d.coddep, COUNT(codmun) FROM divipola202207_mun AS m 
   JOIN divipola202207_dep AS d ON d.coddep=m.coddep 
@@ -135,6 +183,27 @@ Que da un registro:
 |  id  | codmun |       sip        |    div220207     |
 |------|--------|--------------------|------------------|
 | 1230 |  19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
+
+
+
+Se miden distancias de la latitud y longitud que vienen ahora en DIVIPOLA con las que tenemos en sip:
+```
+SELECT codmun, departamento, municipio, sqrt((m.latitud-sm.latitud)^2+(m.longitud-sm.longitud)^2) as dist, m.latitud, m.longitud
+  FROM divipola202207_mun AS m 
+  JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND sd.id_deplocal=m.coddep
+  JOIN sip_municipio AS sm ON sm.id_departamento=sd.id 
+    AND sm.fechadeshabilitacion IS NULL 
+    AND id_deplocal*1000+id_munlocal=codmun
+;
+```
+
+La máxima distancia es 17.9 y 6 mayores que 2 fueron. Esto evidenció un problema con la ubicación en sip de San Andrés el cual se corrige.
+
+
 
 
 
