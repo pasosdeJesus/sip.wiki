@@ -13,7 +13,11 @@ En sip la actualización del DIVIPOLA se concreta en:
 1. Una migración que hace las modificaciones a la base de datos de aplicaciones y motores existentes basados en sip:<https://github.com/pasosdeJesus/sip/blob/main/db/migrate/>
 2. Cambio a la semilla con datos básicos que puede verse en [esta contribución](OJO).
 
-La edición 2022-07 del DIVIPOLA respecto al 2021 tuvo OJOO
+La edición 2022-07 del DIVIPOLA respecto al 2021 tuvo varios cambios a nivel técnico:
+* Ahora consta de 3 archivos CSV para Departamentos, Municipios y Centros Poblados.
+* Ahora cada registro tiene latitud y longitud (un punto al interior del área)
+* Ahora los registros de municipios tienen un tipo que puede ser "Municipio" o "Área no Municipalizada"
+
 
 # 1. Fuente de datos
 
@@ -28,7 +32,6 @@ Ya el DANE nos aclaró, en respuesta a derecho de petición (ver https://github.
 
 En el CSV se renombraron columnas a nombres que típicamente usamos.
 
-Tras corregir el error mencionado, el CSV resultante se ha dejado en <https://gitlab.com/pasosdeJesus/division-politica/-/blob/main/Colombia/2021/DIVIPOLA_DANE_2021_corregido.csv>
 
 
 # 3. Importación a base de datos de sip sobre PostgreSQL
@@ -101,6 +104,17 @@ SELECT coddep, departamento, sqrt((d.latitud-sd.latitud)^2+(d.longitud-sd.longit
 ```
 
 La máxima es 1.99 y hay 5 superiores a 1 que se revisan en un mapa, resultando también ubicadas dentro del departamento.
+
+Preferimos usar los puntos de latitud y longitud publicados por el DANE.  Que se facilita con:
+```sql
+SELECT 'UPDATE sip_departamento SET latitud=''' || sd.latitud || 
+  ''', longitud=''' || sd.longitud || ''' WHERE id=' || sd.id || '; -- ' || sd.nombre 
+  FROM divipola202207_dep AS d JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND d.coddep=sd.id_deplocal;
+```
 
 
 
@@ -184,7 +198,7 @@ Que da un registro:
 |------|--------|--------------------|------------------|
 | 1230 |  19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
 
-
+Que se actualiza en sip.
 
 Se miden distancias de la latitud y longitud que vienen ahora en DIVIPOLA con las que tenemos en sip:
 ```
@@ -201,7 +215,8 @@ SELECT codmun, departamento, municipio, sqrt((m.latitud-sm.latitud)^2+(m.longitu
 ;
 ```
 
-La máxima distancia es 17.9 y 6 mayores que 2 fueron. Esto evidenció un problema con la ubicación en sip de San Andrés el cual se corrige.
+La máxima distancia es 17.9 y 6 mayores que 2 fueron. Esto evidenció un problema con la ubicación en sip de 3 municipios que confirma decisíon de usar latitud y longitud de DIVIPOLA tras verificar las 6 de distancia superior a 2.
+
 
 
 
