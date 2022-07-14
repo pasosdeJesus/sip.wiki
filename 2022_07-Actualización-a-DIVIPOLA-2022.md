@@ -273,12 +273,12 @@ Se crea vista que facilita comparaciones:
 ```sql
 CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   sd.id_deplocal AS coddep,
-  sd.nombre AS departamento,
+  upper(sd.nombre) AS departamento,
   sd.id_deplocal*1000+sm.id_munlocal AS codmun,
-  sm.nombre AS municipio,
+  upper(sm.nombre) AS municipio,
   sd.id_deplocal*1000000 +
   sm.id_munlocal*1000+sc.id_clalocal AS codcp,
-  sc.nombre AS  centropoblado,
+  upper(sc.nombre) AS  centropoblado,
   sc.id_tclase AS tipocp,
   sc.latitud AS latitud,
   sc.longitud AS longitud,
@@ -300,17 +300,17 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
 Esta daba una cuenta de 7845 registros correspondientes a los vigentes en 2021 (es decir el DIVIPOLA 2022 tiene 15 menos).
 
 
-## 6.1 Centros poblados que se sacaron de DIVIPOLA 2021 respecto a los que tenía sip
+### 3.3.1 Centros poblados que se sacaron de DIVIPOLA 2022 respecto a los que tenía sip
 
 Ubicamos los que están en sip pero no en DIVIPOLA 2021:
 ```sql
 SELECT s.codcp, s.departamento, s.municipio, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2021_corregido as d
+        FROM divipola202207_cp as d
 ) ORDER BY 1;
 ```
-Dan 58 registros:
+Dan 136 registros:
 
 |  codcp   |  departamento   |       municipio       |     centropoblado      |
 |----------|-----------------|-----------------------|------------------------|
@@ -408,7 +408,7 @@ CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
 ## 6.2 Centros poblados que se agregaron 
 Examinando los nuevos de DIVIPOLA 2021:
 ```sql
-SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola_oficial_2021_corregido AS d
+SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola202207_cp AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
@@ -441,7 +441,7 @@ Encontramos 19:
 
 Buscamos entre los ya registrados en sip con el mismo código:
 ```sql
-SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM divipola_oficial_2021_corregido AS d 
+SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM divipola202207_cp AS d 
   JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170 
   JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
   JOIN sip_clase AS cla ON cla.id_municipio=mun.id AND cla.id_clalocal=d.codcp%1000 
@@ -462,7 +462,7 @@ Y encontramos 3, uno con nombre idéntico y los otros 2 con leve cambio en el no
 También buscamos entre los ya registrados en sip con código diferente pero en el mismo municipio y con nombre similar pero no obtuvimos registros adicionales:
 ```sql
 SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre 
-  FROM divipola_oficial_2021_corregido AS d 
+  FROM divipola202207_cp AS d 
   JOIN sip_departamento AS dep ON dep.id_pais=170 AND dep.id_deplocal=d.coddep 
   JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
   JOIN sip_clase AS cla ON cla.id_municipio=mun.id 
@@ -497,7 +497,7 @@ Se encuentra 1 diferencia
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
-  divipola_sip AS s JOIN divipola_oficial_2021_corregido AS d 
+  divipola_sip AS s JOIN divipola202207_cp AS d 
   ON s.codcp=d.codcp
   WHERE s.centropoblado != d.centropoblado
   ORDER BY s.codcp
@@ -505,12 +505,7 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ```
 
 
-|Código  	| sip2020	| Divipola2021 | sip2021 |
-|---------------|-----------------------|----------------|--|
-| 76828004 | DOSQUEBRADAS  | DOS QUEBRADAS | DOS QUEBRADAS |
-
-Se revisó y se actualizó en sip.
-
+Pero no se encuentran diferencias
 
 ## 6.4 Cambio en tipo de centro poblado
 
