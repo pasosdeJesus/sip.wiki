@@ -499,29 +499,29 @@ SELECT '|' || d.codcp, d.departamento, d.municipio, d.centropoblado || '|' FROM 
 ```
 Encontramos 21:
 
-|  codcp   | departamento |       municipio        |       centropoblado       |
-|----------|--------------|------------------------|---------------------------|
- |5380020  | ANTIOQUIA       | LA ESTRELLA | PAN DE AZÚCAR|
- |5756034  | ANTIOQUIA       | SONSÓN      | EL ALTO DEL POLLO|
- |13212017 | BOLÍVAR         | CÓRDOBA     | CALIFORNIA|
- |13836011 | BOLÍVAR         | TURBACO     | CONDOMINIO HACIENDA|
- |20787018 | CESAR           | TAMALAMEQUE | MATA DE BARRO|
- |23001074 | CÓRDOBA         | MONTERÍA    | SAN JERÓNIMO (GOLERO)|
- |23162033 | CÓRDOBA         | CERETÉ      | CAROLINA|
- |23815035 | CÓRDOBA         | TUCHÍN      | SANTA CRUZ|
- |23855024 | CÓRDOBA         | VALENCIA    | CALLEJAS|
- |27077035 | CHOCÓ           | BAJO BAUDÓ  | UNIÓN MISARA|
- |27077036 | CHOCÓ           | BAJO BAUDÓ  | BELLA VISTA|
- |27160011 | CHOCÓ           | CÉRTEGUI    | NIPORDU|
- |63190035 | QUINDÍO         | CIRCASIA    | HACIENDA HORIZONTES|
- |70215025 | SUCRE           | COROZAL     | LAS PALMAS|
- |70215026 | SUCRE           | COROZAL     | HATO VIEJO|
- |70523020 | SUCRE           | PALMITO     | LAS HUERTAS|
- |70771053 | SUCRE           | SUCRE       | TOTUMAL|
- |73067022 | TOLIMA          | ATACO       | LA ESTRELLA|
- |76233049 | VALLE DEL CAUCA | DAGUA       | LA DELFINA|
- |76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN|
- |76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA|
+|  codcp   | departamento |       municipio        |       centropoblado       | corregido|
+|----------|--------------|------------------------|---------------------------|---|
+ |5380020  | ANTIOQUIA       | LA ESTRELLA | PAN DE AZÚCAR| |
+ |5756034  | ANTIOQUIA       | SONSÓN      | EL ALTO DEL POLLO| |
+ |13212017 | BOLÍVAR         | CÓRDOBA     | CALIFORNIA| |
+ |13836011 | BOLÍVAR         | TURBACO     | CONDOMINIO HACIENDA| |
+ |20787018 | CESAR           | TAMALAMEQUE | MATA DE BARRO| |
+ |23001074 | CÓRDOBA         | MONTERÍA    | SAN JERÓNIMO (GOLERO)| |
+ |23162033 | CÓRDOBA         | CERETÉ      | CAROLINA| |
+ |23815035 | CÓRDOBA         | TUCHÍN      | SANTA CRUZ| |
+ |23855024 | CÓRDOBA         | VALENCIA    | CALLEJAS| |
+ |27077035 | CHOCÓ           | BAJO BAUDÓ  | UNIÓN MISARA| |
+ |27077036 | CHOCÓ           | BAJO BAUDÓ  | BELLA VISTA| |
+ |27160011 | CHOCÓ           | CÉRTEGUI    | NIPORDU| |
+ |63190035 | QUINDÍO         | CIRCASIA    | HACIENDA HORIZONTES| |
+ |70215025 | SUCRE           | COROZAL     | LAS PALMAS| |
+ |70215026 | SUCRE           | COROZAL     | HATO VIEJO| |
+ |70523020 | SUCRE           | PALMITO     | LAS HUERTAS| |
+ |70771053 | SUCRE           | SUCRE       | TOTUMAL| |
+ |73067022 | TOLIMA          | ATACO       | LA ESTRELLA| |
+ |76233049 | VALLE DEL CAUCA | DAGUA       | LA DELFINA| |
+ |76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN| EL EDÉN |
+ |76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA| |
 
 
 Buscamos entre los ya registrados en sip con el mismo código:
