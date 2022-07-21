@@ -558,7 +558,7 @@ SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observacio
 ) ORDER BY codcp;
 ```
 
-Comparando deshabilitados con los insertados notamos varios "movimientos" de municipio (y uno de departamento):
+Comparando deshabilitados con los 20 insertados notamos 16 "movimientos" de municipio y 2 de departamento:
 
 
 |  cod nuevo   | departamento nuevo |       municipio nuevo       |       centro poblado       | cod. anterior | municipio anterior |
@@ -591,19 +591,9 @@ Los que cambiaron de departamento fueron:
 
 
 
-
-
-
-
-
-otros cambiaron de municipio y código:
-
-
-
- 
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
-Se encuentra 1 diferencia
+No encontramos diferencias
 
 ```sql
 SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM 
@@ -615,7 +605,6 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ```
 
 
-Pero no se encuentran diferencias
 
 ## 6.4 Cambio en tipo de centro poblado
 
