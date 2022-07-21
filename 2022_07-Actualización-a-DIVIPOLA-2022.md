@@ -591,7 +591,7 @@ Los que cambiaron de departamento fueron:
 
 
 
-## 6.3 Diferencias en centro poblados con códigos comunes
+## 6.3 Diferencias en centros poblados con códigos comunes
 
 No encontramos diferencias
 
@@ -606,7 +606,25 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 
 
 
-## 6.4 Cambio en tipo de centro poblado
+## 6.4 Latitud y Longitud
+
+SELECT codcp, departamento, municipio, centropoblado, sqrt((c.latitud-sc.latitud)^2+(c.longitud-sc.longitud)^2) as dist, c.latitud, c.longitud
+  FROM divipola202207_cp AS c 
+  JOIN sip_departamento AS sd 
+    ON sd.fechadeshabilitacion IS NULL 
+    AND sd.nombre<>'EXTERIOR'
+    AND sd.id_pais=170
+    AND sd.id_deplocal=m.coddep
+  JOIN sip_municipio AS sm ON sm.id_departamento=sd.id 
+    AND sm.fechadeshabilitacion IS NULL 
+    AND id_deplocal*1000+id_munlocal=codmun
+  JOIN sip_clase AS sc ON sc.id_municipio=sm.id 
+    AND sc.fechadeshabilitacion IS NULL 
+    AND id_deplocal*1000000+id_munlocal*1000+id_cplocal=codcp
+
+;
+
+Cambio en tipo de centro poblado
 
 Se encuentra uno introducido con DIVIPOLA 2020 pero que nos había hecho falta cambiar:
 ```sql
