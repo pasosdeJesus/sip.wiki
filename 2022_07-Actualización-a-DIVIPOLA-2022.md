@@ -282,6 +282,7 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   sc.id_tclase AS tipocp,
   sc.latitud AS latitud,
   sc.longitud AS longitud,
+  sc.observaciones AS observaciones,
   sc.id AS sip_idcp
   FROM sip_clase AS sc 
   JOIN sip_municipio AS sm ON 
@@ -457,13 +458,13 @@ Dan 136 registros:
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2021.''),' || 
-'  fechadeshabilitacion=''2022-02-13'' ' ||
+SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2022.''),' || 
+'  fechadeshabilitacion=''2022-07-21'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
         SELECT DISTINCT codcp
-        FROM divipola_oficial_2021_corregido as d
+        FROM divipola202207_cp as d
 ) ORDER BY s.codcp;
 ```
 
