@@ -488,7 +488,7 @@ FROM divipola_sip AS s
 ```
 
 
-## 6.2 Centros poblados que se agregaron 
+### 3.3.2 Centros poblados que se agregaron 
 Examinando los nuevos de DIVIPOLA 2022:
 ```sql
 SELECT '|' || d.codcp, d.departamento, d.municipio, d.centropoblado || '|' FROM divipola202207_cp AS d
@@ -591,7 +591,7 @@ Los que cambiaron de departamento fueron:
 
 
 
-## 6.3 Diferencias en centros poblados con códigos comunes
+### 3.3.3 Diferencias en centros poblados con códigos comunes
 
 No encontramos diferencias
 
@@ -606,7 +606,7 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 
 
 
-## 6.4 Latitud y Longitud
+### 3.3.4 Latitud y Longitud
 
 SELECT codcp, departamento, municipio, centropoblado, sqrt((c.latitud-sc.latitud)^2+(c.longitud-sc.longitud)^2) as dist, c.latitud, c.longitud
   FROM divipola202207_cp AS c 
@@ -641,11 +641,11 @@ SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipo
 |     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
 
 
-# 7. Verificación de la migración
+# 4. Verificación de la migración
 
 Se aplica la migración completa y se vuelven a ejecutar las comparaciones de este documento para asegurar (1) que la cantidad de departamentos, municipios y centros poblados es la misma, (2) que no hay cambio en los códigos y (3) que los cambios en nombres son intencionales, (4) que no hay diferencia en los tipos de centro poblados.
 
-# 8. Cambio a la semilla con datos básicos
+# 5. Cambio a la semilla con datos básicos
 
 Después de ejecutar la migración se hizo con:
 ```
