@@ -539,7 +539,7 @@ Y encontramos 1 con nombre idéntico:
 
 | departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior | observación |
 |--------------|------------------------|----------------|----------|-----------------------|---|
-| ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Pan De Azucar | No está en DIVIPOLA 2018 | 
+| ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Pan De Azucar | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. | 
 
 El cual se actualiza.
 
