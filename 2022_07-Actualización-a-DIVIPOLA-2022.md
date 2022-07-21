@@ -458,7 +458,7 @@ Dan 136 registros:
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=completa_obs(observaciones, ''No está en DIVIPOLA 2022.''),' || 
+SELECT 'UPDATE sip_clase SET observaciones=''' || s.observaciones || '. No está en DIVIPOLA 2022.'',' || 
 '  fechadeshabilitacion=''2022-07-21'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
@@ -474,51 +474,54 @@ Con \copy este resultado se envía a un archivo en el sistema de archivos para p
 \COPY (SELECT ...) TO '/tmp/deshabilita.sql';
 ``` 
 
-Note que se usa la función `completa_obs` cuya definición es:
+Y para hacer el método `down` de la migración, se ejecuta el siguiente antes de aplicar la migración:
+
 ```sql
-CREATE OR REPLACE FUNCTION completa_obs(obs VARCHAR,
-        nuevaobs VARCHAR) RETURNS VARCHAR AS $$
-      BEGIN
-        RETURN CASE WHEN obs IS NULL THEN nuevaobs
-          WHEN obs='' THEN nuevaobs
-          WHEN RIGHT(obs, 1)='.' THEN obs || ' ' || nuevaobs
-          ELSE obs || '. ' || nuevaobs
-        END;
-      END; $$
-      LANGUAGE PLPGSQL;
+SELECT 'UPDATE sip_clase SET observaciones=''' || s.observaciones || ''',' || 
+'  fechadeshabilitacion=NULL ' ||
+'  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
+FROM divipola_sip AS s
+  WHERE s.codcp NOT IN (
+        SELECT DISTINCT codcp
+        FROM divipola202207_cp as d
+) ORDER BY s.codcp;
 ```
+
+
 ## 6.2 Centros poblados que se agregaron 
-Examinando los nuevos de DIVIPOLA 2021:
+Examinando los nuevos de DIVIPOLA 2022:
 ```sql
-SELECT d.codcp, d.departamento, d.municipio, d.centropoblado FROM divipola202207_cp AS d
+SELECT '|' || d.codcp, d.departamento, d.municipio, d.centropoblado || '|' FROM divipola202207_cp AS d
   WHERE d.codcp NOT IN (
         SELECT DISTINCT codcp
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
-Encontramos 19:
+Encontramos 21:
 
 |  codcp   | departamento |       municipio        |       centropoblado       |
 |----------|--------------|------------------------|---------------------------|
-|  5659006 | ANTIOQUIA    | SAN JUAN DE URABÁ      | BALSILLA|
-| 18753011 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS |                  
-| 18753023 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA|
-| 18753034 | CAQUETÁ      | SAN VICENTE DEL CAGUÁN | VILLA CARMONA|
-| 27077034 | CHOCÓ        | BAJO BAUDÓ             | TOCASINA - DUBASA|
-| 27372009 | CHOCÓ        | JURADÓ                 | CUPICA|
-| 41357006 | HUILA        | ÍQUIRA                 | SAN MIGUEL|
-| 50573015 | META         | PUERTO LÓPEZ           | PUEBLO NUEVO - GETSEMANÍ|
-| 50686003 | META         | SAN JUANITO            | SAN JOSÉ|
-| 52520007 | NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY|
-| 52520015 | NARIÑO       | FRANCISCO PIZARRO      | OLIVO CURAY|
-| 52520016 | NARIÑO       | FRANCISCO PIZARRO      | SANDER CURAY|
-| 52520017 | NARIÑO       | FRANCISCO PIZARRO      | SOLEDAD CURAY I|
-| 52520018 | NARIÑO       | FRANCISCO PIZARRO      | SOLEDAD CURAY II|
-| 68575031 | SANTANDER    | PUERTO WILCHES         | INVASIÓN LA INDEPENDENCIA|
-| 86571014 | PUTUMAYO     | PUERTO GUZMÁN          | LOS GUADUALES|
-| 97001011 | VAUPÉS       | MITÚ                   | MARGEN IZQUIERDO|
-| 97001012 | VAUPÉS       | MITÚ                   | 12 DE OCTUBRE|
-| 97001013 | VAUPÉS       | MITÚ                   | TAPURUCUARA|
+ |5380020  | ANTIOQUIA       | LA ESTRELLA | PAN DE AZÚCAR|
+ |5756034  | ANTIOQUIA       | SONSÓN      | EL ALTO DEL POLLO|
+ |13212017 | BOLÍVAR         | CÓRDOBA     | CALIFORNIA|
+ |13836011 | BOLÍVAR         | TURBACO     | CONDOMINIO HACIENDA|
+ |20787018 | CESAR           | TAMALAMEQUE | MATA DE BARRO|
+ |23001074 | CÓRDOBA         | MONTERÍA    | SAN JERÓNIMO (GOLERO)|
+ |23162033 | CÓRDOBA         | CERETÉ      | CAROLINA|
+ |23815035 | CÓRDOBA         | TUCHÍN      | SANTA CRUZ|
+ |23855024 | CÓRDOBA         | VALENCIA    | CALLEJAS|
+ |27077035 | CHOCÓ           | BAJO BAUDÓ  | UNIÓN MISARA|
+ |27077036 | CHOCÓ           | BAJO BAUDÓ  | BELLA VISTA|
+ |27160011 | CHOCÓ           | CÉRTEGUI    | NIPORDU|
+ |63190035 | QUINDÍO         | CIRCASIA    | HACIENDA HORIZONTES|
+ |70215025 | SUCRE           | COROZAL     | LAS PALMAS|
+ |70215026 | SUCRE           | COROZAL     | HATO VIEJO|
+ |70523020 | SUCRE           | PALMITO     | LAS HUERTAS|
+ |70771053 | SUCRE           | SUCRE       | TOTUMAL|
+ |73067022 | TOLIMA          | ATACO       | LA ESTRELLA|
+ |76233049 | VALLE DEL CAUCA | DAGUA       | LA DELFINA|
+ |76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN|
+ |76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA|
 
 
 Buscamos entre los ya registrados en sip con el mismo código:
