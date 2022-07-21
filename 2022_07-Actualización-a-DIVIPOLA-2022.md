@@ -543,7 +543,8 @@ Y encontramos 1 con nombre idéntico:
 
 El cual se actualiza.
 
-Notamos que otros cambiaron de municipio y código.  Los demás se insertan con ayuda de:
+
+Los otros 20 se insertan con ayuda de:
 ```sql
 SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones, fechacreacion, created_at, updated_at) ' || 
   ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || 
@@ -556,6 +557,49 @@ SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observacio
         FROM divipola_sip as s
 ) ORDER BY codcp;
 ```
+
+Comparando deshabilitados con los insertados notamos varios "movimientos" de municipio (y uno de departamento):
+
+
+|  cod nuevo   | departamento nuevo |       municipio nuevo       |       centro poblado       | cod. anterior | municipio anterior |
+|----------|--------------|------------------------|---------------------------|---|---|
+| 5756034  | ANTIOQUIA       | SONSÓN      | EL ALTO DEL POLLO|  5591010 |  PUERTO TRIUNFO |
+| 13836011 | BOLÍVAR         | TURBACO     | CONDOMINIO HACIENDA| 13052007 |  ARJONA |
+| 20787018 | CESAR           | TAMALAMEQUE | MATA DE BARRO| 20517007 | PAILITAS |
+| 23001074 | CÓRDOBA         | MONTERÍA    | SAN JERÓNIMO (GOLERO)|  23555029 | PLANETA RICA |
+| 23162033 | CÓRDOBA         | CERETÉ      | CAROLINA|  23678017 | SAN CARLOS |
+| 23855024 | CÓRDOBA         | VALENCIA    | CALLEJAS| 23807001 |  TIERRALTA |
+| 27077036 | CHOCÓ           | BAJO BAUDÓ  | BELLA VISTA| 27025012 | ALTO BAUDÓ |
+| 27160011 | CHOCÓ           | CÉRTEGUI    | NIPORDU|27413009 |	LLORÓ|
+| 70215025 | SUCRE           | COROZAL     | LAS PALMAS| 70001018 |	SINCELEJO |
+| 70215026 | SUCRE           | COROZAL     | HATO VIEJO|70702002 | SAN JUAN DE BETULIA |
+| 70523020 | SUCRE           | PALMITO     | LAS HUERTAS| 70001010 |	SINCELEJO |
+| 70771053 | SUCRE           | SUCRE       | TOTUMAL| 70429030 |	MAJAGUAL |
+| 73067022 | TOLIMA          | ATACO       | LA ESTRELLA| 73555003 |	PLANADAS |
+| 76233049 | VALLE DEL CAUCA | DAGUA       | LA DELFINA | 76109066 | BUENAVENTURA |
+| 76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN | 76109120 | BUENAVENTURA |
+| 76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA| 76109126 | BUENAVENTURA |
+
+
+Los que cambiaron de departamento fueron:
+
+|  cod nuevo   | departamento nuevo |       municipio nuevo       |       centro poblado       | cod. anterior | departamento anterior | municipio anterior |
+|----------|--------------|------------------------|---------------------------|---|---|---|
+ |13212017 | BOLÍVAR         | CÓRDOBA     | CALIFORNIA| 70110002 | SUCRE | BUENAVISTA |
+| 23815035 | CÓRDOBA         | TUCHÍN      | SANTA CRUZ| 70001028 | SUCRE | SINCELEJO | SANTA CRUZ |
+
+
+
+
+
+
+
+
+
+otros cambiaron de municipio y código:
+
+
+
  
 ## 6.3 Diferencias en centro poblados con códigos comunes
 
