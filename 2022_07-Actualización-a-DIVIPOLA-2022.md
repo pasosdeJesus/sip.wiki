@@ -590,7 +590,6 @@ Los que cambiaron de departamento fueron:
 
 
 
-
 ### 3.3.3 Diferencias en centros poblados con códigos comunes
 
 No encontramos diferencias
@@ -604,41 +603,216 @@ SELECT s.sip_idcp, s.codcp, s.centropoblado, d.centropoblado FROM
 ;
 ```
 
+Bueno excepto tras actualizar porque agregamos tilde a EL EDÉN.
 
 
 ### 3.3.4 Latitud y Longitud
 
-SELECT codcp, departamento, municipio, centropoblado, sqrt((c.latitud-sc.latitud)^2+(c.longitud-sc.longitud)^2) as dist, c.latitud, c.longitud
-  FROM divipola202207_cp AS c 
-  JOIN sip_departamento AS sd 
-    ON sd.fechadeshabilitacion IS NULL 
-    AND sd.nombre<>'EXTERIOR'
-    AND sd.id_pais=170
-    AND sd.id_deplocal=m.coddep
-  JOIN sip_municipio AS sm ON sm.id_departamento=sd.id 
-    AND sm.fechadeshabilitacion IS NULL 
-    AND id_deplocal*1000+id_munlocal=codmun
-  JOIN sip_clase AS sc ON sc.id_municipio=sm.id 
-    AND sc.fechadeshabilitacion IS NULL 
-    AND id_deplocal*1000000+id_munlocal*1000+id_cplocal=codcp
+En sip no había latitud y longitud de centros poblados por lo que se adoptan del DIVIPOLA 2022:
 
-;
-
-Cambio en tipo de centro poblado
-
-Se encuentra uno introducido con DIVIPOLA 2020 pero que nos había hecho falta cambiar:
 ```sql
-SELECT s.sip_idcp, s.codcp, s.departamento, s.municipio, s.centropoblado, s.tipocp, d.tipocp FROM 
-  divipola_sip AS s JOIN divipola_oficial_2021_corregido AS d 
-  ON s.codcp=d.codcp
-  WHERE s.tipocp != UPPER(d.tipocp)
-  ORDER BY s.codcp
+SELECT 'UPDATE sip_clase SET latitud=' || coalesce('''' || c.latitud || '''', 'NULL') || 
+  ', longitud=' || COALESCE('''' || c.longitud || '''', 'NULL') || ' WHERE id=' || sip_idcp || 
+  '; -- ' || s.centropoblado || ' / ' || s.municipio || ' / ' || s.departamento
+  FROM divipola202207_cp AS c
+  JOIN divipola_sip AS s ON c.codcp=s.codcp
+  ORDER BY s.departamento, s.municipio, s.centropoblado
 ;
 ```
 
-| sip_idcp |  codcp   | departamento |     municipio     | centropoblado | tipocp | tipocp  |
-|----------|----------|--------------|-------------------|---------------|--------|--------|
-|     8117 | 52224001 | NARIÑO       | CUASPUD CARLOSAMA | MACAS         | IPD    | CP |
+En todo caso hay 190 centros poblados que no tienen latitud ni longitud:`
+| cód centro poblado | Departamento | Municipio | Centro poblado |
+|---|---|---|---|
+ |91430000 | AMAZONAS           | LA VICTORIA             | PACOA|
+ |91540002 | AMAZONAS           | PUERTO NARIÑO           | BOYAHUAZÚ|
+ |5113001  | ANTIOQUIA          | BURITICÁ                | EL NARANJO|
+ |5113002  | ANTIOQUIA          | BURITICÁ                | GUARCO|
+ |5113005  | ANTIOQUIA          | BURITICÁ                | LA ANGELINA|
+ |5113004  | ANTIOQUIA          | BURITICÁ                | LLANOS DE URARCO|
+ |5001033  | ANTIOQUIA          | MEDELLÍN                | URQUITA|
+ |5659006  | ANTIOQUIA          | SAN JUAN DE URABÁ       | BALSILLA|
+ |5873002  | ANTIOQUIA          | VIGÍA DEL FUERTE        | VEGAEZ|
+ |81300009 | ARAUCA             | FORTUL                  | SITIO NUEVO|
+ |13006035 | BOLÍVAR            | ACHÍ                    | SANTA LUCÍA|
+ |13440014 | BOLÍVAR            | MARGARITA               | CAÑO MONO|
+ |13440017 | BOLÍVAR            | MARGARITA               | LA MONTAÑA|
+ |13458003 | BOLÍVAR            | MONTECRISTO             | PARAÍSO|
+ |13458008 | BOLÍVAR            | MONTECRISTO             | SAN AGUSTÍN|
+ |13473015 | BOLÍVAR            | MORALES                 | EL CORCOVADO|
+ |13490001 | BOLÍVAR            | NOROSÍ                  | BUENA SEÑA|
+ |13490002 | BOLÍVAR            | NOROSÍ                  | CASA DE BARRO|
+ |13490003 | BOLÍVAR            | NOROSÍ                  | LAS NIEVES|
+ |13490004 | BOLÍVAR            | NOROSÍ                  | MINA BRISA|
+ |13650010 | BOLÍVAR            | SAN FERNANDO            | EL CONTADERO|
+ |13650013 | BOLÍVAR            | SAN FERNANDO            | LA GUADUA|
+ |13650014 | BOLÍVAR            | SAN FERNANDO            | LAS CUEVAS|
+ |13810002 | BOLÍVAR            | TIQUISIO                | BOCAS DE SOLIS|
+ |13810004 | BOLÍVAR            | TIQUISIO                | DOS BOCAS|
+ |13810009 | BOLÍVAR            | TIQUISIO                | QUEBRADA DEL MEDIO|
+ |15469007 | BOYACÁ             | MONIQUIRÁ               | LOS CAYENOS|
+ |18094005 | CAQUETÁ            | BELÉN DE LOS ANDAQUÍES  | PUEBLO NUEVO LOS ÁNGELES|
+ |18094009 | CAQUETÁ            | BELÉN DE LOS ANDAQUÍES  | SAN ANTONIO DE PADUA|
+ |18150012 | CAQUETÁ            | CARTAGENA DEL CHAIRÁ    | EL CAFÉ|
+ |18410013 | CAQUETÁ            | LA MONTAÑITA            | PALMERAS|
+ |18592004 | CAQUETÁ            | PUERTO RICO             | SANTANA RAMOS|
+ |18753023 | CAQUETÁ            | SAN VICENTE DEL CAGUÁN  | LA TUNIA|
+ |18753011 | CAQUETÁ            | SAN VICENTE DEL CAGUÁN  | LOS POZOS|
+ |18753034 | CAQUETÁ            | SAN VICENTE DEL CAGUÁN  | VILLA CARMONA|
+ |18756006 | CAQUETÁ            | SOLANO                  | CUEMANI|
+ |85125005 | CASANARE           | HATO COROZAL            | PUERTO COLOMBIA|
+ |19050005 | CAUCA              | ARGELIA                 | EL DIVISO|
+ |19050002 | CAUCA              | ARGELIA                 | LA BELLEZA|
+ |19050016 | CAUCA              | ARGELIA                 | PUERTO RICO|
+ |19050017 | CAUCA              | ARGELIA                 | SAN JUAN GUADUA|
+ |19075006 | CAUCA              | BALBOA                  | PURETO|
+ |19256012 | CAUCA              | EL TAMBO                | HUISITÓ|
+ |19256016 | CAUCA              | EL TAMBO                | LOS ANDES|
+ |19256036 | CAUCA              | EL TAMBO                | PLAYA RICA|
+ |19517046 | CAUCA              | PÁEZ                    | SANTA ROSA|
+ |19532003 | CAUCA              | PATÍA                   | DON ALONSO|
+ |19533002 | CAUCA              | PIAMONTE                | EL REMANSO|
+ |19533004 | CAUCA              | PIAMONTE                | YAPURÁ|
+ |20175029 | CESAR              | CHIMICHAGUA             | PIEDRAS BLANCAS|
+ |20570001 | CESAR              | PUEBLO BELLO            | LA CAJA|
+ |20570004 | CESAR              | PUEBLO BELLO            | NABUSIMAKE|
+ |27025030 | CHOCÓ              | ALTO BAUDÓ              | AMPARRAIDA (SANTA RITA)|
+ |27025004 | CHOCÓ              | ALTO BAUDÓ              | CHACHAJÓ|
+ |27025013 | CHOCÓ              | ALTO BAUDÓ              | CHIGORODÓ|
+ |27025016 | CHOCÓ              | ALTO BAUDÓ              | DOMINICO|
+ |27025014 | CHOCÓ              | ALTO BAUDÓ              | EL SALTO (BELLA LUZ)|
+ |27025017 | CHOCÓ              | ALTO BAUDÓ              | GEANDO|
+ |27025019 | CHOCÓ              | ALTO BAUDÓ              | LA DIVISA|
+ |27025020 | CHOCÓ              | ALTO BAUDÓ              | LA FELICIA|
+ |27025021 | CHOCÓ              | ALTO BAUDÓ              | LA LOMA|
+ |27025033 | CHOCÓ              | ALTO BAUDÓ              | MIACORA|
+ |27025024 | CHOCÓ              | ALTO BAUDÓ              | MOJAUDÓ|
+ |27025022 | CHOCÓ              | ALTO BAUDÓ              | PAVARANDÓ (PUREZA)|
+ |27025035 | CHOCÓ              | ALTO BAUDÓ              | PUERTO ALEGRE|
+ |27025036 | CHOCÓ              | ALTO BAUDÓ              | PUERTO CÓRDOBA URUDO|
+ |27025038 | CHOCÓ              | ALTO BAUDÓ              | PUERTO LIBIA|
+ |27025027 | CHOCÓ              | ALTO BAUDÓ              | PUESTO INDIO|
+ |27025007 | CHOCÓ              | ALTO BAUDÓ              | SAN FRANCISCO DE CUGUCHO|
+ |27073012 | CHOCÓ              | BAGADÓ                  | PESCADITO|
+ |27073006 | CHOCÓ              | BAGADÓ                  | PIEDRA HONDA|
+ |27073011 | CHOCÓ              | BAGADÓ                  | VIVÍCORA|
+ |27077002 | CHOCÓ              | BAJO BAUDÓ              | BELÉN DE DOCAMPODO|
+ |27077006 | CHOCÓ              | BAJO BAUDÓ              | DOTENEDÓ|
+ |27077007 | CHOCÓ              | BAJO BAUDÓ              | HIJUÁ|
+ |27077012 | CHOCÓ              | BAJO BAUDÓ              | PLAYITA|
+ |27077032 | CHOCÓ              | BAJO BAUDÓ              | PUERTO ABADÍA|
+ |27077014 | CHOCÓ              | BAJO BAUDÓ              | PUNTA PURRICHA|
+ |27077034 | CHOCÓ              | BAJO BAUDÓ              | TOCASINA - DUBASA|
+ |27150012 | CHOCÓ              | CARMEN DEL DARIÉN       | CHICAO|
+ |27150014 | CHOCÓ              | CARMEN DEL DARIÉN       | LA MADRE|
+ |27150004 | CHOCÓ              | CARMEN DEL DARIÉN       | PUERTO LLERAS|
+ |27205016 | CHOCÓ              | CONDOTO                 | CONSUELO ANDRAPEDA|
+ |27205014 | CHOCÓ              | CONDOTO                 | LA PLANTA|
+ |27250021 | CHOCÓ              | EL LITORAL DEL SAN JUAN | BURUJÓN|
+ |27250041 | CHOCÓ              | EL LITORAL DEL SAN JUAN | CABECERA|
+ |27250026 | CHOCÓ              | EL LITORAL DEL SAN JUAN | PUERTO MURILLO|
+ |27372009 | CHOCÓ              | JURADÓ                  | CUPICA|
+ |27425005 | CHOCÓ              | MEDIO ATRATO            | EL LLANO DE BEBARAMÁ|
+ |27425006 | CHOCÓ              | MEDIO ATRATO            | SAN ANTONIO DEL BUEY (CAMPO SANTO)|
+ |27425008 | CHOCÓ              | MEDIO ATRATO            | SAN ROQUE|
+ |27430013 | CHOCÓ              | MEDIO BAUDÓ             | SAN MIGUEL BAUDOCITO|
+ |27430026 | CHOCÓ              | MEDIO BAUDÓ             | UNIÓN MISARA|
+ |27450013 | CHOCÓ              | MEDIO SAN JUAN          | FUJIADÓ|
+ |27450007 | CHOCÓ              | MEDIO SAN JUAN          | LA RANCHA|
+ |27450015 | CHOCÓ              | MEDIO SAN JUAN          | LA UNIÓN|
+ |27450008 | CHOCÓ              | MEDIO SAN JUAN          | NOANAMÁ|
+ |27450017 | CHOCÓ              | MEDIO SAN JUAN          | PUERTO MURILLO|
+ |27491004 | CHOCÓ              | NÓVITA                  | JUNTAS DE TAMANÁ|
+ |27491015 | CHOCÓ              | NÓVITA                  | LA PUENTE|
+ |27491016 | CHOCÓ              | NÓVITA                  | PINDAZA|
+ |27491017 | CHOCÓ              | NÓVITA                  | QUEBRADA LARGA|
+ |27001008 | CHOCÓ              | QUIBDÓ                  | BOCA DE TANANDÓ|
+ |27001013 | CHOCÓ              | QUIBDÓ                  | CAMPOBONITO|
+ |27001047 | CHOCÓ              | QUIBDÓ                  | EL FUERTE|
+ |27615022 | CHOCÓ              | RIOSUCIO                | PERANCHITO|
+ |27745011 | CHOCÓ              | SIPÍ                    | CHAMBACÚ|
+ |23672012 | CÓRDOBA            | SAN ANTERO              | EL NARANJO|
+ |23815032 | CÓRDOBA            | TUCHÍN                  | EL BARZAL|
+ |23815033 | CÓRDOBA            | TUCHÍN                  | LA GRANJA|
+ |23815034 | CÓRDOBA            | TUCHÍN                  | SAN MARTIN|
+ |25035001 | CUNDINAMARCA       | ANAPOIMA                | LA PAZ|
+ |25099002 | CUNDINAMARCA       | BOJACÁ                  | SANTA BÁRBARA|
+ |25307004 | CUNDINAMARCA       | GIRARDOT                | BERLÍN|
+ |25438005 | CUNDINAMARCA       | MEDINA                  | MESA DE LOS REYES|
+ |94343002 | GUAINÍA            | BARRANCOMINAS           | ARRECIFAL|
+ |94343005 | GUAINÍA            | BARRANCOMINAS           | PUERTO ZANCUDO|
+ |94887002 | GUAINÍA            | PANA PANA               | VENADO ISANA|
+ |95025010 | GUAVIARE           | EL RETORNO              | LA PAZ|
+ |95025004 | GUAVIARE           | EL RETORNO              | MORICHAL VIEJO|
+ |95200010 | GUAVIARE           | MIRAFLORES              | PUERTO SANTANDER|
+ |41357006 | HUILA              | ÍQUIRA                  | SAN MIGUEL|
+ |41503004 | HUILA              | OPORAPA                 | PARAGUAY|
+ |44650027 | LA GUAJIRA         | SAN JUAN DEL CESAR      | VERACRUZ|
+ |50330007 | META               | MESETAS                 | LA ARGENTINA|
+ |50330009 | META               | MESETAS                 | PUERTO NARIÑO|
+ |50330010 | META               | MESETAS                 | SAN ISIDRO|
+ |50568008 | META               | PUERTO GAITÁN           | ALTO TILLAVÁ|
+ |50573015 | META               | PUERTO LÓPEZ            | PUEBLO NUEVO - GETSEMANÍ|
+ |50590007 | META               | PUERTO RICO             | LA TIGRA|
+ |50001024 | META               | VILLAVICENCIO           | CONDOMINIO DE LOS ODONTÓLOGOS|
+ |50711017 | META               | VISTAHERMOSA            | TRES ESQUINAS|
+ |52224001 | NARIÑO             | CUASPUD CARLOSAMA       | MACAS|
+ |52254001 | NARIÑO             | EL PEÑOL                | LAS COCHAS|
+ |52520007 | NARIÑO             | FRANCISCO PIZARRO       | BOCAS DE CURAY|
+ |52520015 | NARIÑO             | FRANCISCO PIZARRO       | OLIVO CURAY|
+ |52520013 | NARIÑO             | FRANCISCO PIZARRO       | SAN PEDRO DEL VINO|
+ |52520016 | NARIÑO             | FRANCISCO PIZARRO       | SANDER CURAY|
+ |52520017 | NARIÑO             | FRANCISCO PIZARRO       | SOLEDAD CURAY I|
+ |52520018 | NARIÑO             | FRANCISCO PIZARRO       | SOLEDAD CURAY II|
+ |52473008 | NARIÑO             | MOSQUERA                | PUEBLO NUEVO|
+ |52540003 | NARIÑO             | POLICARPA               | SAN ROQUE (BUENAVISTA)|
+ |52540004 | NARIÑO             | POLICARPA               | SÁNCHEZ|
+ |52540006 | NARIÑO             | POLICARPA               | SANTA CRUZ|
+ |52560001 | NARIÑO             | POTOSÍ                  | CÁRDENAS|
+ |52835020 | NARIÑO             | SAN ANDRÉS DE TUMACO    | BARRO COLORADO|
+ |52835011 | NARIÑO             | SAN ANDRÉS DE TUMACO    | DESCOLGADERO|
+ |52835102 | NARIÑO             | SAN ANDRÉS DE TUMACO    | EL COCO|
+ |52835114 | NARIÑO             | SAN ANDRÉS DE TUMACO    | GUABAL|
+ |52835015 | NARIÑO             | SAN ANDRÉS DE TUMACO    | LA CALETA|
+ |52835083 | NARIÑO             | SAN ANDRÉS DE TUMACO    | LA SIRENA|
+ |52835085 | NARIÑO             | SAN ANDRÉS DE TUMACO    | PALAY|
+ |52835047 | NARIÑO             | SAN ANDRÉS DE TUMACO    | SALISVÍ|
+ |52683014 | NARIÑO             | SANDONÁ                 | ALTAMIRA CRUZ DE ARADA|
+ |52683016 | NARIÑO             | SANDONÁ                 | CHÁVEZ|
+ |52683009 | NARIÑO             | SANDONÁ                 | PARAGUAY|
+ |52683007 | NARIÑO             | SANDONÁ                 | ROMA CHÁVEZ|
+ |52683003 | NARIÑO             | SANDONÁ                 | SAN BERNARDO|
+ |52683022 | NARIÑO             | SANDONÁ                 | SAN FERNANDO|
+ |52683023 | NARIÑO             | SANDONÁ                 | SAN FRANCISCO ALTO|
+ |52683011 | NARIÑO             | SANDONÁ                 | SAN GABRIEL|
+ |54250005 | NORTE DE SANTANDER | EL TARRA                | EL PASO|
+ |54250007 | NORTE DE SANTANDER | EL TARRA                | LA CAMPANA|
+ |54720004 | NORTE DE SANTANDER | SARDINATA               | LAS MERCEDES|
+ |54720005 | NORTE DE SANTANDER | SARDINATA               | LUIS VERO|
+ |54800011 | NORTE DE SANTANDER | TEORAMA                 | LA CECILIA|
+ |54810013 | NORTE DE SANTANDER | TIBÚ                    | LA LLANA|
+ |86001009 | PUTUMAYO           | MOCOA                   | YUNGUILLO|
+ |86571014 | PUTUMAYO           | PUERTO GUZMÁN           | LOS GUADUALES|
+ |86573005 | PUTUMAYO           | PUERTO LEGUÍZAMO        | EL MECAYA|
+ |86573003 | PUTUMAYO           | PUERTO LEGUÍZAMO        | SENSELLA|
+ |68575031 | SANTANDER          | PUERTO WILCHES          | INVASIÓN LA INDEPENDENCIA|
+ |68745009 | SANTANDER          | SIMACOTA                | LA ROCHELA|
+ |68755002 | SANTANDER          | SOCORRO                 | BERLÍN|
+ |73616006 | TOLIMA             | RIOBLANCO               | MARACAIBO|
+ |76364004 | VALLE DEL CAUCA    | JAMUNDÍ                 | LA LIBERIA|
+ |76364018 | VALLE DEL CAUCA    | JAMUNDÍ                 | LA MESETA|
+ |76364019 | VALLE DEL CAUCA    | JAMUNDÍ                 | LA VENTURA|
+ |76377009 | VALLE DEL CAUCA    | LA CUMBRE               | JIGUALES|
+ |76377002 | VALLE DEL CAUCA    | LA CUMBRE               | LA MARÍA|
+ |76828004 | VALLE DEL CAUCA    | TRUJILLO                | DOS QUEBRADAS|
+ |97001012 | VAUPÉS             | MITÚ                    | 12 DE OCTUBRE|
+ |97001005 | VAUPÉS             | MITÚ                    | ACARICUARA|
+ |97001011 | VAUPÉS             | MITÚ                    | MARGEN IZQUIERDO|
+ |97001013 | VAUPÉS             | MITÚ                    | TAPURUCUARA|
+ |97001009 | VAUPÉS             | MITÚ                    | YAPÚ|
+ |99773004 | VICHADA            | CUMARIBO                | AMANAVÉN|
+ |99773008 | VICHADA            | CUMARIBO                | GUANAPE|
+ |99524007 | VICHADA            | LA PRIMAVERA            | SAN TEODORO (LA PASCUA)|
+ |99001006 | VICHADA            | PUERTO CARREÑO          | GUARIPA|
 
 
 # 4. Verificación de la migración
