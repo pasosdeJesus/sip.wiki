@@ -535,31 +535,15 @@ SELECT d.departamento, d.municipio, d.centropoblado,d.codcp, cla.nombre FROM div
         FROM divipola_sip as s
   ) ORDER BY d.codcp;
 ```
-Y encontramos 3, uno con nombre idéntico y los otros 2 con leve cambio en el nombre:
+Y encontramos 1 con nombre idéntico:
 
 | departamento |       municipio        | centro poblado  |  codcp   |        nombre anterior | observación |
 |--------------|------------------------|----------------|----------|-----------------------|---|
-| CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LOS POZOS      | 18753011 | LOS POZOS |  No está en DIVIPOLA 2018 |
-| CAQUETÁ      | SAN VICENTE DEL CAGUÁN | LA TUNIA       | 18753023 | LA TUNIA (CAQUETANIA) | No está en DIVIPOLA 2018 |
-| NARIÑO       | FRANCISCO PIZARRO      | BOCAS DE CURAY | 52520007 | BOCA DE CURAY | No está en DIVIPOLA 2018 |
+| ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Pan De Azucar | No está en DIVIPOLA 2018 | 
+
+Notamos que otros dos cambian de municipio (y de código):
 
 
-También buscamos entre los ya registrados en sip con código diferente pero en el mismo municipio y con nombre similar pero no obtuvimos registros adicionales:
-```sql
-SELECT d.codcp, d.departamento, d.municipio, d.centropoblado, cla.nombre 
-  FROM divipola202207_cp AS d 
-  JOIN sip_departamento AS dep ON dep.id_pais=170 AND dep.id_deplocal=d.coddep 
-  JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
-  JOIN sip_clase AS cla ON cla.id_municipio=mun.id 
-  WHERE d.codcp NOT IN ( 
-        SELECT DISTINCT codcp
-        FROM divipola_sip as s
-  ) 
-  AND (soundexesp(cla.nombre)=soundexesp(d.centropoblado) OR 
-    cla.nombre LIKE ('%' || d.centropoblado || '%') OR
-    d.centropoblado LIKE ('%' || cla.nombre || '%') ) 
-  ORDER BY d.codcp;
-```
 
 Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.  Notamos también que hay 3 centro poblados con los mismos nombres pero en diferente municipio que eliminaron en el DIVIPOLA 2021.  Por lo visto fueron movidos erradamente de municipio desde 2018 hasta mediados de 2020.
 
