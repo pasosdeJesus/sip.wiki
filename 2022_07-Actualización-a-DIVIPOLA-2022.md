@@ -541,17 +541,14 @@ Y encontramos 1 con nombre idéntico:
 |--------------|------------------------|----------------|----------|-----------------------|---|
 | ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Pan De Azucar | No está en DIVIPOLA 2018 | 
 
-Notamos que otros dos cambian de municipio (y de código):
+El cual se actualiza.
 
-
-
-Revisando listados históricos del DIVIPOLA encontramos que los 3 estaban presentes con el mismo código en los DIVIPOLAs del 2008 al 2017 y que los 3 fueron retirado en el DIVIPOLA 2018.  Notamos también que hay 3 centro poblados con los mismos nombres pero en diferente municipio que eliminaron en el DIVIPOLA 2021.  Por lo visto fueron movidos erradamente de municipio desde 2018 hasta mediados de 2020.
-
-Esos 3 se actualizan y se vuelven a habilitar.  Los demás se insertan con ayuda de:
+Notamos que otros cambiaron de municipio y código.  Los demás se insertan con ayuda de:
 ```sql
-SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones) ' || 
-  ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || ', ''Agregado en DIVIPOLA 2021'')'
-  FROM divipola_oficial_2021 AS d 
+SELECT 'INSERT INTO sip_clase (id, nombre, id_municipio, id_clalocal, observaciones, fechacreacion, created_at, updated_at) ' || 
+  ' VALUES (, ''' || d.centropoblado || ''', ' || mun.id || ', ' || (d.codcp%1000)::varchar || 
+  ', ''Agregado en DIVIPOLA 2021'', ''2022-07-21'', ''2022-07-21'', ''2022-07-21'');'
+  FROM divipola202207_cp AS d 
   JOIN sip_departamento AS dep ON dep.id_deplocal=d.coddep AND dep.id_pais=170
   JOIN sip_municipio AS mun ON mun.id_departamento=dep.id AND mun.id_munlocal=d.codmun%1000 
   WHERE d.codcp NOT IN (
