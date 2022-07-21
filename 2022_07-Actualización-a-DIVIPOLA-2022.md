@@ -458,7 +458,7 @@ Dan 136 registros:
 
 Para actualizar información se realiza la consulta:
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=''' || s.observaciones || '. No está en DIVIPOLA 2022.'',' || 
+SELECT 'UPDATE sip_clase SET observaciones=''' || COALESCE(s.observaciones, '') || '. No está en DIVIPOLA 2022.'',' || 
 '  fechadeshabilitacion=''2022-07-21'' ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
@@ -477,7 +477,7 @@ Con \copy este resultado se envía a un archivo en el sistema de archivos para p
 Y para hacer el método `down` de la migración, se ejecuta el siguiente antes de aplicar la migración:
 
 ```sql
-SELECT 'UPDATE sip_clase SET observaciones=''' || s.observaciones || ''',' || 
+SELECT 'UPDATE sip_clase SET observaciones=''' || COALESCE(s.observaciones, '') || ''',' || 
 '  fechadeshabilitacion=NULL ' ||
 '  WHERE id=''' || sip_idcp || '''; -- ' || s.codcp || ' ' || s.centropoblado 
 FROM divipola_sip AS s
