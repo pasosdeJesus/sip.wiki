@@ -302,7 +302,7 @@ Esta daba una cuenta de 7845 registros correspondientes a los vigentes en 2021 (
 
 ### 3.3.1 Centros poblados que se sacaron de DIVIPOLA 2022 respecto a los que tenía sip
 
-Ubicamos los que están en sip pero no en DIVIPOLA 2021:
+Ubicamos los que están en sip pero no en DIVIPOLA 2022:
 ```sql
 SELECT s.codcp, s.departamento, s.municipio, s.centropoblado FROM divipola_sip AS s
   WHERE s.codcp NOT IN (
@@ -314,65 +314,26 @@ Dan 136 registros:
 
 |  codcp   |  departamento   |       municipio       |     centropoblado      |
 |----------|-----------------|-----------------------|------------------------|
-|  5001012 | ANTIOQUIA       | MEDELLÍN              | LA LOMA|
-|  5040003 | ANTIOQUIA       | ANORÍ                 | MONTEFRÍO|
-|  5045007 | ANTIOQUIA       | APARTADÓ              | LOS NARANJALES|
-|  5045008 | ANTIOQUIA       | APARTADÓ              | VIJAGUAL|
-|  5154025 | ANTIOQUIA       | CAUCASIA              | CAMPO ALEGRE|
-|  5543001 | ANTIOQUIA       | PEQUE                 | BARBACOAS|
-|  5656006 | ANTIOQUIA       | SAN JERÓNIMO          | MESTIZAL|
-|  5656007 | ANTIOQUIA       | SAN JERÓNIMO          | POLEAL|
-|  5656011 | ANTIOQUIA       | SAN JERÓNIMO          | EL POMAR|
-|  5660006 | ANTIOQUIA       | SAN LUIS              | EL PRODIGIO|
-|  5736004 | ANTIOQUIA       | SEGOVIA               | EL CENIZO|
-|  5736005 | ANTIOQUIA       | SEGOVIA               | EL CRISTO|
-|  5736007 | ANTIOQUIA       | SEGOVIA               | LA CALIENTE|
-| 13160008 | BOLÍVAR         | CANTAGALLO            | LA ESPERANZA|
-| 13160013 | BOLÍVAR         | CANTAGALLO            | LEJANÍAS|
-| 13160020 | BOLÍVAR         | CANTAGALLO            | YANACUÉ|
-| 19573005 | CAUCA           | PUERTO TEJADA         | PERICO NEGRO|
-| 19701005 | CAUCA           | SANTA ROSA            | SANTA MARTHA|
-| 19701015 | CAUCA           | SANTA ROSA            | SECTOR MANDIYACO|
-| 20001033 | CESAR           | VALLEDUPAR            | VERACRUZ|
-| 23417011 | CÓRDOBA         | LORICA                | SAN ANTERITO|
-| 25307001 | CUNDINAMARCA    | GIRARDOT              | SAN LORENZO|
-| 25785011 | CUNDINAMARCA    | TABIO                 | LOURDES|
-| 25839009 | CUNDINAMARCA    | UBALÁ                 | SOYA|
-| 27025015 | CHOCÓ           | ALTO BAUDÓ            | DOCACINA|
-| 27050004 | CHOCÓ           | ATRATO                | REAL DE TANANDÓ|
-| 27075001 | CHOCÓ           | BAHÍA SOLANO          | CUPICA|
-| 27150008 | CHOCÓ           | CARMEN DEL DARIÉN     | APARTADÓ BUENA VISTA|
-| 27413003 | CHOCÓ           | LLORÓ                 | LA VUELTA|
-| 27413010 | CHOCÓ           | LLORÓ                 | OGODÓ
-| 41078010 | HUILA           | BARAYA                | LA UNIÓN
-| 41078011 | HUILA           | BARAYA                | TURQUESTÁN
-| 41396003 | HUILA           | LA PLATA              | MOSCOPÁN
-| 47555022 | MAGDALENA       | PLATO                 | LAS PLANADAS
-| 50001028 | META            | VILLAVICENCIO         | PARCELAS DEL PROGRESO
-| 50001031 | META            | VILLAVICENCIO         | SAN CARLOS|
-| 50245006 | META            | EL CALVARIO           | SAN JOSE|
-| 50350002 | META            | LA MACARENA           | LOS POZOS|
-| 50350011 | META            | LA MACARENA           | LA TUNIA|
-| 50350016 | META            | LA MACARENA           | VILLA CARDONA|
-| 50711001 | META            | VISTAHERMOSA          | CAMPO ALEGRE|
-| 52405005 | NARIÑO          | LEIVA                 | NARIÑO|
-| 52405013 | NARIÑO          | LEIVA                 | FLORIDA BAJA|
-| 52560011 | NARIÑO          | POTOSÍ                | CUASPUD NUCLEO|
-| 52573001 | NARIÑO          | PUERRES               | EL PÁRAMO|
-| 52621013 | NARIÑO          | ROBERTO PAYÁN         | PALOSECO|
-| 52683008 | NARIÑO          | SANDONÁ               | BOHÓRQUEZ|
-| 52683019 | NARIÑO          | SANDONÁ               | LA REGADERA|
-| 52835055 | NARIÑO          | SAN ANDRÉS DE TUMACO  | BOCAS DE CURAY|
-| 52835206 | NARIÑO          | SAN ANDRÉS DE TUMACO  | OLIVO CURAY|
-| 52835220 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SANDER CURAY|
-| 52835222 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SOLEDAD CURAY I|
-| 52835223 | NARIÑO          | SAN ANDRÉS DE TUMACO  | SOLEDAD CURAY II|
-| 70523002 | SUCRE           | PALMITO               | GUAIMARAL|
-| 76109094 | VALLE DEL CAUCA | BUENAVENTURA          | KATANGA|
-| 76823003 | VALLE DEL CAUCA | TORO                  | LA PRADERA|
-| 85139006 | CASANARE        | MANÍ                  | SAN JOAQUÍN DE GARIBAY |
-| 95001011 | GUAVIARE        | SAN JOSÉ DEL GUAVIARE | PUERTO OSPINA |
-
+ |11001016 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | SANTO DOMINGO               | 
+ |11001017 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | TIERRA NUEVA                | 
+ |13052007 | BOLÍVAR            | ARJONA                  | CONDOMINIO HACIENDA         | 
+ |13688019 | BOLÍVAR            | SANTA ROSA DEL SUR      | SANTA ISABEL                | 
+ |20517007 | CESAR              | PAILITAS                | MATA DE BARRO               | 
+ |23068016 | CÓRDOBA            | AYAPEL                  | SEHEVE                      | 
+ |23300002 | CÓRDOBA            | COTORRA                 | LOS GÓMEZ                   | 
+ |23555029 | CÓRDOBA            | PLANETA RICA            | SAN JERÓNIMO (GOLERO)       | 
+ |23678017 | CÓRDOBA            | SAN CARLOS              | CAROLINA                    | 
+ |23807001 | CÓRDOBA            | TIERRALTA               | CALLEJAS                    | 
+ |25793002 | CUNDINAMARCA       | TAUSA                   | ROMA (TAUSA VIEJO)          | 
+ |27001036 | CHOCÓ              | QUIBDÓ                  | GITRADO                     | 
+ |27001037 | CHOCÓ              | QUIBDÓ                  | MOJAUDO                     | 
+ |27025010 | CHOCÓ              | ALTO BAUDÓ              | YUCAL                       | 
+ |27025012 | CHOCÓ              | ALTO BAUDÓ              | BELLA VISTA                 | 
+ |27025018 | CHOCÓ              | ALTO BAUDÓ              | IRUTO                       | 
+ |27025025 | CHOCÓ              | ALTO BAUDÓ              | NUNCIDÓ                     | 
+ |27025028 | CHOCÓ              | ALTO BAUDÓ              | SANTA MARIA DE CONDOTO      | 
+ |27025032 | CHOCÓ              | ALTO BAUDÓ              | GUINEO                      | 
+ |27025034 | CHOCÓ              | ALTO BAUDÓ              | PLAYITA                     | 
 
 Para actualizar información se realiza la consulta:
 ```sql
