@@ -5,7 +5,7 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
   |   Cod. Mun |       DIVIPOLA 2021        |    DIVIPOLA 2022-07     |
   |--------|--------------------|------------------|
   |   19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
-* El DANE continúa corrigiendo problemas de sus datos en los centros poblados, por lo que disminuye la cuenta de registros en 115 pasando de 7845 en el DIVIPOLA 2021 a 7730 en el DIVIPOLA 2022-07.  Las variaciones incluyen:
+* El DANE continúa corrigiendo problemas de sus datos en los centros poblados, por lo que disminuye la cuenta de registros en 115 pasando de 7845 en el DIVIPOLA 2021 a 7730 en el DIVIPOLA 2022-07.  Los cambios son:
   * Agrega 2 centros poblados:
     |   Cod. CP | Departamento | Municipio | Centro Poblado |
     |---|---|---|---|
@@ -35,18 +35,17 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
     | 76233049 | VALLE DEL CAUCA | DAGUA       | LA DELFINA | 76109066 | BUENAVENTURA |
     | 76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN | 76109120 | BUENAVENTURA |
     | 76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA| 76109126 | BUENAVENTURA |
-    * Vuelve a habilitar un centro poblado con el mismo código que usaba hasta 2015 (Al respecto creamos un hilo en twitter: https://twitter.com/VladimirTamara/status/1550201139068559361):
+  * Vuelve a habilitar un centro poblado con el mismo código que usaba hasta 2015 (Al respecto creamos un hilo en twitter: https://twitter.com/VladimirTamara/status/1550201139068559361):
 
-| Departamento |       Municipio        | Centro poblado  |  Código   |  Observación |
-|--------------|------------------------|-----------------|-----------|--------------|
-| ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. |
+    | Departamento |       Municipio        | Centro poblado  |  Código   |  Observación |
+    |--------------|------------------------|-----------------|-----------|--------------|
+    | ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. |
     
-   * Retira otros 117 centros poblados:
-
-|  Código  |  Departamento   |       Municipio       |     Centro Poblado      |
-|----------|-----------------|-----------------------|------------------------|
- |11001016 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | SANTO DOMINGO               | 
- |11001017 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | TIERRA NUEVA                | 
+  * Retira otros 117 centros poblados:
+    |  Código  |  Departamento   |       Municipio       |     Centro Poblado      |
+    |----------|-----------------|-----------------------|------------------------|
+    |11001016 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | SANTO DOMINGO               | 
+    |11001017 | BOGOTÁ, D.C.       | BOGOTÁ, D.C.            | TIERRA NUEVA                | 
  |13688019 | BOLÍVAR            | SANTA ROSA DEL SUR      | SANTA ISABEL                | 
  |23068016 | CÓRDOBA            | AYAPEL                  | SEHEVE                      | 
  |23300002 | CÓRDOBA            | COTORRA                 | LOS GÓMEZ                   | 
