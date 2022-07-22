@@ -4,6 +4,14 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
   |   codmun |       DIVIPOLA 2021        |    DIVIPOLA 2022-07     |
   |--------|--------------------|------------------|
   |   19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
+*
 
-Tiene un error en el código del municipio del centro poblado SAN JOSÉ de SAN JUANITO en META, porque dice 50683 (como el de SAN JOSÉ DE ARANA) y debía ser 50686.
-Añadió 19 centros poblados. Tres de estos estaban en DIVIPOLAs anteriores (incluso duplicados):
+* Además de una hoja de cálculo para el 2022 el DANE distribuyó 3 CSV: departamentos, municipios y centros poblados.
+* En los 3 archivos ahora incluye latitud y longitud de un punto dentro de cada departamento, municipio y centro poblado.
+* En el archvo de Municipios ahora incluye un tipo de municipio con los siguientes valores y frecuencias:
+  |        tipo         | cuenta |
+  |------------------------|-------|
+  | Área no municipalizada |    18 |
+  | Municipio              |  1102 |
+  | Isla                   |     1 |
+
