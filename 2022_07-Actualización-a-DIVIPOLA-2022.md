@@ -283,7 +283,9 @@ CREATE OR REPLACE VIEW divipola_sip AS (SELECT
   sc.latitud AS latitud,
   sc.longitud AS longitud,
   sc.observaciones AS observaciones,
-  sc.id AS sip_idcp
+  sc.id AS sip_idcp,
+  sm.id AS sip_idm,
+  sd.id AS sip_idd
   FROM sip_clase AS sc 
   JOIN sip_municipio AS sm ON 
     sc.fechadeshabilitacion IS NULL
