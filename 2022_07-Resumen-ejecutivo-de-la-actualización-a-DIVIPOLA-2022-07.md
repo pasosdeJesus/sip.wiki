@@ -162,8 +162,9 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
     |97889001 | VAUPÉS             | YAVARATÉ                | PAPURÍ                      | 
     |99773021 | VICHADA            | CUMARIBO                | EL TUPARRO                  | 
 
+* Agregamos tilde al municipio "El Edén" en Dagua / Valle del Cauca
 * Además de una hoja de cálculo para el 2022 el DANE distribuyó 3 CSV: departamentos, municipios y centros poblados.
-* En los 3 archivos ahora incluye latitud y longitud de un punto dentro de cada departamento, municipio y centro poblado.
+* En los 3 archivos ahora incluye latitud y longitud de un punto dentro de cada departamento, municipio y centro poblado (aunque 190 centros poblados no tienen).
 * En el archvo de Municipios ahora incluye un tipo de municipio con los siguientes valores y frecuencias:
   |        tipo         | cantidad de municipios |
   |------------------------|-------|
