@@ -5,7 +5,7 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
   |   Cod. Mun |       DIVIPOLA 2021        |    DIVIPOLA 2022-07     |
   |--------|--------------------|------------------|
   |   19760 | SOTARÁ - PAISPAMBA | SOTARÁ PAISPAMBA |
-* El DANE continúa "corrigiendo" problemas en los centros poblados, por lo que disminuye la cuenta de registros en 115 pasando de 7845 en el DIVIPOLA 2021 a 7730 en el DIVIPOLA 2022-07.  Las variaciones incluyen:
+* El DANE continúa corrigiendo problemas de sus datos en los centros poblados, por lo que disminuye la cuenta de registros en 115 pasando de 7845 en el DIVIPOLA 2021 a 7730 en el DIVIPOLA 2022-07.  Las variaciones incluyen:
   * Agrega 2 centros poblados:
     |   Cod. CP | Departamento | Municipio | Centro Poblado |
     |---|---|---|---|
@@ -37,9 +37,10 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
     | 76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA| 76109126 | BUENAVENTURA |
     * Vuelve a habilitar un centro poblado con el mismo código que usaba hasta 2015:
     | Departamento |       Municipio        | Centro poblado  |  Código   |  Observación |
-    |--------------|------------------------|----------------|----------|-----------------------|---|
+    |--------------|------------------------|----------------|----------|-----------------------|
     | ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. | 
     Al respecto creamos un hilo en twitter: https://twitter.com/VladimirTamara/status/1550201139068559361
+   * Retira otros 125 centros poblados
 * Además de una hoja de cálculo para el 2022 el DANE distribuyó 3 CSV: departamentos, municipios y centros poblados.
 * En los 3 archivos ahora incluye latitud y longitud de un punto dentro de cada departamento, municipio y centro poblado.
 * En el archvo de Municipios ahora incluye un tipo de municipio con los siguientes valores y frecuencias:
