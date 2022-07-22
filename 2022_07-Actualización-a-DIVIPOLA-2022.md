@@ -234,6 +234,17 @@ SELECT 'UPDATE sip_municipio SET latitud=''' || m.latitud ||
 ;
 ```
 
+Este DIVIPOLA 2022 incluye tipos de municipios con los siguientes valores y frecuencias:
+
+|        tipomun         | cuenta |
+|------------------------|-------|
+| Área no municipalizada |    18 |
+| Municipio              |  1102 |
+| Isla                   |     1 |
+
+Se agrega esta información a sip en la tabla `sip_municipio` en un nuevo campo `tipomun` que inicialmente es NULL para paises diferentes a Colombia.
+
+
 ## 3.3 Centros poblados 
 
 El CSV de Centros poblados se importó así:
