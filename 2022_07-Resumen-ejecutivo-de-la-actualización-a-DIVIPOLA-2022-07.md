@@ -36,9 +36,10 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
     | 76233050 | VALLE DEL CAUCA | DAGUA       | EL EDEN | 76109120 | BUENAVENTURA |
     | 76233051 | VALLE DEL CAUCA | DAGUA       | PLAYA LARGA| 76109126 | BUENAVENTURA |
     * Vuelve a habilitar un centro poblado con el mismo código que usaba hasta 2015:
-    | Departamento |       Municipio        | Centro poblado  |  Código   |  Observación |
-    |--------------|------------------------|-----------------|-----------|--------------|
-    | ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. |
+
+| Departamento |       Municipio        | Centro poblado  |  Código   |  Observación |
+|--------------|------------------------|-----------------|-----------|--------------|
+| ANTIOQUIA    | LA ESTRELLA | PAN DE AZÚCAR | 5380020 | Aparecía sin tilde y duplicado con uno tildado en el municipio SABANETA en DIVIPOLAS 2011-2015. Desapareció del municipio LA ESTRELLA en DIVIPOLAS 2016-2021 aunque se mantuvo el de SABANETA.  En DIVPOLA 2022 desaparece el de SABANETA y reaparece con tilde en LA ESTRELLA. |
 
     Al respecto creamos un hilo en twitter: https://twitter.com/VladimirTamara/status/1550201139068559361
    * Retira otros 125 centros poblados
