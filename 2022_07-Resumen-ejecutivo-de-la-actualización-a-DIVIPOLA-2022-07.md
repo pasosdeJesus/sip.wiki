@@ -173,6 +173,13 @@ Respecto al DIVIPOLA 2021 las novedades en el DIVIPOLA 2022-07 publicado por el 
   | Isla                   |     1 |
 
 
-En sip implementamos estos cambios para estar actualizados respecto al DIVIPOLA del DANE y además agregamos tilde al municipio "El Edén" en Dagua / Valle del Cauca (mejora que propondremos al DANE en derecho de petición).  
 
-Las aplicaciones que usen sip, pueden realizar la actualización al DIVIPOLA ejecutando `bin/rails db:migrate`. Ver detalles técnicos de como se hizo esta actualziacón en sip en <https://github.com/pasosdeJesus/sip/wiki/2022_07-Actualizaci%C3%B3n-a-DIVIPOLA-2022-07>
+En el motor [sip](<https://github.com/pasosdeJesus/sip/>) --motor para Ruby on Rails que facilita el desarrollo de sistemas de información-- implementamos estos cambios para estar actualizados respecto al DIVIPOLA del DANE y además agregamos tilde al municipio "El Edén" en Dagua / Valle del Cauca (mejora que propondremos al DANE en derecho de petición).  
+
+Las aplicaciones que usen el motor sip, pueden realizar la actualización al DIVIPOLA ejecutando:
+```
+bundle update; bundle
+bin/rails db:migrate
+```
+
+Puede ver detalles técnicos de como se hizo esta actualziacón en sip en <https://github.com/pasosdeJesus/sip/wiki/2022_07-Actualizaci%C3%B3n-a-DIVIPOLA-2022-07>
