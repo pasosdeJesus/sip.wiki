@@ -16,14 +16,14 @@ En sip la actualización del DIVIPOLA se concreta en:
 La edición 2022-07 del DIVIPOLA respecto al 2021 tuvo varios cambios a nivel técnico:
 * Ahora consta de 3 archivos CSV para Departamentos, Municipios y Centros Poblados.
 * Ahora cada registro tiene latitud y longitud (supuestamente un punto al interior del área)
-* Ahora los registros de municipios tienen un tipo que puede ser "Municipio" o "Área no Municipalizada"
+* Ahora los registros de municipios tienen un tipo que puede ser "Municipio," "Área no Municipalizada" o "Isla"
 
 
 # 1. Fuente de datos
 
 Empleamos los CSVs descargados el 13.Jul.2022 de <https://geoportal.dane.gov.co/geovisores/territorio/consulta-divipola-division-politico-administrativa-de-colombia/> cambiando codificación de LATIN1 a UTF-8 y coma por punto en cifras para facilitar importación directamente en PostgreSQL que no soporta localización de números con decimales.
 
-Cuenta con 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (son 1101 pero el DIVIPOLA cuenta como municipios 20 áreas no municipalizadas y la Isla de San Andrés), 7845 centros poblados (58 menos que en el DIVIPOLA 2020) de los cuales 1103 tienen tipo CM (Cabecera Municipal) y 6742 con tipo CP (Centro Poblado).
+Cuenta con 33 departamentos (son 32 pero el DIVIPOLA incluye a Bogotá D.C. como departamento), 1121 municipios (aunque tienen tipo "Municipio" 1102, tipo "Área no municipalizada" 18 e "Isla" a 1 "San Andrés" --extrañamente no cuenta a Providencia como Isla sino como municipio), 7845 centros poblados (58 menos que en el DIVIPOLA 2020) de los cuales 1103 tienen tipo CM (Cabecera Municipal) y 6742 con tipo CP (Centro Poblado).
 
 
 # 2. Preparación de datos
