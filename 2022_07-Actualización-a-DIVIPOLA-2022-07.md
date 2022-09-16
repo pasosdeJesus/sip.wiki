@@ -15,7 +15,7 @@ En sip la actualización del DIVIPOLA se concreta en:
 
 La edición 2022-07 del DIVIPOLA respecto al 2021 tuvo varios cambios a nivel técnico:
 * Ahora consta de 3 archivos CSV para Departamentos, Municipios y Centros Poblados.
-* Ahora cada registro tiene latitud y longitud (supuestamente un punto al interior del área)
+* Ahora cada registro tiene latitud y longitud (al interior del área)
 * Ahora los registros de municipios tienen un tipo que puede ser "Municipio," "Área no Municipalizada" o "Isla"
 
 
