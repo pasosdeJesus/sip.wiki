@@ -182,4 +182,4 @@ bundle update; bundle
 bin/rails db:migrate
 ```
 
-Puede ver detalles técnicos de como se hizo esta actualziacón en sip en <https://github.com/pasosdeJesus/sip/wiki/2022_07-Actualizaci%C3%B3n-a-DIVIPOLA-2022-07>
+Puede ver detalles técnicos de como encontramos las diferencias aquí descritas y como se hizo esta actualización en sip en <https://github.com/pasosdeJesus/sip/wiki/2022_07-Actualizaci%C3%B3n-a-DIVIPOLA-2022-07>
