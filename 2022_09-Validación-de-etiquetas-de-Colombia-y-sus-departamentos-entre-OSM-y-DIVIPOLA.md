@@ -1,4 +1,5 @@
-Validación de acuerdo a https://maproulette.org/challenge/28768
+Validación de acuerdo a <https://maproulette.org/challenge/28768>
+
 Fecha de la validación: 2022-09-28
 
 # Validación de silueta de Colombia <https://www.openstreetmap.org/relation/120027>
