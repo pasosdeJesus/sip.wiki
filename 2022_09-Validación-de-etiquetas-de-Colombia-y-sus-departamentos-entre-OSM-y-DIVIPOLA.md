@@ -12,7 +12,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
 * El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/676777722>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394513> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394513> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/89960458> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89960458>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/92166040> no tiene etiqueta `name`
@@ -87,8 +87,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g5111252425> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g9048056670> debería tener etiqueta `place` -> `state`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/5111252425> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/9048056670> debería tener etiqueta `place` -> `state`
 * En la vía <https://www.openstreetmap.org/way/578900929>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91969969>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91969990>  sobra etiqueta `mechanical`
@@ -155,7 +155,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394521> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394521> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/175770314> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/175770314>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/955830905> no tiene etiqueta `name`
@@ -239,8 +239,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g3377581135>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394577> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/3377581135>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394577> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/881609159> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/881609159>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/881609158> no tiene etiqueta `name`
@@ -291,8 +291,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166743>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394554> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166743>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394554> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/217790682> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/89873974> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/257190437> no tiene etiqueta `name`
@@ -360,8 +360,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1834139017>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793236417> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1834139017>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793236417> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/257190451> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/257190451>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/204149035> no tiene etiqueta `name`
@@ -453,8 +453,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g298024011>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793182637> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/298024011>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793182637> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/163870960> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/158036978> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/99687030> no tiene etiqueta `name`
@@ -551,8 +551,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166714>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394504> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166714>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394504> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/827749758> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/123891295> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/123891293> no tiene etiqueta `name`
@@ -582,8 +582,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g309303769>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394524> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/309303769>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394524> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/202072509> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/133018022> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/133018039> no tiene etiqueta `name`
@@ -662,7 +662,7 @@ Fecha de la validación: 2022-09-28
 # Validación de Cauca <https://www.openstreetmap.org/relation/1392085>
 * Le sobra la etiqueta `ref`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g299736407>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/299736407>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/203293718> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/13801692> no tiene etiqueta `name`
@@ -707,7 +707,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394540> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394540> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/89146930>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/89146491>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/89146988>  sobra etiqueta `mechanical`
@@ -1004,21 +1004,21 @@ Fecha de la validación: 2022-09-28
 * La vía <https://www.openstreetmap.org/way/94670974> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/121807141> no tiene etiqueta `name`
 # Validación de Bogotá, D.C. <https://www.openstreetmap.org/relation/12893646>
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1883432225>  requiere etiqueta `name:es`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1883432225> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g671806634> debería tener etiqueta `name` -> `Bogotá, D.C.`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g671806634> debería tener etiqueta `place` -> `state`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1883432225>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1883432225> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/671806634> debería tener etiqueta `name` -> `Bogotá, D.C.`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/671806634> debería tener etiqueta `place` -> `state`
 # Validación de Amazonas <https://www.openstreetmap.org/relation/1303962>
 * Requiere etiqueta `name:es`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g7985775004> debería tener etiqueta `place` -> `city`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/7985775004> debería tener etiqueta `place` -> `city`
 # Validación de Archipiélago de San Andrés, Providencia y Santa Catalina <https://www.openstreetmap.org/relation/2181889>
 * No tiene la etiqueta `divipola` -> `88`
 * Requiere etiqueta `name:es`
 * Le sobra la etiqueta `DANE:departamento`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
 * No tiene un miembro admin_centre (centro administrativo)
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394506> debería tener etiqueta `name` -> `Archipiélago de San Andrés, Providencia y Santa Catalina`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394506> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394506> debería tener etiqueta `name` -> `Archipiélago de San Andrés, Providencia y Santa Catalina`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394506> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/27911137> no tiene etiquetas
 * La vía <https://www.openstreetmap.org/way/169855105> no tiene etiquetas
 * La vía <https://www.openstreetmap.org/way/169855107> no tiene etiqueta `name`
@@ -1039,8 +1039,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g344799743>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394567> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/344799743>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394567> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/538142292> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/538142290> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/97255669> no tiene etiqueta `name`
@@ -1182,7 +1182,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394548> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394548> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/203848366> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/96319579>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/417873484> requiere etiqueta `name:es`
@@ -1201,7 +1201,7 @@ Fecha de la validación: 2022-09-28
 * En la vía <https://www.openstreetmap.org/way/417873601>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/417873525>  sobra etiqueta `mechanical`
 # Validación de Atlántico <https://www.openstreetmap.org/relation/1315209>
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g5399542329>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/5399542329>  requiere etiqueta `name:es`
 # Validación de Bolívar <https://www.openstreetmap.org/relation/1316581>
 * No tiene la etiqueta `divipola` -> `13`
 * Requiere etiqueta `name:es`
@@ -1209,8 +1209,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g266642215>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793120704> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/266642215>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793120704> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/12412116> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/12183959> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/12196239> no tiene etiqueta `name`
@@ -1336,7 +1336,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394580> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394580> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/421317966>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/87950500>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/87951465>  sobra etiqueta `mechanical`
@@ -1436,8 +1436,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1282585464>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394501> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1282585464>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394501> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/89048475> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89048475>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/89048215> no tiene etiqueta `name`
@@ -1536,8 +1536,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166711> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394564> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166711> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394564> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/484443110> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/187104817>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/844276157> no tiene etiqueta `name`
@@ -1636,7 +1636,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g285481028>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/285481028>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/112401490> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89113742>  sobra etiqueta `mechanical`
@@ -1708,8 +1708,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g9863038666> no tiene etiquetas
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394523> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/9863038666> no tiene etiquetas
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394523> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/976730511> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/976730511>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/97189390> no tiene etiqueta `name`
@@ -1806,7 +1806,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g284074373>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/284074373>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/122193290> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/331588361> no tiene etiqueta `name`
@@ -1886,8 +1886,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166719>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394531> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166719>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394531> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/187104750>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91586358>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/187104753>  sobra etiqueta `mechanical`
@@ -1933,8 +1933,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g309872332>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394536> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/309872332>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394536> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/827163599>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/827522569>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/832991354>  sobra etiqueta `mechanical`
@@ -1966,7 +1966,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g554374965>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/554374965>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * En la vía <https://www.openstreetmap.org/way/95636499>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/833401761>  sobra etiqueta `mechanical`
@@ -2048,7 +2048,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g468625164>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/468625164>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/414788373> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/414788373>  sobra etiqueta `mechanical`
@@ -2139,7 +2139,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
 * El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/676777722>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394513> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394513> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/89960458> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89960458>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/92166040> no tiene etiqueta `name`
@@ -2214,8 +2214,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g5111252425> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g9048056670> debería tener etiqueta `place` -> `state`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/5111252425> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/9048056670> debería tener etiqueta `place` -> `state`
 * En la vía <https://www.openstreetmap.org/way/578900929>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91969969>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91969990>  sobra etiqueta `mechanical`
@@ -2282,7 +2282,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394521> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394521> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/175770314> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/175770314>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/955830905> no tiene etiqueta `name`
@@ -2366,8 +2366,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g3377581135>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394577> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/3377581135>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394577> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/881609159> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/881609159>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/881609158> no tiene etiqueta `name`
@@ -2418,8 +2418,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166743>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394554> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166743>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394554> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/217790682> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/89873974> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/257190437> no tiene etiqueta `name`
@@ -2487,8 +2487,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1834139017>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793236417> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1834139017>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793236417> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/257190451> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/257190451>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/204149035> no tiene etiqueta `name`
@@ -2580,8 +2580,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g298024011>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793182637> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/298024011>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793182637> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/163870960> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/158036978> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/99687030> no tiene etiqueta `name`
@@ -2678,8 +2678,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166714>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394504> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166714>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394504> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/827749758> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/123891295> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/123891293> no tiene etiqueta `name`
@@ -2709,8 +2709,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g309303769>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394524> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/309303769>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394524> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/202072509> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/133018022> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/133018039> no tiene etiqueta `name`
@@ -2789,7 +2789,7 @@ Fecha de la validación: 2022-09-28
 # Validación de Cauca <https://www.openstreetmap.org/relation/1392085>
 * Le sobra la etiqueta `ref`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g299736407>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/299736407>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/203293718> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/13801692> no tiene etiqueta `name`
@@ -2834,7 +2834,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394540> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394540> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/89146930>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/89146491>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/89146988>  sobra etiqueta `mechanical`
@@ -3131,21 +3131,21 @@ Fecha de la validación: 2022-09-28
 * La vía <https://www.openstreetmap.org/way/94670974> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/121807141> no tiene etiqueta `name`
 # Validación de Bogotá, D.C. <https://www.openstreetmap.org/relation/12893646>
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1883432225>  requiere etiqueta `name:es`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1883432225> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g671806634> debería tener etiqueta `name` -> `Bogotá, D.C.`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g671806634> debería tener etiqueta `place` -> `state`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1883432225>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1883432225> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/671806634> debería tener etiqueta `name` -> `Bogotá, D.C.`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/671806634> debería tener etiqueta `place` -> `state`
 # Validación de Amazonas <https://www.openstreetmap.org/relation/1303962>
 * Requiere etiqueta `name:es`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g7985775004> debería tener etiqueta `place` -> `city`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/7985775004> debería tener etiqueta `place` -> `city`
 # Validación de Archipiélago de San Andrés, Providencia y Santa Catalina <https://www.openstreetmap.org/relation/2181889>
 * No tiene la etiqueta `divipola` -> `88`
 * Requiere etiqueta `name:es`
 * Le sobra la etiqueta `DANE:departamento`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
 * No tiene un miembro admin_centre (centro administrativo)
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394506> debería tener etiqueta `name` -> `Archipiélago de San Andrés, Providencia y Santa Catalina`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394506> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394506> debería tener etiqueta `name` -> `Archipiélago de San Andrés, Providencia y Santa Catalina`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394506> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/27911137> no tiene etiquetas
 * La vía <https://www.openstreetmap.org/way/169855105> no tiene etiquetas
 * La vía <https://www.openstreetmap.org/way/169855107> no tiene etiqueta `name`
@@ -3166,8 +3166,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g344799743>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394567> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/344799743>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394567> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/538142292> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/538142290> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/97255669> no tiene etiqueta `name`
@@ -3309,7 +3309,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394548> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394548> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/203848366> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/96319579>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/417873484> requiere etiqueta `name:es`
@@ -3328,7 +3328,7 @@ Fecha de la validación: 2022-09-28
 * En la vía <https://www.openstreetmap.org/way/417873601>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/417873525>  sobra etiqueta `mechanical`
 # Validación de Atlántico <https://www.openstreetmap.org/relation/1315209>
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g5399542329>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/5399542329>  requiere etiqueta `name:es`
 # Validación de Bolívar <https://www.openstreetmap.org/relation/1316581>
 * No tiene la etiqueta `divipola` -> `13`
 * Requiere etiqueta `name:es`
@@ -3336,8 +3336,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g266642215>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g8793120704> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/266642215>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/8793120704> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/12412116> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/12183959> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/12196239> no tiene etiqueta `name`
@@ -3463,7 +3463,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394580> requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394580> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/421317966>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/87950500>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/87951465>  sobra etiqueta `mechanical`
@@ -3563,8 +3563,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g1282585464>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394501> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/1282585464>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394501> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/89048475> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89048475>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/89048215> no tiene etiqueta `name`
@@ -3663,8 +3663,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166711> debería tener etiqueta `place` -> `city`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394564> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166711> debería tener etiqueta `place` -> `city`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394564> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/484443110> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/187104817>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/844276157> no tiene etiqueta `name`
@@ -3763,7 +3763,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g285481028>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/285481028>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/112401490> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/89113742>  sobra etiqueta `mechanical`
@@ -3835,8 +3835,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g9863038666> no tiene etiquetas
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394523> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/9863038666> no tiene etiquetas
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394523> requiere etiqueta `name:es`
 * La vía <https://www.openstreetmap.org/way/976730511> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/976730511>  sobra etiqueta `mechanical`
 * La vía <https://www.openstreetmap.org/way/97189390> no tiene etiqueta `name`
@@ -3933,7 +3933,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g284074373>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/284074373>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/122193290> no tiene etiqueta `name`
 * La vía <https://www.openstreetmap.org/way/331588361> no tiene etiqueta `name`
@@ -4013,8 +4013,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g703166719>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394531> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/703166719>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394531> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/187104750>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/91586358>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/187104753>  sobra etiqueta `mechanical`
@@ -4060,8 +4060,8 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g309872332>  requiere etiqueta `name:es`
-* El nodo rótulo (label) <https://www.openstreetmap.org/node/g306394536> requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/309872332>  requiere etiqueta `name:es`
+* El nodo rótulo (label) <https://www.openstreetmap.org/node/306394536> requiere etiqueta `name:es`
 * En la vía <https://www.openstreetmap.org/way/827163599>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/827522569>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/832991354>  sobra etiqueta `mechanical`
@@ -4093,7 +4093,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g554374965>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/554374965>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * En la vía <https://www.openstreetmap.org/way/95636499>  sobra etiqueta `mechanical`
 * En la vía <https://www.openstreetmap.org/way/833401761>  sobra etiqueta `mechanical`
@@ -4175,7 +4175,7 @@ Fecha de la validación: 2022-09-28
 * Le sobra la etiqueta `ref`
 * Le sobra la etiqueta `state_code`
 * Le sobra(n) la(s) etiqueta(s) `is_in:country`
-* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/g468625164>  requiere etiqueta `name:es`
+* El nodo centro administrativo (admin_centre) <https://www.openstreetmap.org/node/468625164>  requiere etiqueta `name:es`
 * No tiene un miembro label (rótulo)
 * La vía <https://www.openstreetmap.org/way/414788373> no tiene etiqueta `name`
 * En la vía <https://www.openstreetmap.org/way/414788373>  sobra etiqueta `mechanical`
